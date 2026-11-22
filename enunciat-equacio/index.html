@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De l&#x27;enunciat a l&#x27;equació: traduir i plantejar problemes</title>
+<meta name="description" content="De l'enunciat a l'equació per a 3r i 4t d'ESO: tradueix frases a expressions algebraiques, planteja problemes guiats (equacions de primer grau, sistemes 2×2 i equacions de segon grau) triant la incògnita i comprovant cada pas, caça l'error en el plantejament d'un company i tria l'enunciat que correspon a una equació. Amb generador de problemes i activitats per a raonar.">
+<meta name="author" content="Ilde">
+<link rel="canonical" href="https://ildemoralesmates.github.io/enunciat-equacio/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/enunciat-equacio/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/enunciat-equacio/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/enunciat-equacio/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:site_name" content="Recursos de matemàtiques">
+<meta property="og:title" content="De l&#x27;enunciat a l&#x27;equació: traduir i plantejar problemes">
+<meta property="og:description" content="De l'enunciat a l'equació per a 3r i 4t d'ESO: tradueix frases a expressions algebraiques, planteja problemes guiats (equacions de primer grau, sistemes 2×2 i equacions de segon grau) triant la incògnita i comprovant cada pas, caça l'error en el plantejament d'un company i tria l'enunciat que correspon a una equació. Amb generador de problemes i activitats per a raonar.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/enunciat-equacio/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<style>
+:root{
+  --bg:#e9edf4; --panel:#ffffff; --stage:#f7f8fb; --ink:#121a2c; --muted:#59647a; --line:#d2d8e5;
+  --pa:#2350c8; --pb:#c0480f; --ok:#1d8a4e; --warn:#b9770e; --chip:#eef1f7;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a0e18; --panel:#121929; --stage:#070a12; --ink:#e4e9f4; --muted:#8a95ac; --line:#243049;
+  --pa:#76a2ff; --pb:#ff8d50; --ok:#4cd08a; --warn:#f0b24a; --chip:#1a2338; color-scheme:dark }}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.page{max-width:1280px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.05;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:46ch}
+.topr{display:grid;gap:8px;justify-items:end}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:16px;align-items:start}
+@media (max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar .sp{margin-left:auto}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--pa);border-color:var(--pa);color:var(--panel);font-weight:600;min-width:6.5em}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.stage{position:relative;background:var(--stage)}
+.stage canvas{display:block;width:100%;height:auto}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;display:grid;gap:4px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 4px;display:grid;gap:10px;min-width:0}
+fieldset:first-child{border-top:0}
+legend{padding:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;float:left;width:100%;margin-bottom:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px}
+.ctl label{font-size:13.5px}
+.ctl output{font-family:var(--f-num);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pa);margin:0}
+.ctl.off{opacity:.45}
+select{font:inherit;font-size:13.5px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--stage);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--pa)}
+.chip[aria-pressed=true]{border-color:var(--pa);background:var(--pa);color:var(--panel)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--pa)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;justify-self:start;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12.5px;border:0;background:var(--panel);color:var(--muted);padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--ink);font-weight:600}
+.langsw button{padding:4px 10px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15}
+.card h2 small{display:block;font-family:var(--f-body);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card p b{color:var(--ink);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+dd.hl{color:var(--pa);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;font-size:12px;color:var(--muted);text-align:right;padding:3px 0 5px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl td{padding:5px 0 5px 6px;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-family:var(--f-body)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.plot{position:relative}
+.plot canvas{display:block;width:100%;height:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer.cc{margin:1.5rem auto 0;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit}
+footer.cc a{color:inherit}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+
+:root{--mut:var(--muted);--acc:var(--pa);--acc2:var(--pb);--ko:var(--warn);--cv:var(--stage);--card:var(--panel)}
+[hidden]{display:none!important}
+h3{font-size:15px;margin:6px 0 2px}
+.card canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--stage)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gridS{display:grid;grid-template-columns:3fr 1.2fr;gap:14px;align-items:start}
+.gridW{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.grid2,.gridS,.gridW{grid-template-columns:1fr}}
+.ctrl{margin:4px 0 8px}
+.ctrl label{display:block;font-size:13.5px;margin-bottom:2px}
+input[type=range]{width:100%;accent-color:var(--pa)}
+.mut{color:var(--muted);font-size:13px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.stat .k{display:block;font-size:12px;color:var(--muted)}
+.stat .v{display:block;font-size:17px;font-weight:600;font-family:var(--f-num)}
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.mono{font-family:var(--f-num);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.quizc{padding-bottom:12px}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--stage)}
+.qcard.ok{border-color:var(--ok)}
+.qcard.ko{border-color:var(--warn)}
+.qtext{margin:0 0 8px;color:var(--ink)!important;font-size:15px!important}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(29,138,78,.16)}
+.opt.wrong{border-color:var(--warn);background:rgba(185,119,14,.18)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:14px;width:160px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.numrow input.bad{border-color:var(--warn)}
+.unit{color:var(--muted);font-size:13px}
+.fb{margin:8px 0 0;font-size:13.5px;color:var(--ink)!important}
+.ladder{display:grid;gap:4px}
+.ladder .lr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.ladder .bar2{height:12px;border-radius:4px;background:var(--pa);opacity:.4}
+.ladder .lr.on{color:var(--ink);font-weight:600}
+.ladder .lr.on .bar2{opacity:1;background:var(--pb)}
+
+/* ===== maquetació dibuix a l'esquerra + panell a la dreta, i secció «Raona-ho» ===== */
+.simgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(15rem,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.simcv{display:grid;gap:8px;min-width:0}
+.side{display:grid;gap:10px;align-content:start;background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.side .stats{grid-template-columns:1fr}
+.side .msg:empty,.side .ticket:empty{display:none}
+.tabs button{padding:7px 12px;font-size:13.5px}
+[hidden]{display:none!important}
+/* estils base que Raona-ho necessita encara que la pàgina no porte el test (mateixes regles que quiz.css) */
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.rzp{display:grid;gap:12px}
+.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stage);display:grid;gap:8px}
+.task.done{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.task p{margin:0}
+.task .q{color:var(--ink)!important;font-size:15px!important}
+.task .msg{min-height:0;font-size:14.5px}
+.task .msg.good{color:var(--ok);font-weight:600}
+.task .msg.bad{color:var(--warn);font-weight:600}
+.pairin{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pairin input,.task input[type=text]{font:inherit;font-size:15px;width:4.5em;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.sdm{display:flex;gap:6px;flex-wrap:wrap}
+.sdm .opt,.whobtn .opt{min-width:7em;text-align:center}
+.opt[aria-pressed=true]{border-color:var(--pa);border-width:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.who{grid-template-columns:1fr}}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--ink)}
+.bubble b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.whobtn,.whyopts{display:grid;gap:6px}
+.whobtn{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.task textarea{font:inherit;font-size:14.5px;width:100%;min-height:4.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical}
+.model{border-left:4px solid var(--ok);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink)}
+.more{font-size:14px;color:var(--ink);background:var(--chip);border-radius:8px;padding:8px 12px}
+.more::before{content:"🤔 ";}
+
+.stage.txt{padding:16px 18px 18px;display:grid;gap:12px;align-content:start;min-height:17rem}
+.card p.stmt{margin:0;font:500 clamp(17px,2vw,20px)/1.55 var(--f-display);color:var(--ink)}
+.card p.phrase{margin:0;font:500 clamp(21px,2.8vw,28px)/1.35 var(--f-display);color:var(--ink);text-wrap:balance}
+.card p.phrase::first-letter{text-transform:uppercase}
+.card p.intro{margin:0;font-size:13.5px;color:var(--muted)}
+mark.hl{color:inherit;background:transparent;border-radius:3px;padding:0 2px;box-shadow:inset 0 -.55em 0 var(--hc)}
+mark.hl.on{outline:2px solid var(--hb);outline-offset:1px}
+.hl-0,.c0{--hc:rgba(35,80,200,.22);--hb:#2350c8}
+.hl-1,.c1{--hc:rgba(214,96,20,.25);--hb:#c0480f}
+.hl-2,.c2{--hc:rgba(29,138,78,.25);--hb:#1d8a4e}
+.hl-e,.ce{--hc:rgba(135,60,205,.22);--hb:#8a3fd1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hl-0,:root:not([data-theme="light"]) .c0{--hc:rgba(118,162,255,.3);--hb:#76a2ff}
+:root:not([data-theme="light"]) .hl-1,:root:not([data-theme="light"]) .c1{--hc:rgba(255,141,80,.3);--hb:#ff8d50}
+:root:not([data-theme="light"]) .hl-2,:root:not([data-theme="light"]) .c2{--hc:rgba(76,208,138,.3);--hb:#4cd08a}
+:root:not([data-theme="light"]) .hl-e,:root:not([data-theme="light"]) .ce{--hc:rgba(190,140,255,.3);--hb:#c39bff}}
+mark.br{color:inherit;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:0 4px}
+.prog{display:flex;flex-wrap:wrap;gap:4px}
+.prog span{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+.prog .cur{border-color:var(--pa);color:var(--ink);font-weight:600}
+.prog .dn{color:var(--ok);border-color:var(--ok)}
+.board{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.board:empty{display:none}
+.bl{display:grid;grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);gap:2px 10px;align-items:baseline}
+@media (max-width:520px){.bl{grid-template-columns:1fr}}
+.bl .k{font:600 11.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bl .v{font:600 16px/1.35 var(--f-num);color:var(--ink);overflow-wrap:anywhere}
+.bl .v.tx{font:500 14.5px/1.4 var(--f-body)}
+.bl.c0 .v,.bl.c1 .v,.bl.c2 .v,.bl.ce .v{box-shadow:inset 3px 0 0 var(--hb);padding-left:8px}
+.bl.ok .v{color:var(--ok)}
+.bl.sub .v{font-size:14px;font-weight:500;color:var(--muted)}
+.card p.big{margin:0;font:700 clamp(1.3rem,3vw,1.9rem)/1.35 var(--f-num);color:var(--ink);overflow-wrap:anywhere}
+.sys{display:inline-grid;gap:2px;border-left:3px solid var(--ink);padding-left:12px}
+.side h3{margin:0;font:600 15px var(--f-body);color:var(--ink)}
+.card .side p.lab,.card .board p.lab{font-size:13.5px;color:var(--ink)}
+.side .lab b{font-family:var(--f-num)}
+.eqin{font:600 16px var(--f-num);width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.fld{display:grid;gap:3px}
+.fld span{font-size:12.5px;color:var(--muted)}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:8px}
+.kbd{display:flex;flex-wrap:wrap;gap:4px}
+.kbd button{font:700 14px var(--f-num);min-width:34px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--chip);color:var(--ink);cursor:pointer}
+.kbd button:hover{border-color:var(--pa)}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.optl{display:grid;gap:6px}
+.optl .opt{width:100%}
+.opt.no{border-color:var(--warn);opacity:.75}
+.opt.yes{border-color:var(--ok);border-width:2px}
+#msg p,.msgb p{margin:0}
+.card p.mok{color:var(--ok);font-weight:600}
+.card p.mbad{color:var(--warn);font-weight:600}
+.card p.mtip{color:var(--ink);font-size:14px;background:var(--chip);border-radius:8px;padding:7px 10px}
+.score{font-size:13px}
+.sl{display:grid;grid-template-columns:minmax(6.5rem,auto) minmax(0,1fr);gap:2px 10px;align-items:baseline;width:100%;text-align:left;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer}
+@media (max-width:520px){.sl{grid-template-columns:1fr}}
+.sl:hover:not(:disabled){border-color:var(--pa)}
+.sl:disabled{cursor:default}
+.sl .k{font:600 11.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sl .v{font:600 15.5px/1.35 var(--f-num);overflow-wrap:anywhere}
+.sl .v.tx{font:500 14.5px/1.4 var(--f-body)}
+.sl.bad,.sl.bad:hover{border-color:var(--warn);border-width:2px}
+.sl.good{border-color:var(--ok)}
+.sl.fine{opacity:.7}
+.card p.who{font-size:13.5px;color:var(--muted);margin:0}
+.rvl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.rvl li{font-size:14px;color:var(--ink);border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.rvl li.y{border-color:var(--ok)}
+.rvl li b{font-family:var(--f-num)}
+.side textarea{font:inherit;font-size:14.5px;width:100%;min-height:4.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical}
+.chips .chip.on{border-color:var(--pa);background:var(--pa);color:var(--panel)}
+.back{display:inline-block;font:600 .9rem var(--f-num);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+.back:focus-visible{outline:3px solid var(--pa);outline-offset:3px;border-radius:4px}
+</style>
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../">← Recursos de matemàtiques</a>
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Matemàtiques · 3r i 4t ESO · Àlgebra</p>
+      <h1 data-i18n="h1">De l'enunciat a l'equació</h1>
+    </div>
+    <div class="topr">
+      <div class="seg langsw" role="group" aria-label="Idioma / Idioma"><button type="button" data-lang="ca" aria-pressed="true">Valencià</button><button type="button" data-lang="es" aria-pressed="false">Castellano</button></div>
+      <p class="lede" data-i18n="lede">El difícil no és resoldre l'equació: és escriure-la. Ací es tradueix l'enunciat tros a tros, amb la incògnita ben triada i comprovant cada pas.</p>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:16px">
+<section class="card">
+<h2 data-i18n="sim_title">Tradueix, planteja, caça l'error i fes-ho al revés</h2>
+<p data-i18n-html="story">Quatre maneres de treballar el pas del llenguatge verbal a l'algebraic. A <b>Tradueix</b> passes frases soltes a expressions. A <b>Planteja</b> resols problemes guiats: tries la incògnita, tradueixes cada dada acolorida, escrius l'equació, la resols i comproves si la solució té sentit. A <b>Caça l'error</b> busques el pas equivocat en el plantejament d'un company, i a <b>Al revés</b> tries l'enunciat que correspon a una equació. Escriu amb el teclat o amb els botons; per al quadrat, x² o x^2.</p>
+<div class="seg tabs" id="modes" role="group" data-i18n-aria="aria.mode" aria-label="Mode">
+<button type="button" data-m="tr" aria-pressed="true" data-i18n="m_tr">✍️ Tradueix</button>
+<button type="button" data-m="pl" aria-pressed="false" data-i18n="m_pl">🧭 Planteja</button>
+<button type="button" data-m="ca" aria-pressed="false" data-i18n="m_ca">🔍 Caça l'error</button>
+<button type="button" data-m="rv" aria-pressed="false" data-i18n="m_rv">🔁 Al revés</button>
+</div>
+<div class="row" id="tb">
+<div class="seg" id="flt" role="group" data-i18n-aria="aria.flt" aria-label="Tipus de problema">
+<button type="button" data-f="all" aria-pressed="true" data-i18n="flt_all">Tots</button>
+<button type="button" data-f="1g" aria-pressed="false" data-i18n="flt_1g">1r grau</button>
+<button type="button" data-f="sis" aria-pressed="false" data-i18n="flt_sis">Sistemes</button>
+<button type="button" data-f="2g" aria-pressed="false" data-i18n="flt_2g">2n grau (4t)</button>
+</div>
+<button class="btn" type="button" id="nw" data-i18n="nw_tr">Frase nova</button>
+</div>
+<div class="simgrid">
+<div class="simcv">
+<div class="stage txt" id="stage" data-i18n-aria="aria.stage" aria-label="Enunciat i pissarra" role="region"></div>
+</div>
+<div class="side" id="side"></div>
+</div>
+<div class="idea" data-i18n-html="idea"><b>Per a la classe:</b> a «Al revés», cada equip inventa un enunciat per a l'equació de la pantalla i el passa a un altre equip, que l'ha de traduir sense veure-la. Si ix una equació diferent, discutiu qui s'ha equivocat: qui ha escrit l'enunciat o qui l'ha traduït.</div>
+</section>
+
+<section class="card" id="reason"><h2><small data-i18n="rz_eyebrow">Raona-ho</small><span data-i18n="rz_title">Pensa abans de tocar</span></h2><p data-i18n="rz_intro">Quatre maneres d'exprimir el simulador: problemes al revés, afirmacions per a desmuntar, errors d'uns altres i decisions de la vida real. El simulador fa de jutge.</p><div class="seg tabs" id="rztabs" role="group" data-i18n-aria="aria.rz" aria-label="Tipus d&#x27;activitat"><button type="button" data-t="M" aria-pressed="true" data-i18n="rz_tM">🎯 Missions</button><button type="button" data-t="S" aria-pressed="false" data-i18n="rz_tS">Sempre, de vegades o mai?</button><button type="button" data-t="E" aria-pressed="false" data-i18n="rz_tE">Qui té raó?</button><button type="button" data-t="D" aria-pressed="false" data-i18n="rz_tD">Decideix</button></div><div id="rzM" class="rzp"></div><div id="rzS" class="rzp" hidden></div><div id="rzE" class="rzp" hidden></div><div id="rzD" class="rzp" hidden></div></section>
+
+  </main>
+  <footer data-cc style="margin:2.5rem auto 1.5rem;padding:0 16px;max-width:60rem;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit">© Ilde Morales · <a href="https://ildemoralesmates.github.io/" style="color:inherit">Recursos de matemàtiques</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" style="color:inherit">CC BY-NC-SA 4.0</a> · Les imatges i materials de tercers conserven la seua pròpia llicència.</footer>
+</div>
+
+<script>
+const I18N={
+ca:{
+"title":"De l'enunciat a l'equació: traduir i plantejar problemes",
+"eyebrow":"Matemàtiques · 3r i 4t ESO · Àlgebra",
+"h1":"De l'enunciat a l'equació",
+"lede":"El difícil no és resoldre l'equació: és escriure-la. Ací es tradueix l'enunciat tros a tros, amb la incògnita ben triada i comprovant cada pas.",
+"sim_title":"Tradueix, planteja, caça l'error i fes-ho al revés",
+"story":"Quatre maneres de treballar el pas del llenguatge verbal a l'algebraic. A <b>Tradueix</b> passes frases soltes a expressions. A <b>Planteja</b> resols problemes guiats: tries la incògnita, tradueixes cada dada acolorida, escrius l'equació, la resols i comproves si la solució té sentit. A <b>Caça l'error</b> busques el pas equivocat en el plantejament d'un company, i a <b>Al revés</b> tries l'enunciat que correspon a una equació. Escriu amb el teclat o amb els botons; per al quadrat, x² o x^2.",
+"aria.mode":"Mode","aria.flt":"Tipus de problema","aria.stage":"Enunciat i pissarra","aria.kbd":"Símbols",
+"m_tr":"✍️ Tradueix","m_pl":"🧭 Planteja","m_ca":"🔍 Caça l'error","m_rv":"🔁 Al revés",
+"flt_all":"Tots","flt_1g":"1r grau","flt_sis":"Sistemes","flt_2g":"2n grau (4t)",
+"nw_tr":"Frase nova","nw_pl":"Problema nou","nw_ca":"Un altre plantejament","nw_rv":"Equació nova",
+"b_hint":"Pista","b_show":"Mostra-ho","b_solve":"Mostra la resolució",
+"p_bad":"No entenc l'expressió. Exemples: 2x + 3, 2(x + 3), x/4, x² − 1.",
+"p_badq":"Escriu una equació amb un sol signe =, per exemple: x + (x + 5) = 31.",
+"x_gen1":"Encara no. Per a x = {x0}, la teua expressió val {a}, però hauria de valer {b}.",
+"x_gen2":"Encara no. Per a x = {x0} i y = {y0}, la teua expressió val {a}, però hauria de valer {b}.",
+"q_gen":"Aquesta equació no diu el mateix que l'enunciat. Torna a llegir el tros subratllat en lila i fes servir les expressions de la pissarra.",
+"q_gen2":"Alguna de les equacions no correspon a cap dada del problema. Cada tros acolorit de l'enunciat dona una equació.",
+"q_dup":"Has escrit dues vegades la mateixa relació: cal una equació per a cada dada.",
+"ok_e":"✔ Correcte.","ok_eq":"✔ Correcte: diu el mateix que l'enunciat.",
+"tr_prompt":"Escriu l'expressió algebraica. Fes servir <b>x</b> per al nombre desconegut.",
+"tr_ok":"✔ Ben traduït!","tr_read":"Com es llig","tr_expr":"Expressió","tr_your":"La teua resposta",
+"tr_score":"Frases traduïdes: {n}",
+"st_1":"Incògnita","st_2":"Dades","st_3":"Equació","st_4":"Resol","st_5":"Té sentit?","st_6":"Resposta",
+"q1":"1. Què serà x?","q1s":"1. Què seran x i y?",
+"q2":"2. Escriu amb <b>x</b>:","q2s":"2. Escriu amb <b>x</b> i <b>y</b>:",
+"q3":"3. Escriu l'equació que diu el tros lila de l'enunciat:","q3s":"3. Escriu una equació per a cada dada (un sistema):",
+"q4":"4. Resol l'equació. Quant val x?","q4s":"4. Resol el sistema.","q4q":"4. Resol l'equació: escriu les dues solucions.",
+"q5":"5. Quines solucions tenen sentit en aquest problema? Marca-les i comprova-ho.",
+"q6":"6. Respon el que pregunta l'enunciat:",
+"hi1":"La incògnita sol ser el que pregunta el problema, dit amb precisió: què compta i en quines unitats.",
+"hi2":"Fixa't en el tros acolorit. «Més que» suma, «el doble» multiplica per 2, «la tercera part» divideix entre 3… I si una operació afecta un grup, el grup va entre parèntesis.",
+"hi3":"Ja tens les expressions a la pissarra: busca a l'enunciat què ha de ser igual a què.",
+"hi4":"Lleva parèntesis i denominadors, passa les x a un costat i els nombres a l'altre. O prem «Mostra la resolució».",
+"hi4s":"Pots fer-ho per substitució o per reducció. O prem «Mostra la resolució».",
+"hi4q":"Passa-ho tot a un costat (ax² + bx + c = 0) i aplica la fórmula. O prem «Mostra la resolució».",
+"hi5":"Mira què representa x: pot ser negativa una longitud, una edat o un nombre natural?",
+"hi6":"Torna a llegir la pregunta: de vegades no demana x, sinó una altra quantitat que ja tens a la pissarra.",
+"u_ok":"✔ Bona tria.",
+"u_alt":"✔ També és una bona tria! Per a fer el mateix camí que la pissarra, ací farem: {u}.",
+"u_known":"Això ja ho diu l'enunciat: no és desconegut. La incògnita és el que encara no sabem.",
+"u_num":"La incògnita és una quantitat que no coneixem; no pot ser un nombre que ja apareix a l'enunciat.",
+"u_vague":"Massa imprecís: cal dir exactament quina quantitat és x i en quines unitats.",
+"u_notbest":"Es podria, però complica molt el plantejament. Tria la quantitat de la qual depenen totes les altres.",
+"u_mix":"Mesclar moments diferents complica les equacions: millor que totes dues incògnites siguen edats d'ara.",
+"s_ok":"✔ Correcte: {s}.",
+"s_bad":"Encara no. Substitueix el teu valor en l'equació i mira si es compleix.",
+"s_bad2":"Alguna no és solució. Substitueix els teus valors en l'equació (o en les dues equacions).",
+"v_ok":"✔ Exacte.","v_bad":"Torna-ho a pensar.",
+"v_nat":"L'enunciat parla de nombres naturals: la solució negativa no val.",
+"v_len":"Una longitud no pot ser negativa: la solució negativa no té sentit.",
+"v_both":"L'enunciat diu «un nombre», sense més: totes dues solucions valen.",
+"r_ok":"✔ Problema resolt!",
+"r_x":"Compte: això és el valor de x. Torna a llegir què pregunta el problema.",
+"r_bad":"Encara no. Mira la pissarra: què representa cada expressió?",
+"b_unk":"Incògnita","b_eq":"Equació","b_sys":"Sistema","b_res":"Resolució","b_sol":"Solució","b_sols":"Solucions","b_valid":"Té sentit","b_ans":"Resposta","b_chk":"Comprovació",
+"sol_none":"no té solució","sol_inf":"té infinites solucions","sol_dbl":"(solució doble)",
+"rs_lin":"Llevant parèntesis i denominadors i agrupant:","rs_quad":"Tot a un costat:","rs_sys":"Ordenat, el sistema és:","rs_sys2":"Per reducció o substitució:",
+"score_pl":"Problemes resolts: {n} · sense «Mostra-ho»: {m}",
+"ca_intro":"{w} ha plantejat aquest problema, però un dels passos té un error. Toca el pas equivocat.",
+"ca_by":"Plantejament de {w}",
+"ca_fix":"Ben trobat! Ara escriu-lo bé:",
+"c_conseq":"Aquest pas és coherent amb els anteriors: si està malament, és perquè arrossega un error d'abans. Busca on comença.",
+"c_sol":"La resolució està ben feta a partir de l'equació: l'error està en el plantejament.",
+"c_fine":"Aquest pas està bé.",
+"c_same":"Això és el mateix que havia escrit {w}.",
+"c_not":"Encara no és correcte. Torna a llegir el tros de l'enunciat.",
+"c_ok":"✔ Corregit! {e}",
+"c_now":"Corregit",
+"score_ca":"Errors caçats: {n}",
+"rv_q":"Quin enunciat es tradueix per aquesta equació?",
+"rv_qs":"Quin enunciat es tradueix per aquest sistema?",
+"rv_wrap":"{f}, obtens {v}.",
+"rv_x":"x és un nombre desconegut.",
+"rv_ok":"✔ Correcte!","rv_ko":"No: aquest enunciat es tradueix per {e}.",
+"rv_list":"Cada enunciat, traduït:",
+"rv_inv":"Ara inventa'n un altre, amb un context diferent (diners, edats, una figura…), que també es traduïsca per aquesta equació:",
+"rv_tip":"Per a comprovar-lo, passa'l a un company perquè el traduïsca sense veure l'equació.",
+"score_rv":"Equacions encertades a la primera: {n}",
+"x_mulyears":"Que passen anys vol dir sumar-los, no multiplicar.",
+"x_onlyone":"El temps passa igual per a tots: també cal sumar-li (o restar-li) els anys.",
+"x_paren":"L'operació afecta tot el grup: cal un parèntesi.",
+"x_parenX":"Això seria aplicar l'operació a tot el grup. Ací només afecta el nombre: no hi va parèntesi.",
+"x_swap":"Està al revés: llig bé qui és el doble (o el triple) de qui.",
+"x_more":"«Més que» es tradueix sumant, no multiplicant.",
+"x_moreminus":"Si n'hi ha més, cal sumar, no restar.",
+"x_forgot":"Falta una part: el total és la suma de tots dos grups.",
+"x_cons":"Consecutiu vol dir el següent: se suma 1, no es multiplica.",
+"x_cons2":"Eixe és el segon; el tercer encara és un més.",
+"x_perim":"El perímetre suma els quatre costats: dues altures i dues bases.",
+"x_area":"Això és l'àrea (base per altura), no el perímetre.",
+"x_perim2":"Això és el perímetre; l'àrea és base per altura.",
+"x_part":"«La tercera (o la quarta) part» vol dir dividir, no multiplicar ni restar.",
+"x_spent":"Això és el que s'ha gastat, no el que queda.",
+"x_heads":"Cada animal té un sol cap: el nombre de caps és el nombre d'animals.",
+"x_legs":"Mira quina lletra és cada animal: les gallines tenen 2 potes i els conills, 4.",
+"x_legs2":"Les potes no són el nombre d'animals: cada animal en té més d'una.",
+"x_swapdata":"Has canviat les dades: llig bé quin nombre va amb cada cosa.",
+"x_pricesw":"Cada preu va amb el seu tipus d'entrada: mira què és x i què és y.",
+"x_ago":"«Fa … anys» vol dir restar els anys, no sumar-los.",
+"x_order":"En una resta l'ordre importa: es fa del primer que es diu (o del total) menys l'altre.",
+"x_paren2":"Cal multiplicar per tota l'expressió: sense parèntesi només en multipliques una part.",
+"x_prodsum":"Producte vol dir multiplicar, no sumar.",
+"x_resta":"Al quadrat li restes el doble: primer x² i després − 2x, no al revés.",
+"x_doble":"El doble del nombre és 2x, no 2.",
+"x_both":"El marc hi és pels dos costats: cal sumar 2x, no x.",
+"x_sqall":"Ací només s'eleva al quadrat el nombre, no la suma.",
+"x_sqdist":"El quadrat d'una suma no és la suma dels quadrats: falta el doble producte.",
+"x_even":"x + 2 no sempre és parell: amb x = 3 dona 5. Un parell és el doble d'un enter: 2x.",
+"x_odd":"x + 1 no sempre és senar: amb x = 3 dona 4. Un senar és un parell més 1.",
+"x_perc":"El {a} % vol dir {a} de cada 100: es multiplica per {a}/100.",
+"x_perc2":"No se sumen {a} unitats, sinó el {a} % del nombre.",
+"x_mul2":"Si un kg val x, {a} kg valen {a} vegades x.",
+"x_divsum":"L'altre és el que falta fins a la suma: es resta, no es divideix.",
+"x_inv":"−x és l'oposat. L'invers és 1 dividit entre el nombre.",
+"x_sqsum":"Això és el quadrat de la suma. Ací es fa primer cada quadrat i després se sumen.",
+"x_digits":"Cada desena val 10: el nombre és 10 · {a} + x.",
+"x_half":"La meitat del nombre és x/2, no 1/2.",
+"tr.dob.q":"el doble d'un nombre, més {a}","tr.dob.st":"[el doble d'un nombre] més {a}",
+"tr.dobsum.q":"el doble de la suma d'un nombre i {a}","tr.dobsum.st":"el doble de [la suma d'un nombre i {a}]",
+"tr.menys.q":"un nombre menys {a}","tr.menys.st":"[un nombre] menys {a}: primer va el nombre",
+"tr.menysR.q":"{a} menys un nombre","tr.menysR.st":"[{a}] menys un nombre: primer va el {a}",
+"tr.quad.q":"el quadrat d'un nombre, més {a}","tr.quad.st":"[el quadrat d'un nombre] més {a}",
+"tr.quadsum.q":"el quadrat de la suma d'un nombre i {a}","tr.quadsum.st":"el quadrat de [la suma d'un nombre i {a}]",
+"tr.meitat.q":"la meitat d'un nombre, menys {a}","tr.meitat.st":"[la meitat d'un nombre] menys {a}",
+"tr.meitatdif.q":"la meitat de la diferència entre un nombre i {a}","tr.meitatdif.st":"la meitat de [la diferència entre un nombre i {a}]",
+"tr.terc.q":"la tercera part d'un nombre","tr.terc.st":"la tercera part → [dividir entre 3]",
+"tr.cons3.q":"la suma de tres nombres consecutius, si el primer és x","tr.cons3.st":"[x] + [el següent: x + 1] + [el següent: x + 2]",
+"tr.parell.q":"un nombre parell qualsevol (x és un nombre enter)","tr.parell.st":"parell = [el doble d'un enter]",
+"tr.senar.q":"un nombre senar qualsevol (x és un nombre enter)","tr.senar.st":"senar = [un parell] més 1 (o menys 1)",
+"tr.perc.q":"el {a} % d'un nombre","tr.perc.st":"{a} % = [{a} de cada 100] → multiplicar per {a}/100",
+"tr.augm.q":"un nombre augmentat en el seu {a} %","tr.augm.st":"[el nombre] + [el {a} % del nombre]",
+"tr.dins.q":"l'edat que tindrà dins de {a} anys algú que ara en té x","tr.dins.st":"[l'edat d'ara] + [els {a} anys que passen]",
+"tr.fa.q":"l'edat que tenia fa {a} anys algú que ara en té x","tr.fa.st":"[l'edat d'ara] − [{a} anys]",
+"tr.kg.q":"el preu de {a} kg de pomes, si el kg val x €","tr.kg.st":"{a} vegades [el preu d'un kg]",
+"tr.altre.q":"si dos nombres sumen {a} i un és x, l'altre","tr.altre.st":"[el total] menys [el que ja tens]",
+"tr.invers.q":"l'invers d'un nombre","tr.invers.st":"invers = [1 dividit entre el nombre]",
+"tr.sumquad.q":"la suma dels quadrats de dos nombres consecutius, si el primer és x","tr.sumquad.st":"[el quadrat del primer] + [el quadrat del segon]",
+"tr.xifres.q":"un nombre de dues xifres amb {a} desenes i x unitats","tr.xifres.st":"[{a} desenes = 10 · {a}] + [x unitats]",
+"tr.tripmeit.q":"el triple d'un nombre menys la seua meitat","tr.tripmeit.st":"[el triple: 3x] − [la meitat: x/2]",
+"tr.rectar.q":"l'àrea d'un rectangle d'altura x amb la base {a} cm més llarga que l'altura","tr.rectar.st":"[altura] · [base: x + {a}]",
+"p.edat.t":"Una mare té [0|{m} anys] i el seu fill, [1|{h} anys]. [e|Dins de quants anys l'edat de la mare serà el triple de la del fill?]",
+"p.edat.u0":"x = anys que han de passar","p.edat.u1":"x = l'edat de la mare","p.edat.u2":"x = 3, perquè diu «el triple»",
+"p.edat.f0":"Edat de la mare dins de x anys","p.edat.f1":"Edat del fill dins de x anys","p.edat.a0":"Anys",
+"p.edat.chk":"Dins de {x} anys, la mare tindrà {a} anys i el fill {b}: 3 · {b} = {a}. ✔",
+"p.cine.t":"En una sessió de cine hi ha [e|{n} persones] entre adults i xiquets. [0|Hi ha {d} xiquets més que adults.] Quants xiquets hi ha?",
+"p.cine.u0":"x = nombre d'adults","p.cine.u1":"x = nombre de xiquets","p.cine.u2":"x = {n}, el total de persones",
+"p.cine.f0":"Nombre de xiquets","p.cine.a0":"Xiquets",
+"p.cine.chk":"Hi ha {x} adults i {k} xiquets: {k} − {x} = {d} i {x} + {k} = {n}. ✔",
+"p.cons3.t":"Busca [0|tres nombres naturals consecutius] la [e|suma dels quals és {s}].",
+"p.cons3.u0":"x = el més xicotet dels tres","p.cons3.u1":"x = el nombre del mig","p.cons3.u2":"x = {s}, la suma",
+"p.cons3.f0":"El segon nombre","p.cons3.f1":"El tercer nombre","p.cons3.a0":"El primer","p.cons3.a1":"El segon","p.cons3.a2":"El tercer",
+"p.cons3.chk":"{a} + {b} + {c} = {s}, i són consecutius. ✔",
+"p.rect1.t":"Un rectangle té [e|{p} cm de perímetre] i [0|la base mesura {d} cm més que l'altura]. Quant mesura cada costat?",
+"p.rect1.u0":"x = l'altura del rectangle (cm)","p.rect1.u1":"x = la base del rectangle (cm)","p.rect1.u2":"x = {p} cm, el perímetre",
+"p.rect1.f0":"Base del rectangle","p.rect1.a0":"Altura (cm)","p.rect1.a1":"Base (cm)",
+"p.rect1.chk":"Altura {x} cm i base {b} cm: 2 · {x} + 2 · {b} = {p} cm. ✔",
+"p.diners.t":"L'Anna gasta [0|la tercera part dels seus diners] en un llibre i [1|la quarta part] en un còmic. [e|Li queden {r} €.] Quants diners tenia?",
+"p.diners.u0":"x = els diners que tenia al principi (€)","p.diners.u1":"x = {r} €, el que li queda","p.diners.u2":"x = el preu del llibre",
+"p.diners.f0":"Preu del llibre","p.diners.f1":"Preu del còmic","p.diners.a0":"Diners (€)",
+"p.diners.chk":"Llibre: {x} : 3 = {a} €. Còmic: {x} : 4 = {b} €. Li queden {x} − {a} − {b} = {r} €. ✔",
+"p.granja.t":"En una granja hi ha gallines i conills. En total es compten [0|{c} caps] i [1|{p} potes]. Quantes gallines i quants conills hi ha?",
+"p.granja.u0":"x = nombre de gallines, y = nombre de conills","p.granja.u1":"x = nombre de conills, y = nombre de gallines","p.granja.u2":"x = {c} caps, y = {p} potes",
+"p.granja.f0":"Nombre de caps","p.granja.f1":"Nombre de potes","p.granja.a0":"Gallines","p.granja.a1":"Conills",
+"p.granja.chk":"{x} gallines i {y} conills: {x} + {y} = {c} caps i 2 · {x} + 4 · {y} = {p} potes. ✔",
+"p.entrades.t":"Per a un concert es venen [0|{n} entrades]: les de pista valen {a} € i les de grada, {b} €. [1|S'han recaptat {r} €.] Quantes entrades de cada tipus s'han venut?",
+"p.entrades.u0":"x = entrades de pista, y = entrades de grada","p.entrades.u1":"x = entrades de grada, y = entrades de pista","p.entrades.u2":"x = {a} €, y = {b} €",
+"p.entrades.f0":"Entrades venudes","p.entrades.f1":"Diners recaptats (€)","p.entrades.a0":"Pista","p.entrades.a1":"Grada",
+"p.entrades.chk":"{x} + {y} = {n} entrades i {a} · {x} + {b} · {y} = {r} €. ✔",
+"p.edats2.t":"Ara, [0|les edats de la Marta i el seu germà sumen {s} anys]. [1|Fa {k} anys, l'edat de la Marta era el doble de la del germà.] Quants anys té cadascú ara?",
+"p.edats2.u0":"x = l'edat actual de la Marta, y = l'edat actual del germà","p.edats2.u1":"x = l'edat de la Marta fa {k} anys, y = l'edat del germà ara","p.edats2.u2":"x = {k}, y = {s}",
+"p.edats2.f0":"Suma de les edats d'ara","p.edats2.f1":"Edat de la Marta fa {k} anys","p.edats2.f2":"Edat del germà fa {k} anys","p.edats2.a0":"Marta","p.edats2.a1":"Germà",
+"p.edats2.chk":"Ara: {x} + {y} = {s}. Fa {k} anys tenien {a} i {b}, i 2 · {b} = {a}. ✔",
+"p.sumdif.t":"[0|La suma de dos nombres és {s}] i [1|la seua diferència és {d}]. Quins nombres són?",
+"p.sumdif.u0":"x = el nombre gran, y = el xicotet","p.sumdif.u1":"x = el xicotet, y = el gran","p.sumdif.u2":"x = {s}, y = {d}",
+"p.sumdif.f0":"Suma dels dos nombres","p.sumdif.f1":"Diferència dels dos nombres","p.sumdif.a0":"El gran","p.sumdif.a1":"El xicotet",
+"p.sumdif.chk":"{x} + {y} = {s} i {x} − {y} = {d}. ✔",
+"p.consprod.t":"Busca [0|dos nombres naturals consecutius] el [e|producte dels quals és {p}].",
+"p.consprod.u0":"x = el més xicotet dels dos","p.consprod.u1":"x = el més gran dels dos","p.consprod.u2":"x = {p}, el producte",
+"p.consprod.f0":"El nombre següent","p.consprod.a0":"El menor","p.consprod.a1":"El major",
+"p.consprod.chk":"{x} · {b} = {p}, i són naturals consecutius. ✔",
+"p.rectarea.t":"[0|La base d'un rectangle mesura {d} cm més que l'altura] i [e|la seua àrea és {A} cm²]. Quant mesuren els costats?",
+"p.rectarea.u0":"x = l'altura (cm)","p.rectarea.u1":"x = la base (cm)","p.rectarea.u2":"x = {A} cm², l'àrea",
+"p.rectarea.f0":"Base","p.rectarea.a0":"Altura (cm)","p.rectarea.a1":"Base (cm)",
+"p.rectarea.chk":"{x} · {b} = {A} cm². ✔",
+"p.quadrat.t":"[0|Si al quadrat d'un nombre li restes el seu doble], [e|obtens {v}]. Quin nombre pot ser?",
+"p.quadrat.u0":"x = el nombre","p.quadrat.u1":"x = el quadrat del nombre","p.quadrat.u2":"x = {v}",
+"p.quadrat.f0":"El quadrat del nombre menys el seu doble","p.quadrat.a0":"Una solució","p.quadrat.a1":"L'altra",
+"p.quadrat.chk":"{r}² − 2 · {r} = {v} i ({q})² − 2 · ({q}) = {v}. Tots dos valen. ✔",
+"p.marc.t":"Una foto de [0|{a} cm] × [1|{b} cm] es posa en un marc d'amplada constant. [e|La foto amb el marc ocupa {A} cm².] Quina amplada té el marc?",
+"p.marc.u0":"x = l'amplada del marc (cm)","p.marc.u1":"x = {a} cm, l'amplada de la foto","p.marc.u2":"x = el marc",
+"p.marc.f0":"Amplada total, amb el marc","p.marc.f1":"Altura total, amb el marc","p.marc.a0":"Amplada del marc (cm)",
+"p.marc.chk":"({a} + 2 · {x}) · ({b} + 2 · {x}) = {w} · {h} = {A} cm². ✔",
+"rv.r1.o0":"si al doble d'un nombre li sumes {a}","rv.r1.o1":"si a un nombre li sumes {a} i dobles el resultat","rv.r1.o2":"si a un nombre li sumes el doble de {a}","rv.r1.o3":"si a un nombre li sumes {a} i divideixes el resultat entre 2",
+"rv.r2.o0":"si al quadrat d'un nombre li sumes {a}","rv.r2.o1":"si a un nombre li sumes {a} i eleves el resultat al quadrat","rv.r2.o2":"si al quadrat d'un nombre li sumes el quadrat de {a}","rv.r2.o3":"si multipliques per {a} el quadrat d'un nombre",
+"rv.r3.o0":"si a un nombre li restes {a}","rv.r3.o1":"si a {a} li restes un nombre","rv.r3.o2":"si al doble d'un nombre li restes {a}","rv.r3.o3":"si a {a} li restes el doble d'un nombre",
+"rv.r4.o0":"si a la meitat d'un nombre li sumes {a}","rv.r4.o1":"si a un nombre li sumes {a} i en fas la meitat","rv.r4.o2":"si a un nombre li sumes la meitat de {a}","rv.r4.o3":"si a la meitat d'un nombre li restes {a}",
+"rv.r5.o0":"si sumes un nombre i el següent","rv.r5.o1":"si multipliques un nombre pel següent","rv.r5.o2":"si sumes un nombre i el seu doble","rv.r5.o3":"si sumes un nombre i el que és dues unitats més gran",
+"rv.r6.i":"x és l'edat que té ara en Pau.",
+"rv.r6.o0":"Dins de {a} anys, en Pau tindrà el doble d'anys que ara.","rv.r6.o1":"Fa {a} anys, en Pau tenia la meitat d'anys que ara.","rv.r6.o2":"El doble de l'edat que tindrà en Pau dins de {a} anys és {v}.","rv.r6.o3":"Si al doble de l'edat d'en Pau li restes {a}, obtens {v}.",
+"rv.r7.i":"x són els diners que tenia al principi.",
+"rv.r7.o0":"Gaste {a} € i em queda la tercera part del que tenia.","rv.r7.o1":"Gaste la tercera part dels meus diners i em queden {a} €.","rv.r7.o2":"La tercera part dels meus diners són {a} €.","rv.r7.o3":"Gaste {a} €, i la tercera part del que em queda són {v} €.",
+"rv.r8.i":"x i y són nombres d'animals d'una granja de gallines i conills.",
+"rv.r8.o0":"x gallines i y conills: en total, {c} caps i {p} potes.","rv.r8.o1":"x conills i y gallines: en total, {c} caps i {p} potes.","rv.r8.o2":"x gallines i y conills: en total, {p} caps i {c} potes.","rv.r8.o3":"x gallines i y conills: hi ha {c} gallines més que conills i {p} potes.",
+"rv.r9.i":"x és la quantitat desconeguda.",
+"rv.r9.o0":"Un rectangle té una altura x, una base {a} cm més llarga que l'altura i una àrea de {v} cm².","rv.r9.o1":"Un rectangle té una altura x, una base {a} cm més llarga que l'altura i un perímetre de {v} cm.","rv.r9.o2":"Si a l'àrea d'un quadrat de costat x li afegim {a} cm², obtenim {v} cm².","rv.r9.o3":"Un nombre més {a} vegades el mateix nombre fa {v}.",
+"f_r":"Resposta =","m3.l":"Conills =","d1.l0":"Mesos","d2.l0":"Costat","d3.l0":"Adults","d3.l1":"Xiquets",
+"m1.q":"Tres nombres consecutius sumen <b>48</b>. Quin és el <b>més gran</b>?",
+"m1_x":"15 és x, el més xicotet. El problema demana el més gran.",
+"m1_f":"Planteja x + (x + 1) + (x + 2) = 48 i resol-la. Després, mira què pregunta.",
+"m1_ok":"✔ Missió complida! 3x + 3 = 48, x = 15, i el més gran és 15 + 2 = 17.",
+"m1.more":"Si en compte de x = el més xicotet tries x = el del mig, quina equació ix? És més fàcil?",
+"m2.q":"La Laia té x anys. <b>Dins de 6 anys</b> tindrà el <b>doble</b> de l'edat que tenia <b>fa 4 anys</b>. Quants anys té?",
+"m2_f":"Dins de 6 anys: x + 6. Fa 4 anys: x − 4. Quina equació diu «el doble»?",
+"m2_ok":"✔ Missió complida! x + 6 = 2(x − 4) → x + 6 = 2x − 8 → x = 14. Comprovació: 20 = 2 · 10.",
+"m2.more":"Què passa si escrius x + 6 = 2x − 4, sense parèntesi? Quina edat ix i per què no quadra amb l'enunciat?",
+"m3.q":"En una granja hi ha <b>20 caps</b> i <b>56 potes</b> entre gallines i conills. Quants <b>conills</b> hi ha?",
+"m3_sw":"12 són les gallines. Quants conills queden?",
+"m3_f":"Planteja x + y = 20 i 2x + 4y = 56, amb x gallines i y conills.",
+"m3_ok":"✔ Missió complida! 12 gallines i 8 conills: 24 + 32 = 56 potes.",
+"m3.more":"Sense equacions: si tots foren gallines, quantes potes hi hauria? Quantes en falten? Què vol dir cada parell de potes que falta?",
+"m4.q":"El producte de dos nombres naturals consecutius és <b>132</b>. Quin és el <b>menor</b>?",
+"m4_neg":"−12 resol l'equació, però no és un nombre natural.",
+"m4_f":"Planteja x(x + 1) = 132, és a dir, x² + x − 132 = 0.",
+"m4_ok":"✔ Missió complida! x² + x − 132 = 0 dona x = 11 o x = −12. Com que són naturals: 11 i 12.",
+"m4.more":"Si l'enunciat diguera «nombres enters», quantes parelles hi hauria?",
+"m5.q":"Una foto de <b>20 cm × 30 cm</b> amb un marc d'amplada constant ocupa <b>816 cm²</b>. Quina és l'amplada del marc, en cm?",
+"m5_4":"Amb 4 cm: (20 + 4)(30 + 4) = 816? Sí… però això és oblidar que el marc hi és pels dos costats. Amb el marc, la foto fa 20 + 2x.",
+"m5_neg":"Aquesta solució de l'equació no té sentit: una amplada no pot ser negativa.",
+"m5_f":"Planteja (20 + 2x)(30 + 2x) = 816: el marc hi és pels dos costats.",
+"m5_ok":"✔ Missió complida! 4x² + 100x − 216 = 0 → x² + 25x − 54 = 0 → x = 2 (l'altra, −27, no té sentit). 24 · 34 = 816.",
+"m5.more":"Qui oblide el 2 i plantege (20 + x)(30 + x) = 816 obtindrà 4 cm. Per què no avisa l'equació d'aquest error?",
+"s1.q":"«“El doble d'un nombre, més 3” i “el doble de la suma d'un nombre i 3” valen el mateix.»",
+"s1.h":"Prova amb x = 0: 2 · 0 + 3 i 2 · (0 + 3).",
+"s1.e":"Mai: 2x + 3 i 2(x + 3) = 2x + 6 sempre es diferencien en 3, siga quin siga x.",
+"s2.q":"«Per a qualsevol nombre x, 10 − x i x − 10 valen el mateix.»",
+"s2.h":"Prova amb x = 10 i amb x = 4.",
+"s2.e":"De vegades, i només per a x = 10, on totes dues valen 0. Per a la resta són oposades: 10 − 4 = 6 i 4 − 10 = −6. En una resta, l'ordre importa.",
+"s2_cx_no":"Amb x = 10 totes dues valen 0: ací sí que coincideixen. Busca un altre valor.",
+"s3.q":"«La tercera part d'un nombre és més xicoteta que el nombre.»",
+"s3.h":"I si el nombre és negatiu?",
+"s3.e":"De vegades: per a x positiu, sí. Per a x = 0 són iguals, i per a x negatiu la tercera part és més gran: −9 : 3 = −3, i −3 > −9.",
+"s3_cx_no":"Amb x = {0}, la tercera part és {1}, que sí que és més xicoteta. Busca un altre valor.",
+"s4.q":"«(x + 3)² = x² + 9»",
+"s4.h":"Desenvolupa (x + 3)(x + 3), o prova amb x = 1.",
+"s4.e":"De vegades, només per a x = 0. En general, (x + 3)² = x² + 6x + 9: falta el doble producte, 6x.",
+"s4_cx_no":"Amb x = 0 totes dues valen 9. Busca un altre valor.",
+"s5.q":"«Si dos nombres sumen 20 i un és x, l'altre és 20 − x.»",
+"s5.h":"Prova amb x = 7: quin és l'altre?",
+"s5.e":"Sempre: x + (20 − x) = 20, siga quin siga x.",
+"s6.q":"«Augmentar un preu x en un 20 % dona 1,2x.»",
+"s6.h":"Calcula 50 + 20 % de 50, i després 1,2 · 50.",
+"s6.e":"Sempre: x + 0,2x = 1,2x. Per això, augmentar un 20 % és el mateix que multiplicar per 1,2.",
+"e1.ctx":"L'enunciat diu: «<b>En Pau té 3 anys més que la Laia</b>». Si x és l'edat de la Laia, com s'escriu l'edat d'en Pau?",
+"e1.n0":"Ana","e1.n1":"Biel","e1.s0":"x + 3.","e1.s1":"3x.",
+"e1.w0":"«Més que» compara sumant: en Pau té els anys de la Laia i 3 més.","e1.w1":"Perquè la x sempre va primer.","e1.w2":"Perquè 3x seria massa gran.",
+"e1.frame":"Biel, 3x no és l'edat d'en Pau perquè…",
+"e1.model":"Biel, 3x seria el triple de l'edat de la Laia. «3 anys més que» vol dir sumar 3: x + 3. Comprova-ho: si la Laia en té 10, en Pau en té 13, no 30.",
+"e2.ctx":"Tradueix: «<b>el doble de la suma d'un nombre i 4</b>».",
+"e2.n0":"Carla","e2.n1":"Dani","e2.s0":"2x + 4.","e2.s1":"2(x + 4).",
+"e2.w0":"El doble afecta tota la suma, x + 4: per això cal el parèntesi.","e2.w1":"Perquè 2(x + 4) és més llarga.","e2.w2":"Perquè el 4 sempre va dins d'un parèntesi.",
+"e2.frame":"Carla, 2x + 4 no és el doble de la suma perquè…",
+"e2.model":"Carla, 2x + 4 vol dir «el doble d'un nombre, més 4»: només dupliques la x. L'enunciat diu que primer se suma, x + 4, i després es duplica tot: 2(x + 4) = 2x + 8.",
+"e3.ctx":"«<b>Tres nombres consecutius sumen 51.</b>» Quina equació hi correspon?",
+"e3.n0":"Eva","e3.n1":"Pau","e3.s0":"x + 2x + 3x = 51.","e3.s1":"x + (x + 1) + (x + 2) = 51.",
+"e3.w0":"Consecutiu vol dir el següent: cada nombre és l'anterior més 1.","e3.w1":"Perquè 51 és senar.","e3.w2":"Perquè sempre cal posar parèntesis.",
+"e3.frame":"Eva, x, 2x i 3x no són consecutius perquè…",
+"e3.model":"Eva, x, 2x i 3x són un nombre, el seu doble i el seu triple: amb x = 5 serien 5, 10 i 15, que no són consecutius. Els consecutius de 5 són 6 i 7: x + 1 i x + 2. L'equació és 3x + 3 = 51, i x = 16: 16, 17 i 18.",
+"e4.ctx":"«En una classe de 28 alumnes <b>hi ha 6 xics més que xiques</b>.» Si x és el nombre de xiques, quina equació hi correspon?",
+"e4.n0":"Marta","e4.n1":"Joan","e4.s0":"x + (x + 6) = 28.","e4.s1":"x + (x − 6) = 28.",
+"e4.w0":"Hi ha més xics: els xics són les xiques més 6.","e4.w1":"Perquè les restes donen solucions negatives.","e4.w2":"Perquè 6 és parell.",
+"e4.frame":"Joan, els xics no són x − 6 perquè…",
+"e4.model":"Joan, si hi ha més xics que xiques, el nombre de xics és més gran que x: x + 6. Amb x − 6 hi hauria 6 xics menys. Comprova-ho: la Marta obté x = 11 xiques i 17 xics, i 17 − 11 = 6.",
+"e5.ctx":"«<b>El producte de dos nombres consecutius és 30.</b>» L'equació x(x + 1) = 30 dona x = 5 o x = −6.",
+"e5.n0":"Laia","e5.n1":"Nil","e5.s0":"Hi ha dues parelles: 5 i 6, i també −6 i −5.","e5.s1":"Només 5 i 6: les solucions negatives no valen mai.",
+"e5.w0":"L'enunciat parla de nombres, sense dir naturals: (−6) · (−5) = 30 també compleix.","e5.w1":"Perquè una equació de segon grau sempre té dues solucions.","e5.w2":"Perquè els negatius sempre valen.",
+"e5.frame":"Nil, la solució negativa ací sí que val perquè…",
+"e5.model":"Nil, una solució es descarta quan no té sentit en el problema: una longitud, una edat o un nombre natural no poden ser negatius. Però ací diu «nombres», sense més: −6 i −5 són consecutius i el seu producte és 30. Si diguera «nombres naturals», sí que caldria descartar-la.",
+"e6.ctx":"«<b>Gaste la quarta part dels meus diners i 5 € més.</b>» Si x són els diners que tenia, quant he gastat?",
+"e6.n0":"Aina","e6.n1":"Joan","e6.s0":"x/4 + 5.","e6.s1":"(x + 5)/4.",
+"e6.w0":"Primer es fa la quarta part dels diners i després se sumen 5 €: el 5 no es divideix.","e6.w1":"Perquè les fraccions sempre van primer.","e6.w2":"Perquè 5 és menys que x.",
+"e6.frame":"Joan, (x + 5)/4 no és el que he gastat perquè…",
+"e6.model":"Joan, (x + 5)/4 seria la quarta part de la suma dels diners i 5 €. L'enunciat diu que gaste x/4 i, a més, 5 €: x/4 + 5. Amb 40 €: 10 + 5 = 15 €, no 45 : 4.",
+"e7.ctx":"Han resolt un problema i els ix x = 7. Com ho comproven?",
+"e7.n0":"Ana","e7.n1":"Biel","e7.s0":"Substituïsc x = 7 en l'equació i es compleix: ja està bé.","e7.s1":"Ho comprove en l'enunciat: calcule cada quantitat i mire si es compleixen les condicions.",
+"e7.w0":"Si l'equació està mal plantejada, la solució també la compleix: només l'enunciat detecta l'error.","e7.w1":"Perquè l'equació és més llarga.","e7.w2":"Perquè 7 és un nombre primer.",
+"e7.frame":"Ana, comprovar en l'equació no basta perquè…",
+"e7.model":"Ana, substituir en l'equació només demostra que l'has resolta bé. Si t'has equivocat en plantejar-la, el 7 complirà la teua equació però no el problema. Comprovar en l'enunciat revisa les dues coses alhora: el plantejament i la resolució.",
+"d1.q":"Gimnàs <b>A</b>: 30 € de matrícula i 20 € al mes. Gimnàs <b>B</b>: 35 € al mes, sense matrícula. A partir de <b>quants mesos</b> ix més barat el gimnàs A?",
+"d1_eq":"Amb 2 mesos costen igual (70 €). Es demana a partir de quan A ix més barat.",
+"d1_n":"Escriu el preu de cada gimnàs després de x mesos: 30 + 20x i 35x. Quan és 30 + 20x més xicotet?",
+"d1_ok":"✔ Ben decidit! 30 + 20x = 35x dona x = 2 (empat). Des del tercer mes, A ix més barat: 90 € enfront de 105 €.",
+"d1.more":"I si la matrícula del gimnàs A fora de 60 €?",
+"d2.q":"Un jardí quadrat es fa més gran: <b>cada costat s'allarga 3 m</b> i ara fa <b>100 m²</b>. Quant mesurava el costat abans?",
+"d2_new":"10 m és el costat nou. Abans mesurava 3 m menys.",
+"d2_neg":"Eixa solució de l'equació no té sentit: un costat no pot ser negatiu.",
+"d2_n":"Planteja (x + 3)² = 100.",
+"d2_ok":"✔ Ben decidit! (x + 3)² = 100 → x + 3 = 10 (o −10) → x = 7 m. La solució −13 no té sentit.",
+"d2.more":"L'àrea ha passat de 49 m² a 100 m². Per què no ha crescut només 3 · 3 = 9 m²?",
+"d3.q":"Una entrada d'adult val <b>8 €</b> i una de xiquet, <b>5 €</b>. Un grup de <b>12 persones</b> paga <b>81 €</b>. Quants adults i quants xiquets hi ha?",
+"d3_sw":"Ho tens al revés: 5 adults i 7 xiquets pagarien 40 + 35 = 75 €.",
+"d3_n":"Planteja x + y = 12 i 8x + 5y = 81.",
+"d3_ok":"✔ Ben decidit! 7 adults i 5 xiquets: 56 + 25 = 81 €.",
+"idea":"<b>Per a la classe:</b> a «Al revés», cada equip inventa un enunciat per a l'equació de la pantalla i el passa a un altre equip, que l'ha de traduir sense veure-la. Si ix una equació diferent, discutiu qui s'ha equivocat: qui ha escrit l'enunciat o qui l'ha traduït."
+},
+es:{
+"title":"Del enunciado a la ecuación: traducir y plantear problemas",
+"eyebrow":"Matemáticas · 3.º y 4.º ESO · Álgebra",
+"h1":"Del enunciado a la ecuación",
+"lede":"Lo difícil no es resolver la ecuación: es escribirla. Aquí se traduce el enunciado trozo a trozo, con la incógnita bien elegida y comprobando cada paso.",
+"sim_title":"Traduce, plantea, caza el error y hazlo al revés",
+"story":"Cuatro maneras de trabajar el paso del lenguaje verbal al algebraico. En <b>Traduce</b> pasas frases sueltas a expresiones. En <b>Plantea</b> resuelves problemas guiados: eliges la incógnita, traduces cada dato coloreado, escribes la ecuación, la resuelves y compruebas si la solución tiene sentido. En <b>Caza el error</b> buscas el paso equivocado en el planteamiento de un compañero, y en <b>Al revés</b> eliges el enunciado que corresponde a una ecuación. Escribe con el teclado o con los botones; para el cuadrado, x² o x^2.",
+"aria.mode":"Modo","aria.flt":"Tipo de problema","aria.stage":"Enunciado y pizarra","aria.kbd":"Símbolos",
+"m_tr":"✍️ Traduce","m_pl":"🧭 Plantea","m_ca":"🔍 Caza el error","m_rv":"🔁 Al revés",
+"flt_all":"Todos","flt_1g":"1.er grado","flt_sis":"Sistemas","flt_2g":"2.º grado (4.º)",
+"nw_tr":"Frase nueva","nw_pl":"Problema nuevo","nw_ca":"Otro planteamiento","nw_rv":"Ecuación nueva",
+"b_hint":"Pista","b_show":"Muéstralo","b_solve":"Muestra la resolución",
+"p_bad":"No entiendo la expresión. Ejemplos: 2x + 3, 2(x + 3), x/4, x² − 1.",
+"p_badq":"Escribe una ecuación con un solo signo =, por ejemplo: x + (x + 5) = 31.",
+"x_gen1":"Todavía no. Para x = {x0}, tu expresión vale {a}, pero debería valer {b}.",
+"x_gen2":"Todavía no. Para x = {x0} e y = {y0}, tu expresión vale {a}, pero debería valer {b}.",
+"q_gen":"Esta ecuación no dice lo mismo que el enunciado. Vuelve a leer el trozo subrayado en lila y usa las expresiones de la pizarra.",
+"q_gen2":"Alguna de las ecuaciones no corresponde a ningún dato del problema. Cada trozo coloreado del enunciado da una ecuación.",
+"q_dup":"Has escrito dos veces la misma relación: hace falta una ecuación para cada dato.",
+"ok_e":"✔ Correcto.","ok_eq":"✔ Correcto: dice lo mismo que el enunciado.",
+"tr_prompt":"Escribe la expresión algebraica. Usa <b>x</b> para el número desconocido.",
+"tr_ok":"✔ ¡Bien traducido!","tr_read":"Cómo se lee","tr_expr":"Expresión","tr_your":"Tu respuesta",
+"tr_score":"Frases traducidas: {n}",
+"st_1":"Incógnita","st_2":"Datos","st_3":"Ecuación","st_4":"Resuelve","st_5":"¿Tiene sentido?","st_6":"Respuesta",
+"q1":"1. ¿Qué será x?","q1s":"1. ¿Qué serán x e y?",
+"q2":"2. Escribe con <b>x</b>:","q2s":"2. Escribe con <b>x</b> e <b>y</b>:",
+"q3":"3. Escribe la ecuación que dice el trozo lila del enunciado:","q3s":"3. Escribe una ecuación para cada dato (un sistema):",
+"q4":"4. Resuelve la ecuación. ¿Cuánto vale x?","q4s":"4. Resuelve el sistema.","q4q":"4. Resuelve la ecuación: escribe las dos soluciones.",
+"q5":"5. ¿Qué soluciones tienen sentido en este problema? Márcalas y compruébalo.",
+"q6":"6. Responde a lo que pregunta el enunciado:",
+"hi1":"La incógnita suele ser lo que pregunta el problema, dicho con precisión: qué cuenta y en qué unidades.",
+"hi2":"Fíjate en el trozo coloreado. «Más que» suma, «el doble» multiplica por 2, «la tercera parte» divide entre 3… Y si una operación afecta a un grupo, el grupo va entre paréntesis.",
+"hi3":"Ya tienes las expresiones en la pizarra: busca en el enunciado qué tiene que ser igual a qué.",
+"hi4":"Quita paréntesis y denominadores, pasa las x a un lado y los números al otro. O pulsa «Muestra la resolución».",
+"hi4s":"Puedes hacerlo por sustitución o por reducción. O pulsa «Muestra la resolución».",
+"hi4q":"Pásalo todo a un lado (ax² + bx + c = 0) y aplica la fórmula. O pulsa «Muestra la resolución».",
+"hi5":"Mira qué representa x: ¿puede ser negativa una longitud, una edad o un número natural?",
+"hi6":"Vuelve a leer la pregunta: a veces no pide x, sino otra cantidad que ya tienes en la pizarra.",
+"u_ok":"✔ Buena elección.",
+"u_alt":"✔ ¡También es una buena elección! Para seguir el mismo camino que la pizarra, aquí haremos: {u}.",
+"u_known":"Eso ya lo dice el enunciado: no es desconocido. La incógnita es lo que aún no sabemos.",
+"u_num":"La incógnita es una cantidad que no conocemos; no puede ser un número que ya aparece en el enunciado.",
+"u_vague":"Demasiado impreciso: hay que decir exactamente qué cantidad es x y en qué unidades.",
+"u_notbest":"Se podría, pero complica mucho el planteamiento. Elige la cantidad de la que dependen todas las demás.",
+"u_mix":"Mezclar momentos distintos complica las ecuaciones: mejor que las dos incógnitas sean edades de ahora.",
+"s_ok":"✔ Correcto: {s}.",
+"s_bad":"Todavía no. Sustituye tu valor en la ecuación y mira si se cumple.",
+"s_bad2":"Alguna no es solución. Sustituye tus valores en la ecuación (o en las dos ecuaciones).",
+"v_ok":"✔ Exacto.","v_bad":"Vuelve a pensarlo.",
+"v_nat":"El enunciado habla de números naturales: la solución negativa no vale.",
+"v_len":"Una longitud no puede ser negativa: la solución negativa no tiene sentido.",
+"v_both":"El enunciado dice «un número», sin más: las dos soluciones valen.",
+"r_ok":"✔ ¡Problema resuelto!",
+"r_x":"Cuidado: eso es el valor de x. Vuelve a leer qué pregunta el problema.",
+"r_bad":"Todavía no. Mira la pizarra: ¿qué representa cada expresión?",
+"b_unk":"Incógnita","b_eq":"Ecuación","b_sys":"Sistema","b_res":"Resolución","b_sol":"Solución","b_sols":"Soluciones","b_valid":"Tiene sentido","b_ans":"Respuesta","b_chk":"Comprobación",
+"sol_none":"no tiene solución","sol_inf":"tiene infinitas soluciones","sol_dbl":"(solución doble)",
+"rs_lin":"Quitando paréntesis y denominadores y agrupando:","rs_quad":"Todo a un lado:","rs_sys":"Ordenado, el sistema es:","rs_sys2":"Por reducción o sustitución:",
+"score_pl":"Problemas resueltos: {n} · sin «Muéstralo»: {m}",
+"ca_intro":"{w} ha planteado este problema, pero uno de los pasos tiene un error. Toca el paso equivocado.",
+"ca_by":"Planteamiento de {w}",
+"ca_fix":"¡Bien encontrado! Ahora escríbelo bien:",
+"c_conseq":"Este paso es coherente con los anteriores: si está mal, es porque arrastra un error de antes. Busca dónde empieza.",
+"c_sol":"La resolución está bien hecha a partir de la ecuación: el error está en el planteamiento.",
+"c_fine":"Este paso está bien.",
+"c_same":"Eso es lo mismo que había escrito {w}.",
+"c_not":"Todavía no es correcto. Vuelve a leer el trozo del enunciado.",
+"c_ok":"✔ ¡Corregido! {e}",
+"c_now":"Corregido",
+"score_ca":"Errores cazados: {n}",
+"rv_q":"¿Qué enunciado se traduce por esta ecuación?",
+"rv_qs":"¿Qué enunciado se traduce por este sistema?",
+"rv_wrap":"{f}, obtienes {v}.",
+"rv_x":"x es un número desconocido.",
+"rv_ok":"✔ ¡Correcto!","rv_ko":"No: este enunciado se traduce por {e}.",
+"rv_list":"Cada enunciado, traducido:",
+"rv_inv":"Ahora inventa otro, con un contexto distinto (dinero, edades, una figura…), que también se traduzca por esta ecuación:",
+"rv_tip":"Para comprobarlo, pásaselo a un compañero para que lo traduzca sin ver la ecuación.",
+"score_rv":"Ecuaciones acertadas a la primera: {n}",
+"x_mulyears":"Que pasen años quiere decir sumarlos, no multiplicar.",
+"x_onlyone":"El tiempo pasa igual para todos: también hay que sumarle (o restarle) los años.",
+"x_paren":"La operación afecta a todo el grupo: hace falta un paréntesis.",
+"x_parenX":"Eso sería aplicar la operación a todo el grupo. Aquí solo afecta al número: no lleva paréntesis.",
+"x_swap":"Está al revés: lee bien quién es el doble (o el triple) de quién.",
+"x_more":"«Más que» se traduce sumando, no multiplicando.",
+"x_moreminus":"Si hay más, hay que sumar, no restar.",
+"x_forgot":"Falta una parte: el total es la suma de los dos grupos.",
+"x_cons":"Consecutivo quiere decir el siguiente: se suma 1, no se multiplica.",
+"x_cons2":"Ese es el segundo; el tercero es uno más todavía.",
+"x_perim":"El perímetro suma los cuatro lados: dos alturas y dos bases.",
+"x_area":"Eso es el área (base por altura), no el perímetro.",
+"x_perim2":"Eso es el perímetro; el área es base por altura.",
+"x_part":"«La tercera (o la cuarta) parte» quiere decir dividir, no multiplicar ni restar.",
+"x_spent":"Eso es lo que se ha gastado, no lo que queda.",
+"x_heads":"Cada animal tiene una sola cabeza: el número de cabezas es el número de animales.",
+"x_legs":"Mira qué letra es cada animal: las gallinas tienen 2 patas y los conejos, 4.",
+"x_legs2":"Las patas no son el número de animales: cada animal tiene más de una.",
+"x_swapdata":"Has cambiado los datos: lee bien qué número va con cada cosa.",
+"x_pricesw":"Cada precio va con su tipo de entrada: mira qué es x y qué es y.",
+"x_ago":"«Hace … años» quiere decir restar los años, no sumarlos.",
+"x_order":"En una resta el orden importa: se hace de lo primero que se dice (o del total) menos lo otro.",
+"x_paren2":"Hay que multiplicar por toda la expresión: sin paréntesis solo multiplicas una parte.",
+"x_prodsum":"Producto quiere decir multiplicar, no sumar.",
+"x_resta":"Al cuadrado le restas el doble: primero x² y después − 2x, no al revés.",
+"x_doble":"El doble del número es 2x, no 2.",
+"x_both":"El marco está a los dos lados: hay que sumar 2x, no x.",
+"x_sqall":"Aquí solo se eleva al cuadrado el número, no la suma.",
+"x_sqdist":"El cuadrado de una suma no es la suma de los cuadrados: falta el doble producto.",
+"x_even":"x + 2 no siempre es par: con x = 3 da 5. Un par es el doble de un entero: 2x.",
+"x_odd":"x + 1 no siempre es impar: con x = 3 da 4. Un impar es un par más 1.",
+"x_perc":"El {a} % quiere decir {a} de cada 100: se multiplica por {a}/100.",
+"x_perc2":"No se suman {a} unidades, sino el {a} % del número.",
+"x_mul2":"Si un kg vale x, {a} kg valen {a} veces x.",
+"x_divsum":"El otro es lo que falta hasta la suma: se resta, no se divide.",
+"x_inv":"−x es el opuesto. El inverso es 1 dividido entre el número.",
+"x_sqsum":"Eso es el cuadrado de la suma. Aquí se hace primero cada cuadrado y después se suman.",
+"x_digits":"Cada decena vale 10: el número es 10 · {a} + x.",
+"x_half":"La mitad del número es x/2, no 1/2.",
+"tr.dob.q":"el doble de un número, más {a}","tr.dob.st":"[el doble de un número] más {a}",
+"tr.dobsum.q":"el doble de la suma de un número y {a}","tr.dobsum.st":"el doble de [la suma de un número y {a}]",
+"tr.menys.q":"un número menos {a}","tr.menys.st":"[un número] menos {a}: primero va el número",
+"tr.menysR.q":"{a} menos un número","tr.menysR.st":"[{a}] menos un número: primero va el {a}",
+"tr.quad.q":"el cuadrado de un número, más {a}","tr.quad.st":"[el cuadrado de un número] más {a}",
+"tr.quadsum.q":"el cuadrado de la suma de un número y {a}","tr.quadsum.st":"el cuadrado de [la suma de un número y {a}]",
+"tr.meitat.q":"la mitad de un número, menos {a}","tr.meitat.st":"[la mitad de un número] menos {a}",
+"tr.meitatdif.q":"la mitad de la diferencia entre un número y {a}","tr.meitatdif.st":"la mitad de [la diferencia entre un número y {a}]",
+"tr.terc.q":"la tercera parte de un número","tr.terc.st":"la tercera parte → [dividir entre 3]",
+"tr.cons3.q":"la suma de tres números consecutivos, si el primero es x","tr.cons3.st":"[x] + [el siguiente: x + 1] + [el siguiente: x + 2]",
+"tr.parell.q":"un número par cualquiera (x es un número entero)","tr.parell.st":"par = [el doble de un entero]",
+"tr.senar.q":"un número impar cualquiera (x es un número entero)","tr.senar.st":"impar = [un par] más 1 (o menos 1)",
+"tr.perc.q":"el {a} % de un número","tr.perc.st":"{a} % = [{a} de cada 100] → multiplicar por {a}/100",
+"tr.augm.q":"un número aumentado en su {a} %","tr.augm.st":"[el número] + [el {a} % del número]",
+"tr.dins.q":"la edad que tendrá dentro de {a} años alguien que ahora tiene x","tr.dins.st":"[la edad de ahora] + [los {a} años que pasan]",
+"tr.fa.q":"la edad que tenía hace {a} años alguien que ahora tiene x","tr.fa.st":"[la edad de ahora] − [{a} años]",
+"tr.kg.q":"el precio de {a} kg de manzanas, si el kg vale x €","tr.kg.st":"{a} veces [el precio de un kg]",
+"tr.altre.q":"si dos números suman {a} y uno es x, el otro","tr.altre.st":"[el total] menos [lo que ya tienes]",
+"tr.invers.q":"el inverso de un número","tr.invers.st":"inverso = [1 dividido entre el número]",
+"tr.sumquad.q":"la suma de los cuadrados de dos números consecutivos, si el primero es x","tr.sumquad.st":"[el cuadrado del primero] + [el cuadrado del segundo]",
+"tr.xifres.q":"un número de dos cifras con {a} decenas y x unidades","tr.xifres.st":"[{a} decenas = 10 · {a}] + [x unidades]",
+"tr.tripmeit.q":"el triple de un número menos su mitad","tr.tripmeit.st":"[el triple: 3x] − [la mitad: x/2]",
+"tr.rectar.q":"el área de un rectángulo de altura x con la base {a} cm más larga que la altura","tr.rectar.st":"[altura] · [base: x + {a}]",
+"p.edat.t":"Una madre tiene [0|{m} años] y su hijo, [1|{h} años]. [e|¿Dentro de cuántos años la edad de la madre será el triple de la del hijo?]",
+"p.edat.u0":"x = años que tienen que pasar","p.edat.u1":"x = la edad de la madre","p.edat.u2":"x = 3, porque dice «el triple»",
+"p.edat.f0":"Edad de la madre dentro de x años","p.edat.f1":"Edad del hijo dentro de x años","p.edat.a0":"Años",
+"p.edat.chk":"Dentro de {x} años, la madre tendrá {a} años y el hijo {b}: 3 · {b} = {a}. ✔",
+"p.cine.t":"En una sesión de cine hay [e|{n} personas] entre adultos y niños. [0|Hay {d} niños más que adultos.] ¿Cuántos niños hay?",
+"p.cine.u0":"x = número de adultos","p.cine.u1":"x = número de niños","p.cine.u2":"x = {n}, el total de personas",
+"p.cine.f0":"Número de niños","p.cine.a0":"Niños",
+"p.cine.chk":"Hay {x} adultos y {k} niños: {k} − {x} = {d} y {x} + {k} = {n}. ✔",
+"p.cons3.t":"Busca [0|tres números naturales consecutivos] cuya [e|suma sea {s}].",
+"p.cons3.u0":"x = el menor de los tres","p.cons3.u1":"x = el número del medio","p.cons3.u2":"x = {s}, la suma",
+"p.cons3.f0":"El segundo número","p.cons3.f1":"El tercer número","p.cons3.a0":"El primero","p.cons3.a1":"El segundo","p.cons3.a2":"El tercero",
+"p.cons3.chk":"{a} + {b} + {c} = {s}, y son consecutivos. ✔",
+"p.rect1.t":"Un rectángulo tiene [e|{p} cm de perímetro] y [0|la base mide {d} cm más que la altura]. ¿Cuánto mide cada lado?",
+"p.rect1.u0":"x = la altura del rectángulo (cm)","p.rect1.u1":"x = la base del rectángulo (cm)","p.rect1.u2":"x = {p} cm, el perímetro",
+"p.rect1.f0":"Base del rectángulo","p.rect1.a0":"Altura (cm)","p.rect1.a1":"Base (cm)",
+"p.rect1.chk":"Altura {x} cm y base {b} cm: 2 · {x} + 2 · {b} = {p} cm. ✔",
+"p.diners.t":"Ana gasta [0|la tercera parte de su dinero] en un libro y [1|la cuarta parte] en un cómic. [e|Le quedan {r} €.] ¿Cuánto dinero tenía?",
+"p.diners.u0":"x = el dinero que tenía al principio (€)","p.diners.u1":"x = {r} €, lo que le queda","p.diners.u2":"x = el precio del libro",
+"p.diners.f0":"Precio del libro","p.diners.f1":"Precio del cómic","p.diners.a0":"Dinero (€)",
+"p.diners.chk":"Libro: {x} : 3 = {a} €. Cómic: {x} : 4 = {b} €. Le quedan {x} − {a} − {b} = {r} €. ✔",
+"p.granja.t":"En una granja hay gallinas y conejos. En total se cuentan [0|{c} cabezas] y [1|{p} patas]. ¿Cuántas gallinas y cuántos conejos hay?",
+"p.granja.u0":"x = número de gallinas, y = número de conejos","p.granja.u1":"x = número de conejos, y = número de gallinas","p.granja.u2":"x = {c} cabezas, y = {p} patas",
+"p.granja.f0":"Número de cabezas","p.granja.f1":"Número de patas","p.granja.a0":"Gallinas","p.granja.a1":"Conejos",
+"p.granja.chk":"{x} gallinas y {y} conejos: {x} + {y} = {c} cabezas y 2 · {x} + 4 · {y} = {p} patas. ✔",
+"p.entrades.t":"Para un concierto se venden [0|{n} entradas]: las de pista cuestan {a} € y las de grada, {b} €. [1|Se han recaudado {r} €.] ¿Cuántas entradas de cada tipo se han vendido?",
+"p.entrades.u0":"x = entradas de pista, y = entradas de grada","p.entrades.u1":"x = entradas de grada, y = entradas de pista","p.entrades.u2":"x = {a} €, y = {b} €",
+"p.entrades.f0":"Entradas vendidas","p.entrades.f1":"Dinero recaudado (€)","p.entrades.a0":"Pista","p.entrades.a1":"Grada",
+"p.entrades.chk":"{x} + {y} = {n} entradas y {a} · {x} + {b} · {y} = {r} €. ✔",
+"p.edats2.t":"Ahora, [0|las edades de Marta y su hermano suman {s} años]. [1|Hace {k} años, la edad de Marta era el doble de la de su hermano.] ¿Cuántos años tiene cada uno ahora?",
+"p.edats2.u0":"x = la edad actual de Marta, y = la edad actual del hermano","p.edats2.u1":"x = la edad de Marta hace {k} años, y = la edad del hermano ahora","p.edats2.u2":"x = {k}, y = {s}",
+"p.edats2.f0":"Suma de las edades de ahora","p.edats2.f1":"Edad de Marta hace {k} años","p.edats2.f2":"Edad del hermano hace {k} años","p.edats2.a0":"Marta","p.edats2.a1":"Hermano",
+"p.edats2.chk":"Ahora: {x} + {y} = {s}. Hace {k} años tenían {a} y {b}, y 2 · {b} = {a}. ✔",
+"p.sumdif.t":"[0|La suma de dos números es {s}] y [1|su diferencia es {d}]. ¿Qué números son?",
+"p.sumdif.u0":"x = el número mayor, y = el menor","p.sumdif.u1":"x = el menor, y = el mayor","p.sumdif.u2":"x = {s}, y = {d}",
+"p.sumdif.f0":"Suma de los dos números","p.sumdif.f1":"Diferencia de los dos números","p.sumdif.a0":"El mayor","p.sumdif.a1":"El menor",
+"p.sumdif.chk":"{x} + {y} = {s} y {x} − {y} = {d}. ✔",
+"p.consprod.t":"Busca [0|dos números naturales consecutivos] cuyo [e|producto sea {p}].",
+"p.consprod.u0":"x = el menor de los dos","p.consprod.u1":"x = el mayor de los dos","p.consprod.u2":"x = {p}, el producto",
+"p.consprod.f0":"El número siguiente","p.consprod.a0":"El menor","p.consprod.a1":"El mayor",
+"p.consprod.chk":"{x} · {b} = {p}, y son naturales consecutivos. ✔",
+"p.rectarea.t":"[0|La base de un rectángulo mide {d} cm más que la altura] y [e|su área es de {A} cm²]. ¿Cuánto miden los lados?",
+"p.rectarea.u0":"x = la altura (cm)","p.rectarea.u1":"x = la base (cm)","p.rectarea.u2":"x = {A} cm², el área",
+"p.rectarea.f0":"Base","p.rectarea.a0":"Altura (cm)","p.rectarea.a1":"Base (cm)",
+"p.rectarea.chk":"{x} · {b} = {A} cm². ✔",
+"p.quadrat.t":"[0|Si al cuadrado de un número le restas su doble], [e|obtienes {v}]. ¿Qué número puede ser?",
+"p.quadrat.u0":"x = el número","p.quadrat.u1":"x = el cuadrado del número","p.quadrat.u2":"x = {v}",
+"p.quadrat.f0":"El cuadrado del número menos su doble","p.quadrat.a0":"Una solución","p.quadrat.a1":"La otra",
+"p.quadrat.chk":"{r}² − 2 · {r} = {v} y ({q})² − 2 · ({q}) = {v}. Valen los dos. ✔",
+"p.marc.t":"Una foto de [0|{a} cm] × [1|{b} cm] se pone en un marco de anchura constante. [e|La foto con el marco ocupa {A} cm².] ¿Qué anchura tiene el marco?",
+"p.marc.u0":"x = la anchura del marco (cm)","p.marc.u1":"x = {a} cm, la anchura de la foto","p.marc.u2":"x = el marco",
+"p.marc.f0":"Anchura total, con el marco","p.marc.f1":"Altura total, con el marco","p.marc.a0":"Anchura del marco (cm)",
+"p.marc.chk":"({a} + 2 · {x}) · ({b} + 2 · {x}) = {w} · {h} = {A} cm². ✔",
+"rv.r1.o0":"si al doble de un número le sumas {a}","rv.r1.o1":"si a un número le sumas {a} y doblas el resultado","rv.r1.o2":"si a un número le sumas el doble de {a}","rv.r1.o3":"si a un número le sumas {a} y divides el resultado entre 2",
+"rv.r2.o0":"si al cuadrado de un número le sumas {a}","rv.r2.o1":"si a un número le sumas {a} y elevas el resultado al cuadrado","rv.r2.o2":"si al cuadrado de un número le sumas el cuadrado de {a}","rv.r2.o3":"si multiplicas por {a} el cuadrado de un número",
+"rv.r3.o0":"si a un número le restas {a}","rv.r3.o1":"si a {a} le restas un número","rv.r3.o2":"si al doble de un número le restas {a}","rv.r3.o3":"si a {a} le restas el doble de un número",
+"rv.r4.o0":"si a la mitad de un número le sumas {a}","rv.r4.o1":"si a un número le sumas {a} y haces la mitad","rv.r4.o2":"si a un número le sumas la mitad de {a}","rv.r4.o3":"si a la mitad de un número le restas {a}",
+"rv.r5.o0":"si sumas un número y el siguiente","rv.r5.o1":"si multiplicas un número por el siguiente","rv.r5.o2":"si sumas un número y su doble","rv.r5.o3":"si sumas un número y el que es dos unidades mayor",
+"rv.r6.i":"x es la edad que tiene ahora Pau.",
+"rv.r6.o0":"Dentro de {a} años, Pau tendrá el doble de años que ahora.","rv.r6.o1":"Hace {a} años, Pau tenía la mitad de años que ahora.","rv.r6.o2":"El doble de la edad que tendrá Pau dentro de {a} años es {v}.","rv.r6.o3":"Si al doble de la edad de Pau le restas {a}, obtienes {v}.",
+"rv.r7.i":"x es el dinero que tenía al principio.",
+"rv.r7.o0":"Gasto {a} € y me queda la tercera parte de lo que tenía.","rv.r7.o1":"Gasto la tercera parte de mi dinero y me quedan {a} €.","rv.r7.o2":"La tercera parte de mi dinero son {a} €.","rv.r7.o3":"Gasto {a} €, y la tercera parte de lo que me queda son {v} €.",
+"rv.r8.i":"x e y son números de animales de una granja de gallinas y conejos.",
+"rv.r8.o0":"x gallinas e y conejos: en total, {c} cabezas y {p} patas.","rv.r8.o1":"x conejos e y gallinas: en total, {c} cabezas y {p} patas.","rv.r8.o2":"x gallinas e y conejos: en total, {p} cabezas y {c} patas.","rv.r8.o3":"x gallinas e y conejos: hay {c} gallinas más que conejos y {p} patas.",
+"rv.r9.i":"x es la cantidad desconocida.",
+"rv.r9.o0":"Un rectángulo tiene una altura x, una base {a} cm más larga que la altura y un área de {v} cm².","rv.r9.o1":"Un rectángulo tiene una altura x, una base {a} cm más larga que la altura y un perímetro de {v} cm.","rv.r9.o2":"Si al área de un cuadrado de lado x le añadimos {a} cm², obtenemos {v} cm².","rv.r9.o3":"Un número más {a} veces el mismo número da {v}.",
+"f_r":"Respuesta =","m3.l":"Conejos =","d1.l0":"Meses","d2.l0":"Lado","d3.l0":"Adultos","d3.l1":"Niños",
+"m1.q":"Tres números consecutivos suman <b>48</b>. ¿Cuál es el <b>mayor</b>?",
+"m1_x":"15 es x, el menor. El problema pide el mayor.",
+"m1_f":"Plantea x + (x + 1) + (x + 2) = 48 y resuélvela. Después, mira qué pregunta.",
+"m1_ok":"✔ ¡Misión cumplida! 3x + 3 = 48, x = 15, y el mayor es 15 + 2 = 17.",
+"m1.more":"Si en vez de x = el menor eliges x = el del medio, ¿qué ecuación sale? ¿Es más fácil?",
+"m2.q":"Laia tiene x años. <b>Dentro de 6 años</b> tendrá el <b>doble</b> de la edad que tenía <b>hace 4 años</b>. ¿Cuántos años tiene?",
+"m2_f":"Dentro de 6 años: x + 6. Hace 4 años: x − 4. ¿Qué ecuación dice «el doble»?",
+"m2_ok":"✔ ¡Misión cumplida! x + 6 = 2(x − 4) → x + 6 = 2x − 8 → x = 14. Comprobación: 20 = 2 · 10.",
+"m2.more":"¿Qué pasa si escribes x + 6 = 2x − 4, sin paréntesis? ¿Qué edad sale y por qué no cuadra con el enunciado?",
+"m3.q":"En una granja hay <b>20 cabezas</b> y <b>56 patas</b> entre gallinas y conejos. ¿Cuántos <b>conejos</b> hay?",
+"m3_sw":"12 son las gallinas. ¿Cuántos conejos quedan?",
+"m3_f":"Plantea x + y = 20 y 2x + 4y = 56, con x gallinas e y conejos.",
+"m3_ok":"✔ ¡Misión cumplida! 12 gallinas y 8 conejos: 24 + 32 = 56 patas.",
+"m3.more":"Sin ecuaciones: si todos fueran gallinas, ¿cuántas patas habría? ¿Cuántas faltan? ¿Qué quiere decir cada par de patas que falta?",
+"m4.q":"El producto de dos números naturales consecutivos es <b>132</b>. ¿Cuál es el <b>menor</b>?",
+"m4_neg":"−12 resuelve la ecuación, pero no es un número natural.",
+"m4_f":"Plantea x(x + 1) = 132, es decir, x² + x − 132 = 0.",
+"m4_ok":"✔ ¡Misión cumplida! x² + x − 132 = 0 da x = 11 o x = −12. Como son naturales: 11 y 12.",
+"m4.more":"Si el enunciado dijera «números enteros», ¿cuántas parejas habría?",
+"m5.q":"Una foto de <b>20 cm × 30 cm</b> con un marco de anchura constante ocupa <b>816 cm²</b>. ¿Cuál es la anchura del marco, en cm?",
+"m5_4":"Con 4 cm: ¿(20 + 4)(30 + 4) = 816? Sí… pero eso es olvidar que el marco está a los dos lados. Con el marco, la foto mide 20 + 2x.",
+"m5_neg":"Esa solución de la ecuación no tiene sentido: una anchura no puede ser negativa.",
+"m5_f":"Plantea (20 + 2x)(30 + 2x) = 816: el marco está a los dos lados.",
+"m5_ok":"✔ ¡Misión cumplida! 4x² + 100x − 216 = 0 → x² + 25x − 54 = 0 → x = 2 (la otra, −27, no tiene sentido). 24 · 34 = 816.",
+"m5.more":"Quien olvide el 2 y plantee (20 + x)(30 + x) = 816 obtendrá 4 cm. ¿Por qué la ecuación no avisa de ese error?",
+"s1.q":"«“El doble de un número, más 3” y “el doble de la suma de un número y 3” valen lo mismo.»",
+"s1.h":"Prueba con x = 0: 2 · 0 + 3 y 2 · (0 + 3).",
+"s1.e":"Nunca: 2x + 3 y 2(x + 3) = 2x + 6 siempre se diferencian en 3, sea cual sea x.",
+"s2.q":"«Para cualquier número x, 10 − x y x − 10 valen lo mismo.»",
+"s2.h":"Prueba con x = 10 y con x = 4.",
+"s2.e":"A veces, y solo para x = 10, donde las dos valen 0. Para el resto son opuestas: 10 − 4 = 6 y 4 − 10 = −6. En una resta, el orden importa.",
+"s2_cx_no":"Con x = 10 las dos valen 0: aquí sí coinciden. Busca otro valor.",
+"s3.q":"«La tercera parte de un número es menor que el número.»",
+"s3.h":"¿Y si el número es negativo?",
+"s3.e":"A veces: para x positivo, sí. Para x = 0 son iguales, y para x negativo la tercera parte es mayor: −9 : 3 = −3, y −3 > −9.",
+"s3_cx_no":"Con x = {0}, la tercera parte es {1}, que sí es menor. Busca otro valor.",
+"s4.q":"«(x + 3)² = x² + 9»",
+"s4.h":"Desarrolla (x + 3)(x + 3), o prueba con x = 1.",
+"s4.e":"A veces, solo para x = 0. En general, (x + 3)² = x² + 6x + 9: falta el doble producto, 6x.",
+"s4_cx_no":"Con x = 0 las dos valen 9. Busca otro valor.",
+"s5.q":"«Si dos números suman 20 y uno es x, el otro es 20 − x.»",
+"s5.h":"Prueba con x = 7: ¿cuál es el otro?",
+"s5.e":"Siempre: x + (20 − x) = 20, sea cual sea x.",
+"s6.q":"«Aumentar un precio x en un 20 % da 1,2x.»",
+"s6.h":"Calcula 50 + 20 % de 50, y después 1,2 · 50.",
+"s6.e":"Siempre: x + 0,2x = 1,2x. Por eso, aumentar un 20 % es lo mismo que multiplicar por 1,2.",
+"e1.ctx":"El enunciado dice: «<b>Pau tiene 3 años más que Laia</b>». Si x es la edad de Laia, ¿cómo se escribe la edad de Pau?",
+"e1.n0":"Ana","e1.n1":"Biel","e1.s0":"x + 3.","e1.s1":"3x.",
+"e1.w0":"«Más que» compara sumando: Pau tiene los años de Laia y 3 más.","e1.w1":"Porque la x siempre va primero.","e1.w2":"Porque 3x sería demasiado grande.",
+"e1.frame":"Biel, 3x no es la edad de Pau porque…",
+"e1.model":"Biel, 3x sería el triple de la edad de Laia. «3 años más que» quiere decir sumar 3: x + 3. Compruébalo: si Laia tiene 10, Pau tiene 13, no 30.",
+"e2.ctx":"Traduce: «<b>el doble de la suma de un número y 4</b>».",
+"e2.n0":"Carla","e2.n1":"Dani","e2.s0":"2x + 4.","e2.s1":"2(x + 4).",
+"e2.w0":"El doble afecta a toda la suma, x + 4: por eso hace falta el paréntesis.","e2.w1":"Porque 2(x + 4) es más larga.","e2.w2":"Porque el 4 siempre va dentro de un paréntesis.",
+"e2.frame":"Carla, 2x + 4 no es el doble de la suma porque…",
+"e2.model":"Carla, 2x + 4 quiere decir «el doble de un número, más 4»: solo duplicas la x. El enunciado dice que primero se suma, x + 4, y después se duplica todo: 2(x + 4) = 2x + 8.",
+"e3.ctx":"«<b>Tres números consecutivos suman 51.</b>» ¿Qué ecuación le corresponde?",
+"e3.n0":"Eva","e3.n1":"Pau","e3.s0":"x + 2x + 3x = 51.","e3.s1":"x + (x + 1) + (x + 2) = 51.",
+"e3.w0":"Consecutivo quiere decir el siguiente: cada número es el anterior más 1.","e3.w1":"Porque 51 es impar.","e3.w2":"Porque siempre hay que poner paréntesis.",
+"e3.frame":"Eva, x, 2x y 3x no son consecutivos porque…",
+"e3.model":"Eva, x, 2x y 3x son un número, su doble y su triple: con x = 5 serían 5, 10 y 15, que no son consecutivos. Los consecutivos de 5 son 6 y 7: x + 1 y x + 2. La ecuación es 3x + 3 = 51, y x = 16: 16, 17 y 18.",
+"e4.ctx":"«En una clase de 28 alumnos <b>hay 6 chicos más que chicas</b>.» Si x es el número de chicas, ¿qué ecuación le corresponde?",
+"e4.n0":"Marta","e4.n1":"Joan","e4.s0":"x + (x + 6) = 28.","e4.s1":"x + (x − 6) = 28.",
+"e4.w0":"Hay más chicos: los chicos son las chicas más 6.","e4.w1":"Porque las restas dan soluciones negativas.","e4.w2":"Porque 6 es par.",
+"e4.frame":"Joan, los chicos no son x − 6 porque…",
+"e4.model":"Joan, si hay más chicos que chicas, el número de chicos es mayor que x: x + 6. Con x − 6 habría 6 chicos menos. Compruébalo: Marta obtiene x = 11 chicas y 17 chicos, y 17 − 11 = 6.",
+"e5.ctx":"«<b>El producto de dos números consecutivos es 30.</b>» La ecuación x(x + 1) = 30 da x = 5 o x = −6.",
+"e5.n0":"Laia","e5.n1":"Nil","e5.s0":"Hay dos parejas: 5 y 6, y también −6 y −5.","e5.s1":"Solo 5 y 6: las soluciones negativas nunca valen.",
+"e5.w0":"El enunciado habla de números, sin decir naturales: (−6) · (−5) = 30 también cumple.","e5.w1":"Porque una ecuación de segundo grado siempre tiene dos soluciones.","e5.w2":"Porque los negativos siempre valen.",
+"e5.frame":"Nil, la solución negativa aquí sí vale porque…",
+"e5.model":"Nil, una solución se descarta cuando no tiene sentido en el problema: una longitud, una edad o un número natural no pueden ser negativos. Pero aquí dice «números», sin más: −6 y −5 son consecutivos y su producto es 30. Si dijera «números naturales», sí habría que descartarla.",
+"e6.ctx":"«<b>Gasto la cuarta parte de mi dinero y 5 € más.</b>» Si x es el dinero que tenía, ¿cuánto he gastado?",
+"e6.n0":"Aina","e6.n1":"Joan","e6.s0":"x/4 + 5.","e6.s1":"(x + 5)/4.",
+"e6.w0":"Primero se hace la cuarta parte del dinero y después se suman 5 €: el 5 no se divide.","e6.w1":"Porque las fracciones siempre van primero.","e6.w2":"Porque 5 es menos que x.",
+"e6.frame":"Joan, (x + 5)/4 no es lo que he gastado porque…",
+"e6.model":"Joan, (x + 5)/4 sería la cuarta parte de la suma del dinero y 5 €. El enunciado dice que gasto x/4 y, además, 5 €: x/4 + 5. Con 40 €: 10 + 5 = 15 €, no 45 : 4.",
+"e7.ctx":"Han resuelto un problema y les sale x = 7. ¿Cómo lo comprueban?",
+"e7.n0":"Ana","e7.n1":"Biel","e7.s0":"Sustituyo x = 7 en la ecuación y se cumple: ya está bien.","e7.s1":"Lo compruebo en el enunciado: calculo cada cantidad y miro si se cumplen las condiciones.",
+"e7.w0":"Si la ecuación está mal planteada, la solución también la cumple: solo el enunciado detecta el error.","e7.w1":"Porque la ecuación es más larga.","e7.w2":"Porque 7 es un número primo.",
+"e7.frame":"Ana, comprobar en la ecuación no basta porque…",
+"e7.model":"Ana, sustituir en la ecuación solo demuestra que la has resuelto bien. Si te has equivocado al plantearla, el 7 cumplirá tu ecuación pero no el problema. Comprobar en el enunciado revisa las dos cosas a la vez: el planteamiento y la resolución.",
+"d1.q":"Gimnasio <b>A</b>: 30 € de matrícula y 20 € al mes. Gimnasio <b>B</b>: 35 € al mes, sin matrícula. ¿A partir de <b>cuántos meses</b> sale más barato el gimnasio A?",
+"d1_eq":"Con 2 meses cuestan lo mismo (70 €). Se pide a partir de cuándo A sale más barato.",
+"d1_n":"Escribe el precio de cada gimnasio después de x meses: 30 + 20x y 35x. ¿Cuándo es menor 30 + 20x?",
+"d1_ok":"✔ ¡Bien decidido! 30 + 20x = 35x da x = 2 (empate). Desde el tercer mes, A sale más barato: 90 € frente a 105 €.",
+"d1.more":"¿Y si la matrícula del gimnasio A fuera de 60 €?",
+"d2.q":"Un jardín cuadrado se hace más grande: <b>cada lado se alarga 3 m</b> y ahora mide <b>100 m²</b>. ¿Cuánto medía el lado antes?",
+"d2_new":"10 m es el lado nuevo. Antes medía 3 m menos.",
+"d2_neg":"Esa solución de la ecuación no tiene sentido: un lado no puede ser negativo.",
+"d2_n":"Plantea (x + 3)² = 100.",
+"d2_ok":"✔ ¡Bien decidido! (x + 3)² = 100 → x + 3 = 10 (o −10) → x = 7 m. La solución −13 no tiene sentido.",
+"d2.more":"El área ha pasado de 49 m² a 100 m². ¿Por qué no ha crecido solo 3 · 3 = 9 m²?",
+"d3.q":"Una entrada de adulto cuesta <b>8 €</b> y una de niño, <b>5 €</b>. Un grupo de <b>12 personas</b> paga <b>81 €</b>. ¿Cuántos adultos y cuántos niños hay?",
+"d3_sw":"Lo tienes al revés: 5 adultos y 7 niños pagarían 40 + 35 = 75 €.",
+"d3_n":"Plantea x + y = 12 y 8x + 5y = 81.",
+"d3_ok":"✔ ¡Bien decidido! 7 adultos y 5 niños: 56 + 25 = 81 €.",
+"idea":"<b>Para la clase:</b> en «Al revés», cada equipo inventa un enunciado para la ecuación de la pantalla y se lo pasa a otro equipo, que tiene que traducirlo sin verla. Si sale una ecuación distinta, discutid quién se ha equivocado: quien ha escrito el enunciado o quien lo ha traducido."
+}
+};
+/* ===== utilitats comunes (idioma, canvas, colors) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LANG='ca';
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'—';
+function t(k,p){
+  let s=I18N[LANG]&&I18N[LANG][k]; if(s===undefined) s=I18N.ca[k]; if(s===undefined) return k;
+  return p?s.replace(/\{(\w+)\}/g,(m,n)=>p[n]!==undefined?p[n]:m):s;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  $$('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
+  $$('[data-i18n-aria]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.i18nAria));});
+  document.title=t('title');
+  $$('.langsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  document.dispatchEvent(new Event('langchange'));
+}
+function initLang(){
+  $$('.langsw button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.lang!==LANG) location.href=b.dataset.lang==='es'?'../es/enunciat-equacio/':'./';
+  }));
+}
+/* colors del tema (llegits del CSS, es refresquen si canvia el mode clar/fosc) */
+let _C=null;
+function C(){
+  if(_C) return _C;
+  const s=getComputedStyle(document.documentElement), g=n=>s.getPropertyValue(n).trim();
+  return _C={bg:g('--bg'),panel:g('--panel'),stage:g('--stage'),ink:g('--ink'),muted:g('--muted'),line:g('--line'),
+    pa:g('--pa'),pb:g('--pb'),ok:g('--ok'),warn:g('--warn'),chip:g('--chip'),
+    dark:matchMedia('(prefers-color-scheme: dark)').matches};
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{_C=null;document.dispatchEvent(new Event('themechange'));});
+/* canvas amb coordenades lògiques W×H i nitidesa en pantalles de molta densitat */
+function makeCanvas(cv,W,H,onResize){
+  cv.style.aspectRatio=W+'/'+H;
+  const o={cv,W,H,ctx:cv.getContext('2d'),s:1};
+  function fit(){
+    const r=cv.getBoundingClientRect(); if(!r.width) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.width*dpr*H/W);
+    o.s=cv.width/W; o.ctx.setTransform(o.s,0,0,o.s,0,0);
+    if(onResize) onResize();
+  }
+  new ResizeObserver(fit).observe(cv); fit();
+  o.pt=ev=>{const r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};};
+  return o;
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* nombres aleatoris amb llavor opcional i gaussians */
+function randn(){let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);}
+/* controls: crea un lliscador amb etiqueta i valor */
+function slider(host,{id,key,min,max,step,val,fmtv,on}){
+  const d=document.createElement('div');d.className='ctl';
+  d.innerHTML='<label for="'+id+'" data-i18n="'+key+'">'+key+'</label><output id="'+id+'-o"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+  host.appendChild(d);
+  const inp=d.querySelector('input'),out=d.querySelector('output');
+  const upd=()=>{out.textContent=fmtv?fmtv(+inp.value):inp.value;};
+  inp.addEventListener('input',()=>{upd();on&&on(+inp.value);});
+  upd();
+  return {el:d,inp,out,set(v){inp.value=v;upd();},get:()=>+inp.value,refresh:upd,disable(f){d.classList.toggle('off',f);inp.disabled=f;}};
+}
+
+/* ===== nivell Bàsic/Avançat, test autocorregit i utilitats (només recursos amb test) ===== */
+const QI18N={
+ca:{lvl_basic:"Bàsic",lvl_adv:"Avançat","aria.lvl":"Nivell de la pàgina","aria.quiz":"Test d'autoavaluació",
+quiz_eyebrow:"Autoavaluació",quiz_title:"Posa't a prova",check:"Comprova",reset_quiz:"Torna a començar el test",
+score:"Puntuació",answered:"respostes",correct:"Correcte.",wrong:"No exactament.",expected:"Resposta esperada:",ans_ph:"Escriu un número"},
+es:{lvl_basic:"Básico",lvl_adv:"Avanzado","aria.lvl":"Nivel de la página","aria.quiz":"Test de autoevaluación",
+quiz_eyebrow:"Autoevaluación",quiz_title:"Ponte a prueba",check:"Comprobar",reset_quiz:"Reiniciar el test",
+score:"Puntuación",answered:"respuestas",correct:"Correcto.",wrong:"No exactamente.",expected:"Respuesta esperada:",ans_ph:"Escribe un número"}};
+Object.assign(I18N.ca,QI18N.ca);Object.assign(I18N.es,QI18N.es);
+
+const App={level:'basic',hooks:[],answers:{}};
+try{const s=sessionStorage.getItem('ilde-level');if(s==='basic'||s==='adv')App.level=s;}catch(e){}
+const nf=(x,d=2)=>Number(x).toLocaleString(LANG==='es'?'es-ES':'ca-ES',{maximumFractionDigits:d});
+function fmtN(x){if(x===0)return'0';const a=Math.abs(x);if(a>=1e5||a<1e-2){const e=Math.floor(Math.log10(a));return nf(x/Math.pow(10,e),2)+'·10<sup>'+e+'</sup>';}return nf(x,a<10?2:a<1000?1:0);}
+const tt=(k,...a)=>t(k,Object.assign({},a));
+function fitCanvas(c,w,h){const d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x;}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function L(o){return typeof o==='string'?o:(o[LANG]||o.va||o.ca);}
+const parseNum=s=>Number(String(s).trim().replace(/\s/g,'').replace(',','.'));
+
+let QS=[];
+function renderQuiz(){
+  const box=$('#quiz');if(!box)return;
+  const qs=QS.filter(q=>q.lvl==='all'||q.lvl===App.level);
+  box.innerHTML='';let done=0,ok=0;
+  qs.forEach((q,i)=>{
+    const st=App.answers[q.id];
+    const card=document.createElement('div');card.className='qcard'+(st?(st.ok?' ok':' ko'):'');
+    const h=document.createElement('p');h.className='qtext';h.innerHTML='<b>'+(i+1)+'.</b> '+t(q.id+'.q');card.appendChild(h);
+    if(q.type==='mc'){
+      const o=document.createElement('div');o.className='opts';
+      for(let j=0;j<q.n;j++){
+        const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=t(q.id+'.o'+j);
+        if(st){b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===st.val)b.classList.add('wrong');}
+        b.onclick=()=>{App.answers[q.id]={val:j,ok:j===q.ans};renderQuiz();};
+        o.appendChild(b);
+      }
+      card.appendChild(o);
+    }else{
+      const row=document.createElement('div');row.className='numrow';
+      const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder=t('ans_ph');inp.setAttribute('aria-label',t('ans_ph'));
+      const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=t('check');
+      if(st){inp.value=st.raw;inp.disabled=true;b.disabled=true;}
+      const go=()=>{const v=parseNum(inp.value);if(!isFinite(v)||inp.value.trim()===''){inp.classList.add('bad');return;}
+        const okk=Math.abs(v-q.num)<=Math.abs(q.num)*(q.tol!==undefined?q.tol:0.03)+1e-12;
+        App.answers[q.id]={val:v,raw:inp.value,ok:okk};renderQuiz();};
+      b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+      row.append(inp);
+      if(q.u){const u=document.createElement('span');u.className='unit';u.textContent=t(q.id+'.u');row.append(u);}
+      row.append(b);card.appendChild(row);
+    }
+    if(st){
+      const f=document.createElement('p');f.className='fb';
+      const exp=q.type==='num'&&!st.ok?t('expected')+' <b>'+(q.sci?q.num.toExponential(2).replace('e+','·10^'):nf(q.num,Math.abs(q.num)>=100?0:3))+'</b>. ':'';
+      f.innerHTML=(st.ok?'<b>✔ '+t('correct')+'</b> ':'<b>✘ '+t('wrong')+'</b> ')+exp+t(q.id+'.e');
+      card.appendChild(f);done++;if(st.ok)ok++;
+    }
+    box.appendChild(card);
+  });
+  const sc=$('#score');if(sc)sc.innerHTML=t('score')+': <b>'+ok+' / '+qs.length+'</b> ('+done+' '+t('answered')+')';
+}
+function applyLevel(){
+  $$('[data-lvl]').forEach(e=>{e.hidden=!(e.dataset.lvl==='all'||e.dataset.lvl===App.level);});
+  $$('#lvlsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===App.level)));
+  renderQuiz();
+  App.hooks.forEach(f=>f());
+}
+function initQuiz(qs){
+  QS=qs;
+  $$('#lvlsw button').forEach(b=>b.addEventListener('click',()=>{App.level=b.dataset.level;try{sessionStorage.setItem('ilde-level',App.level);}catch(e){}applyLevel();}));
+  const r=$('#resetQuiz');if(r)r.addEventListener('click',()=>{App.answers={};renderQuiz();});
+  document.addEventListener('langchange',applyLevel);
+}
+
+/* ===== Raona-ho: motor compartit (missions, sempre/de vegades/mai, qui té raó, decideix) =====
+   Cada animació crida RZ.init({F, M, S, E, D, sim}) amb el seu contingut; el text específic va al seu diccionari I18N.
+   Claus per tarea <id>: .q (enunciat), .more (pregunta final), .h/.e (pista/explicació de S),
+   .ctx .n0 .n1 .s0 .s1 .w0 .w1 .w2 .frame .model (E; w0 és sempre la raó correcta), .l0.. (etiquetes de camps de D). */
+const RZC={
+ca:{rz_eyebrow:"Raona-ho",rz_title:"Pensa abans de tocar",
+rz_intro:"Quatre maneres d'exprimir el simulador: problemes al revés, afirmacions per a desmuntar, errors d'uns altres i decisions de la vida real. El simulador fa de jutge.",
+"aria.rz":"Tipus d'activitat",rz_tM:"🎯 Missions",rz_tS:"Sempre, de vegades o mai?",rz_tE:"Qui té raó?",rz_tD:"Decideix",
+mission:"Missió",to_sim:"Mostra-ho al simulador",rz_bad:"Escriu nombres vàlids als requadres.",rz_pick:"Tria una opció.",
+rz_done:"✔ Missió complida!",rz_cx_ok:"✔ Contraexemple trobat.",rz_dec_ok:"✔ Ben decidit!",
+m_count:"Missions complides: {0} de {1}",
+s_S:"Sempre",s_D:"De vegades",s_M:"Mai",s_ok:"✔ Correcte.",s_wrong:"✘ Torna-ho a pensar. {0}",
+s_cx_ask:"Ara demostra-ho: troba un cas on <b>no</b> es complisca.",s_count:"Afirmacions resoltes: {0} de {1}",
+e_who:"Qui té raó?",e_both:"Tots dos",e_none:"Cap dels dos",e_why:"Per què?",e_ok:"✔ Exacte.",e_ko:"✘ No ho és. Torna a llegir el que diu cadascú.",
+e_ko2:"✘ Aquesta raó no explica l'error. Prova una altra.",e_write:"Ara explica-li-ho a qui s'ha equivocat, amb les teues paraules:",
+e_model_btn:"Compara amb una resposta model",e_model:"Una resposta possible:"},
+es:{rz_eyebrow:"Razónalo",rz_title:"Piensa antes de tocar",
+rz_intro:"Cuatro maneras de exprimir el simulador: problemas al revés, afirmaciones para desmontar, errores ajenos y decisiones de la vida real. El simulador hace de juez.",
+"aria.rz":"Tipo de actividad",rz_tM:"🎯 Misiones",rz_tS:"¿Siempre, a veces o nunca?",rz_tE:"¿Quién tiene razón?",rz_tD:"Decide",
+mission:"Misión",to_sim:"Muéstralo en el simulador",rz_bad:"Escribe números válidos en los recuadros.",rz_pick:"Elige una opción.",
+rz_done:"✔ ¡Misión cumplida!",rz_cx_ok:"✔ Contraejemplo encontrado.",rz_dec_ok:"✔ ¡Bien decidido!",
+m_count:"Misiones cumplidas: {0} de {1}",
+s_S:"Siempre",s_D:"A veces",s_M:"Nunca",s_ok:"✔ Correcto.",s_wrong:"✘ Vuelve a pensarlo. {0}",
+s_cx_ask:"Ahora demuéstralo: encuentra un caso en el que <b>no</b> se cumpla.",s_count:"Afirmaciones resueltas: {0} de {1}",
+e_who:"¿Quién tiene razón?",e_both:"Los dos",e_none:"Ninguno",e_why:"¿Por qué?",e_ok:"✔ Exacto.",e_ko:"✘ No es así. Vuelve a leer lo que dice cada uno.",
+e_ko2:"✘ Esa razón no explica el error. Prueba otra.",e_write:"Ahora explícaselo a quien se ha equivocado, con tus palabras:",
+e_model_btn:"Compara con una respuesta modelo",e_model:"Una respuesta posible:"}};
+Object.assign(I18N.ca,RZC.ca);Object.assign(I18N.es,RZC.es);
+
+const RZ=(()=>{
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const s=String(v==null?'':v).trim();if(!s)return null;const x=parseNum(s);return Number.isFinite(x)?x:null;};
+const Mt=m=>m?tt(m.k,...(typeof m.p==='function'?m.p():(m.p||[]))):'';
+const has=k=>t(k)!==k;
+let cfg={},F={},sh=false;
+const KINDS=['M','S','E','D'];
+function fdef(f){return typeof f==='string'?(F[f]||{l:f}):f;}
+function mkst(task){task.st=Object.assign({v:(task.f||[]).map(()=>''),ok:false,msg:null,pick:null,choice:null,cxOk:false,cxMsg:null,who:null,why:null,txt:'',model:false},{});return task;}
+function fieldsHTML(task){return (task.f||[]).map((f,i)=>{const d=fdef(f);
+  return '<label class="pairin">'+(d.l?t(d.l)+' ':'')+'<input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+esc(task.st.v[i])+'">'+(d.u?'<span>'+d.u+'</span>':'')+'</label>';}).join(' ');}
+function bind(el,task,go){$$('input[data-i]',el).forEach(i=>{i.oninput=()=>{task.st.v[+i.dataset.i]=i.value;};i.onkeydown=e=>{if(e.key==='Enter'&&go)go();};});}
+function vals(task){const v=task.st.v.map(num);return v.some(x=>x===null)?null:v;}
+function simBtn(task){return (task.sim!==null&&(task.sim||cfg.sim))?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'';}
+function goSim(task,v){const f=task.sim||cfg.sim;if(f)f(v,task);}
+function show(el){el.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});}
+
+function renderM(){
+  const box=$('#rzM'),L=cfg.M||[];if(!box)return;const done=L.filter(m=>m.st.ok).length;
+  box.innerHTML='<p class="score">'+tt('m_count',done,L.length)+'</p>'+L.map((m,i)=>
+    '<div class="task'+(m.st.ok?' done':'')+'" data-id="'+m.id+'"><p class="q"><b>'+t('mission')+' '+(i+1)+'.</b> '+t(m.id+'.q')+'</p>'+
+    '<div class="row">'+fieldsHTML(m)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(m)+'</div>'+
+    '<p class="msg '+(m.st.msg?(m.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(m.st.msg)+'</p>'+
+    (m.st.ok&&has(m.id+'.more')?'<p class="more">'+t(m.id+'.more')+'</p>':'')+'</div>').join('');
+  L.forEach(m=>{const el=$('.task[data-id="'+m.id+'"]',box);
+    const go=()=>{const v=vals(m);if(!v){m.st.msg={k:'rz_bad'};m.st.ok=false;renderM();return;}
+      const f=m.chk(v,m.st.v);m.st.ok=!f;m.st.msg=f||(m.ok?m.ok(v,m.st.v):{k:'rz_done'});renderM();};
+    bind(el,m,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=vals(m);if(v)goSim(m,v);else{m.st.msg={k:'rz_bad'};renderM();}};});
+}
+
+function renderS(){
+  const box=$('#rzS'),L=cfg.S||[];if(!box)return;
+  const fin=s=>s.st.ok&&(s.ans!=='D'||s.st.cxOk),done=L.filter(fin).length;
+  box.innerHTML='<p class="score">'+tt('s_count',done,L.length)+'</p>'+L.map(s=>{
+    const st=s.st;
+    let h='<div class="task'+(fin(s)?' done':'')+'" data-id="'+s.id+'"><p class="q">'+t(s.id+'.q')+'</p><div class="sdm">'+
+      ['S','D','M'].map(c=>'<button class="opt" type="button" data-c="'+c+'" aria-pressed="'+(st.choice===c)+'"'+(st.ok?' disabled':'')+'>'+t('s_'+c)+'</button>').join('')+'</div>';
+    if(typeof s.sim==='function')h+='<div class="row"><button class="btn" type="button" data-act="ssim">'+t('to_sim')+'</button></div>';
+    if(st.choice&&!st.ok)h+='<p class="msg bad">'+tt('s_wrong',t(s.id+'.h'))+'</p>';
+    if(st.ok){h+='<p class="msg good">'+t('s_ok')+'</p>';
+      if(s.ans==='D'&&!st.cxOk){h+='<p>'+t('s_cx_ask')+'</p><div class="row">'+fieldsHTML(s)+'<button class="btn primary" type="button" data-act="cx">'+t('check')+'</button></div>';
+        if(st.cxMsg)h+='<p class="msg bad">'+Mt(st.cxMsg)+'</p>';}
+      if(st.cxOk)h+='<p class="msg good">'+Mt(st.cxMsg)+'</p>';
+      if(fin(s))h+='<p class="idea">'+t(s.id+'.e')+'</p>';}
+    return h+'</div>';}).join('');
+  L.forEach(s=>{const el=$('.task[data-id="'+s.id+'"]',box);
+    $$('.sdm .opt',el).forEach(b=>b.onclick=()=>{s.st.choice=b.dataset.c;s.st.ok=b.dataset.c===s.ans;renderS();});
+    const ss=$('[data-act=ssim]',el);if(ss)ss.onclick=()=>s.sim([],s);
+    const cb=$('[data-act=cx]',el);if(cb){
+      const go=()=>{const v=vals(s);if(!v){s.st.cxMsg={k:'rz_bad'};renderS();return;}
+        const f=s.cx(v,s.st.v);s.st.cxOk=!f;s.st.cxMsg=f||(s.cxok?s.cxok(v,s.st.v):{k:'rz_cx_ok'});renderS();if(!f){const g=s.cxsim===undefined?cfg.sim:s.cxsim;if(g)g(v,s);}};
+      bind(el,s,go);cb.onclick=go;}
+  });
+}
+
+function renderE(){
+  const box=$('#rzE'),L=cfg.E||[];if(!box)return;
+  box.innerHTML=L.map(e=>{const st=e.st,whoOk=st.who===e.who,whyOk=whoOk&&st.why===0;
+    const names=[t(e.id+'.n0'),t(e.id+'.n1'),t('e_both'),t('e_none')];
+    let h='<div class="task'+(whyOk?' done':'')+'" data-id="'+e.id+'"><p class="q">'+t(e.id+'.ctx')+'</p>'+
+      '<div class="who"><div class="bubble"><b>'+names[0]+'</b>'+t(e.id+'.s0')+'</div><div class="bubble"><b>'+names[1]+'</b>'+t(e.id+'.s1')+'</div></div>'+
+      '<p class="q"><b>1.</b> '+t('e_who')+'</p><div class="whobtn">'+names.map((n,i)=>'<button class="opt" type="button" data-who="'+i+'" aria-pressed="'+(st.who===i)+'"'+(whoOk?' disabled':'')+'>'+n+'</button>').join('')+'</div>';
+    if(st.who!==null)h+='<p class="msg '+(whoOk?'good':'bad')+'">'+t(whoOk?'e_ok':'e_ko')+'</p>';
+    if(whoOk){h+='<p class="q"><b>2.</b> '+t('e_why')+'</p><div class="whyopts">'+e.order.map(i=>'<button class="opt" type="button" data-why="'+i+'" aria-pressed="'+(st.why===i)+'"'+(whyOk?' disabled':'')+'>'+t(e.id+'.w'+i)+'</button>').join('')+'</div>';
+      if(st.why!==null)h+='<p class="msg '+(whyOk?'good':'bad')+'">'+t(whyOk?'e_ok':'e_ko2')+'</p>';}
+    if(whyOk){h+='<p class="q"><b>3.</b> '+t('e_write')+'</p><textarea placeholder="'+esc(t(e.id+'.frame'))+'" aria-label="'+esc(t('e_write'))+'">'+esc(st.txt)+'</textarea>'+
+      '<div class="row"><button class="btn" type="button" data-act="model">'+t('e_model_btn')+'</button>'+((e.sim||cfg.sim)&&e.sim!==null?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'')+'</div>';
+      if(st.model)h+='<div class="model"><b>'+t('e_model')+'</b> '+t(e.id+'.model')+'</div>';}
+    return h+'</div>';}).join('');
+  L.forEach(e=>{const el=$('.task[data-id="'+e.id+'"]',box);
+    $$('[data-who]',el).forEach(b=>b.onclick=()=>{e.st.who=+b.dataset.who;e.st.why=null;renderE();});
+    $$('[data-why]',el).forEach(b=>b.onclick=()=>{e.st.why=+b.dataset.why;renderE();});
+    const ta=$('textarea',el);if(ta)ta.oninput=()=>{e.st.txt=ta.value;};
+    const mb=$('[data-act=model]',el);if(mb)mb.onclick=()=>{e.st.model=true;renderE();};
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>goSim(e,e.args||[]);});
+}
+
+function renderD(){
+  const box=$('#rzD'),L=cfg.D||[];if(!box)return;
+  box.innerHTML=L.map(d=>{
+    let h='<div class="task'+(d.st.ok?' done':'')+'" data-id="'+d.id+'"><p class="q">'+t(d.id+'.q')+'</p><div class="row">';
+    if(d.chips)h+='<span class="pairin">'+t(d.id+'.lc')+'</span><div class="chips">'+d.chips.vals.map(x=>'<button class="chip" type="button" data-pick="'+x+'" aria-pressed="'+(d.st.pick===x)+'">'+(d.chips.fmt?d.chips.fmt(x):String(x).replace('.',','))+(d.chips.u?' '+t(d.chips.u):'')+'</button>').join('')+'</div>';
+    h+=fieldsHTML(d)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(d)+'</div>';
+    h+='<p class="msg '+(d.st.msg?(d.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(d.st.msg)+'</p>';
+    if(d.st.ok&&has(d.id+'.more'))h+='<p class="more">'+t(d.id+'.more')+'</p>';
+    return h+'</div>';}).join('');
+  L.forEach(d=>{const el=$('.task[data-id="'+d.id+'"]',box);
+    $$('[data-pick]',el).forEach(b=>b.onclick=()=>{d.st.pick=+b.dataset.pick;renderD();});
+    const args=()=>{const v=vals(d);if(!v)return null;return d.chips?[d.st.pick].concat(v):v;};
+    const go=()=>{if(d.chips&&d.st.pick===null){d.st.msg={k:'rz_pick'};d.st.ok=false;renderD();return;}
+      const v=args();if(!v){d.st.msg={k:'rz_bad'};d.st.ok=false;renderD();return;}
+      const f=d.chk(v,d.st.v);d.st.ok=!f;d.st.msg=f||(d.ok?d.ok(v,d.st.v):{k:'rz_dec_ok'});renderD();};
+    bind(el,d,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=args();goSim(d,v||[]);};});
+}
+function render(){renderM();renderS();renderE();renderD();}
+function init(c){
+  cfg=c;F=c.F||{};
+  KINDS.forEach(k=>(cfg[k]||[]).forEach(mkst));
+  (cfg.E||[]).forEach(e=>{e.order=[0,1,2].sort(()=>Math.random()-.5);});
+  const first=KINDS.find(k=>(cfg[k]||[]).length)||'M';let tab=first;
+  $$('#rztabs button').forEach(b=>{const k=b.dataset.t;if(!(cfg[k]||[]).length){b.hidden=true;return;}
+    b.setAttribute('aria-pressed',String(k===tab));
+    b.onclick=()=>{tab=k;$$('#rztabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});};});
+  KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});
+  App.hooks.push(render);
+}
+return {init,show,render};
+})();
+
+/* ===== De l'enunciat a l'equació ===== */
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const neg=s=>String(s).replace(/-/g,'−');
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+function toFrac(v){if(!Number.isFinite(v))return null;for(let d=1;d<=2000;d++){const n=Math.round(v*d);if(Math.abs(v*d-n)<1e-7*d)return [n,d];}return null;}
+function ns(v){if(!Number.isFinite(v))return '—';const f=toFrac(v);
+  if(f&&f[1]===1)return neg(f[0]);
+  if(f&&(1e6%f[1]===0)&&String(Math.abs(v)).length<=8)return neg(nf(v,6));
+  if(f&&f[1]<=60)return neg(f[0])+'/'+f[1];
+  return neg(nf(v,3));}
+const pn=v=>v<0?'('+ns(v)+')':ns(v);
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+/* --- analitzador d'expressions (x, y) --- */
+function parseE(src,o){o=o||{};const VARS=o.vars||['x'];
+  let s=String(src==null?'':src).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/[:÷]/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/,/g,'.');
+  if(o.n)s=s.replace(/n/g,'x');
+  if(!s)return null;let i=0;const pk=()=>s[i];
+  const num=()=>{const m=/^(\d+(\.\d+)?|\.\d+)/.exec(s.slice(i));if(!m)return null;i+=m[0].length;return parseFloat(m[0]);};
+  function prim(){const c=pk();if(c==='('){i++;const e=expr();if(pk()!==')')throw 0;i++;return e;}
+    if(c&&VARS.includes(c)){i++;return E=>E[c];}
+    const v=num();if(v===null)throw 0;return ()=>v;}
+  function pow(){const b=prim();if(pk()==='^'){i++;let e;if(pk()==='('){i++;e=num();if(pk()!==')')throw 0;i++;}else e=num();
+    if(e===null||!Number.isInteger(e)||e>6)throw 0;return E=>Math.pow(b(E),e);}return b;}
+  function un(){if(pk()==='-'){i++;const u=un();return E=>-u(E);}if(pk()==='+'){i++;return un();}return pow();}
+  function term(){let a=un();for(;;){const c=pk();
+    if(c==='*'||c==='/'){i++;const b=un(),A=a;a=c==='*'?E=>A(E)*b(E):E=>A(E)/b(E);}
+    else if(c==='('||(c&&VARS.includes(c))||(c!==undefined&&/[\d.]/.test(c))){const b=pow(),A=a;a=E=>A(E)*b(E);}
+    else break;}return a;}
+  function expr(){let a=term();while(pk()==='+'||pk()==='-'){const c=s[i++],b=term(),A=a;a=c==='+'?E=>A(E)+b(E):E=>A(E)-b(E);}return a;}
+  try{const f=expr();return i===s.length?f:null;}catch(e){return null;}}
+function parseQ(src,vars){const parts=String(src==null?'':src).split('=');if(parts.length!==2||!parts[0].trim()||!parts[1].trim())return null;
+  const L=parseE(parts[0],{vars}),Rr=parseE(parts[1],{vars});if(!L||!Rr)return null;return E=>L(E)-Rr(E);}
+const numIn=s=>{const f=parseE(s,{vars:[]});if(!f)return null;const v=f({});return Number.isFinite(v)?v:null;};
+const P1=[-2.3,-1.1,0.4,1.7,3.1,5.3,-4.6,7.2].map(x=>({x}));
+const P2=[[-2.3,1.4],[1.7,-0.6],[0.4,2.9],[3.1,3.7],[-1.2,-2.5],[5.3,0.8],[2.2,-3.3]].map(([x,y])=>({x,y}));
+const PTS=v=>v.length>1?P2:P1;
+const close=(a,b)=>Math.abs(a-b)<=1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+function sameE(f,g,v){if(!f||!g)return false;let n=0;for(const E of PTS(v)){const b=g(E);if(!Number.isFinite(b))continue;const a=f(E);if(!Number.isFinite(a)||!close(a,b))return false;n++;}return n>=3;}
+function sameQ(f,g,v){if(!f||!g)return false;const P=PTS(v);let k=null;
+  for(const E of P){const b=g(E);if(Number.isFinite(b)&&Math.abs(b)>1e-9){const a=f(E);if(!Number.isFinite(a))return false;k=a/b;break;}}
+  if(k===null||!Number.isFinite(k)||Math.abs(k)<1e-12)return false;
+  for(const E of P){const b=g(E);if(!Number.isFinite(b))continue;const a=f(E);if(!Number.isFinite(a)||!close(a,k*b))return false;}return true;}
+const cE=(s,v)=>parseE(s,{vars:v});const cQ=(s,v)=>parseQ(s,v);
+function sameSys(A,B,v){if(A.length!==B.length)return false;const used=[];return A.every(a=>{const fa=cQ(a,v);const j=B.findIndex((b,k)=>!used.includes(k)&&sameQ(fa,cQ(b,v),v));if(j<0)return false;used.push(j);return true;});}
+/* --- resolució (grau ≤ 2 en x; lineal en x, y) --- */
+function coef1(g){const c=g({x:0}),p=g({x:1}),m=g({x:-1});if(![c,p,m].every(Number.isFinite))return null;const a=(p+m-2*c)/2,b=(p-m)/2;
+  for(const x of [2,3,-2.5,0.5]){const v=g({x});if(!Number.isFinite(v)||!close(v,a*x*x+b*x+c))return null;}return [a,b,c];}
+function coef2(g){const c=g({x:0,y:0}),a=g({x:1,y:0})-c,b=g({x:0,y:1})-c;if(![a,b,c].every(Number.isFinite))return null;
+  for(const [x,y] of [[2,3],[-1,4],[0.5,-2]]){if(!close(g({x,y}),a*x+b*y+c))return null;}return [a,b,c];}
+function intz(arr){const fr=arr.map(v=>Math.abs(v)<1e-12?[0,1]:(toFrac(v)||[v,1]));let L=1;fr.forEach(f=>{L=lcm(L,f[1]);});
+  let r=fr.map(f=>Math.round(f[0]*L/f[1]));const g=r.reduce((a,b)=>gcd(a,b),0)||1;return r.map(v=>v/g);}
+function polyS(cs,vs){const ts=[];cs.forEach((c,i)=>{if(!c)return;const v=vs[i];const a=Math.abs(c);const body=(v&&a===1)?v:ns(a)+v;ts.push([c<0,body]);});
+  if(!ts.length)return '0';return ts.map((q,i)=>i?(q[0]?' − ':' + ')+q[1]:(q[0]?'−':'')+q[1]).join('');}
+function solveEqs(eqs,v){
+  const gs=eqs.map(e=>cQ(e,v));if(gs.some(g=>!g))return {kind:'bad',steps:[]};
+  if(v.length===1){const co=coef1(gs[0]);if(!co)return {kind:'bad',steps:[]};
+    let [a,b,c]=intz(co);if(a<0||(a===0&&b<0)){a=-a;b=-b;c=-c;}
+    if(a===0){if(b===0)return {kind:c===0?'inf':'none',steps:[]};const x=-c/b;
+      return {kind:'one',sols:[x],steps:[polyS([b],['x'])+' = '+ns(-c),'x = '+(Number.isInteger(x)?ns(x):ns(-c)+'/'+ns(b)+' = '+ns(x))],lab:'rs_lin'};}
+    const D=b*b-4*a*c,st=[polyS([a,b,c],['x²','x',''])+' = 0','Δ = b² − 4ac = '+pn(b)+'² − 4 · '+pn(a)+' · '+pn(c)+' = '+ns(D)];
+    if(D<0)return {kind:'none',steps:st,lab:'rs_quad'};
+    const sq=Math.sqrt(D);st.push('x = ('+ns(-b)+' ± √'+ns(D)+') / '+ns(2*a));
+    if(D===0){const x=-b/(2*a);st.push('x = '+ns(x));return {kind:'dbl',sols:[x],steps:st,lab:'rs_quad'};}
+    const x1=(-b+sq)/(2*a),x2=(-b-sq)/(2*a);st.push('x₁ = '+ns(x1)+' ;  x₂ = '+ns(x2));return {kind:'two',sols:[x1,x2],steps:st,lab:'rs_quad'};}
+  const cs=gs.map(coef2);if(cs.some(c=>!c)||cs.length!==2)return {kind:'bad',steps:[]};
+  const [p,q]=cs.map(c=>{let r=intz(c);if(r[0]<0||(r[0]===0&&r[1]<0))r=r.map(x=>-x);return r;});
+  const st=[polyS([p[0],p[1]],['x','y'])+' = '+ns(-p[2]),polyS([q[0],q[1]],['x','y'])+' = '+ns(-q[2])];
+  const det=p[0]*q[1]-p[1]*q[0];
+  if(det===0){const r1=p[2]*q[0]-q[2]*p[0],r2=p[2]*q[1]-q[2]*p[1];return {kind:(r1===0&&r2===0)?'inf':'none',steps:st,lab:'rs_sys'};}
+  const x=((-p[2])*q[1]-p[1]*(-q[2]))/det,y=(p[0]*(-q[2])-(-p[2])*q[0])/det;
+  st.push('x = '+ns(x)+' ;  y = '+ns(y));return {kind:'sys',sols:[[x,y]],steps:st,lab:'rs_sys'};}
+function solTxt(S){if(!S)return '—';switch(S.kind){
+  case 'one':return 'x = '+ns(S.sols[0]);case 'dbl':return 'x = '+ns(S.sols[0])+' '+t('sol_dbl');
+  case 'two':return 'x₁ = '+ns(S.sols[0])+' ;  x₂ = '+ns(S.sols[1]);case 'sys':return 'x = '+ns(S.sols[0][0])+' ;  y = '+ns(S.sols[0][1]);
+  case 'none':return t('sol_none');case 'inf':return t('sol_inf');default:return '—';}}
+/* --- cadenes --- */
+function par(s){let d=0;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')d++;else if(c===')')d--;else if(d===0&&i>0&&(c==='+'||c==='−')&&s[i-1]===' ')return '('+s+')';}return s;}
+const pm=s=>'('+s+')';
+const DP=p=>{const o={};for(const k in p)o[k]=typeof p[k]==='number'?ns(p[k]):p[k];return o;};
+function marks(s,on){return s.replace(/\[(\w)\|([^\]]*)\]/g,(m,k,x)=>'<mark class="hl hl-'+k+((on||[]).includes(k)?' on':'')+'">'+x+'</mark>');}
+const brk=s=>esc(s).replace(/\[([^\]|]+)\]/g,'<mark class="br">$1</mark>');
+/* ===== plantilles de problemes ===== */
+const TP=[
+{id:'edat',ty:'1g',v:['x'],gen:()=>({h:RI(8,13),x:RI(2,8)}),mk:p=>{p.m=3*p.h+2*p.x;},u:['ok','u_known','u_num'],
+ fr:[{e:p=>`${p.m} + x`,er:[[p=>`${p.m}x`,'x_mulyears']]},{e:p=>`${p.h} + x`,er:[[p=>`${p.h}x`,'x_mulyears'],[p=>`${p.h}`,'x_onlyone']]}],
+ eq:[{e:(p,F)=>`${F[0]} = 3${pm(F[1])}`,er:[[(p,F)=>`${F[0]} = 3·${F[1]}`,'x_paren'],[(p,F)=>`3${pm(F[0])} = ${F[1]}`,'x_swap']]}],
+ fin:p=>[p.x],ck:p=>({x:p.x,a:p.m+p.x,b:p.h+p.x})},
+{id:'cine',ty:'1g',v:['x'],gen:()=>({x:RI(15,60),d:RI(4,25)}),mk:p=>{p.n=2*p.x+p.d;},u:['ok','alt','u_known'],
+ fr:[{e:p=>`x + ${p.d}`,er:[[p=>`x − ${p.d}`,'x_moreminus'],[p=>`${p.d}x`,'x_more']]}],
+ eq:[{e:(p,F)=>`x + ${par(F[0])} = ${p.n}`,er:[[(p,F)=>`${F[0]} = ${p.n}`,'x_forgot']]}],
+ fin:p=>[p.x+p.d],ck:p=>({x:p.x,k:p.x+p.d,d:p.d,n:p.n})},
+{id:'cons3',ty:'1g',v:['x'],hl:['0','0'],gen:()=>({x:RI(10,80)}),mk:p=>{p.s=3*p.x+3;},u:['ok','alt','u_known'],
+ fr:[{e:()=>`x + 1`,er:[[()=>`2x`,'x_cons']]},{e:()=>`x + 2`,er:[[()=>`3x`,'x_cons'],[()=>`x + 1`,'x_cons2']]}],
+ eq:[{e:(p,F)=>`x + ${par(F[0])} + ${par(F[1])} = ${p.s}`,er:[]}],
+ fin:p=>[p.x,p.x+1,p.x+2],ck:p=>({a:p.x,b:p.x+1,c:p.x+2,s:p.s})},
+{id:'rect1',ty:'1g',v:['x'],gen:()=>({x:RI(3,15),d:RI(2,9)}),mk:p=>{p.p=4*p.x+2*p.d;},u:['ok','alt','u_known'],
+ fr:[{e:p=>`x + ${p.d}`,er:[[p=>`${p.d}x`,'x_more']]}],
+ eq:[{e:(p,F)=>`2x + 2${pm(F[0])} = ${p.p}`,er:[[(p,F)=>`x + ${par(F[0])} = ${p.p}`,'x_perim'],[(p,F)=>`x${pm(F[0])} = ${p.p}`,'x_area']]}],
+ fin:p=>[p.x,p.x+p.d],ck:p=>({x:p.x,b:p.x+p.d,p:p.p})},
+{id:'diners',ty:'1g',v:['x'],gen:()=>({k:RI(2,10)}),mk:p=>{p.x=12*p.k;p.r=5*p.k;},u:['ok','u_known','u_notbest'],
+ fr:[{e:()=>`x/3`,er:[[()=>`3x`,'x_part'],[()=>`x − 3`,'x_part']]},{e:()=>`x/4`,er:[[()=>`4x`,'x_part'],[()=>`x − 4`,'x_part']]}],
+ eq:[{e:(p,F)=>`x − ${par(F[0])} − ${par(F[1])} = ${p.r}`,er:[[(p,F)=>`${F[0]} + ${F[1]} = ${p.r}`,'x_spent']]}],
+ fin:p=>[p.x],ck:p=>({x:p.x,a:p.x/3,b:p.x/4,r:p.r})},
+{id:'granja',ty:'sis',v:['x','y'],gen:()=>({x:RI(5,20),y:RI(3,15)}),mk:p=>{p.c=p.x+p.y;p.p=2*p.x+4*p.y;},u:['ok','alt','u_known'],
+ fr:[{e:()=>`x + y`,er:[[()=>`2x + 4y`,'x_heads']]},{e:()=>`2x + 4y`,er:[[()=>`4x + 2y`,'x_legs'],[()=>`x + y`,'x_legs2']]}],
+ eq:[{e:(p,F)=>`${F[0]} = ${p.c}`,er:[[(p,F)=>`${F[0]} = ${p.p}`,'x_swapdata']]},{e:(p,F)=>`${F[1]} = ${p.p}`,er:[[(p,F)=>`${F[1]} = ${p.c}`,'x_swapdata']]}],
+ fin:p=>[p.x,p.y],ck:p=>({x:p.x,y:p.y,c:p.c,p:p.p})},
+{id:'entrades',ty:'sis',v:['x','y'],gen:()=>{const a=pick([25,30,35,40]);return {a,b:pick([12,15,18,20]),x:10*RI(5,30),y:10*RI(5,30)};},mk:p=>{p.n=p.x+p.y;p.r=p.a*p.x+p.b*p.y;},u:['ok','alt','u_known'],
+ fr:[{e:()=>`x + y`,er:[]},{e:p=>`${p.a}x + ${p.b}y`,er:[[p=>`${p.b}x + ${p.a}y`,'x_pricesw']]}],
+ eq:[{e:(p,F)=>`${F[0]} = ${p.n}`,er:[[(p,F)=>`${F[0]} = ${p.r}`,'x_swapdata']]},{e:(p,F)=>`${F[1]} = ${p.r}`,er:[[(p,F)=>`${F[1]} = ${p.n}`,'x_swapdata']]}],
+ fin:p=>[p.x,p.y],ck:p=>({x:p.x,y:p.y,n:p.n,a:p.a,b:p.b,r:p.r})},
+{id:'edats2',ty:'sis',v:['x','y'],hl:['0','1','1'],gen:()=>{const k=RI(2,5);return {k,y:RI(k+3,14)};},mk:p=>{p.x=2*p.y-p.k;p.s=3*p.y-p.k;},u:['ok','u_mix','u_num'],
+ fr:[{e:()=>`x + y`,er:[]},{e:p=>`x − ${p.k}`,er:[[p=>`x + ${p.k}`,'x_ago']]},{e:p=>`y − ${p.k}`,er:[[p=>`y + ${p.k}`,'x_ago'],[()=>`y`,'x_onlyone']]}],
+ eq:[{e:(p,F)=>`${F[0]} = ${p.s}`,er:[]},{e:(p,F)=>`${F[1]} = 2${pm(F[2])}`,er:[[(p,F)=>`${F[1]} = 2·${F[2]}`,'x_paren'],[(p,F)=>`2${pm(F[1])} = ${F[2]}`,'x_swap']]}],
+ fin:p=>[p.x,p.y],ck:p=>({x:p.x,y:p.y,s:p.s,k:p.k,a:p.x-p.k,b:p.y-p.k})},
+{id:'sumdif',ty:'sis',v:['x','y'],gen:()=>({y:RI(5,30),d:RI(3,25)}),mk:p=>{p.x=p.y+p.d;p.s=p.x+p.y;},u:['ok','alt','u_num'],
+ fr:[{e:()=>`x + y`,er:[]},{e:()=>`x − y`,er:[[()=>`y − x`,'x_order']]}],
+ eq:[{e:(p,F)=>`${F[0]} = ${p.s}`,er:[]},{e:(p,F)=>`${F[1]} = ${p.d}`,er:[]}],
+ fin:p=>[p.x,p.y],ck:p=>({x:p.x,y:p.y,s:p.s,d:p.d})},
+{id:'consprod',ty:'2g',v:['x'],gen:()=>({x:RI(4,15)}),mk:p=>{p.p=p.x*(p.x+1);},u:['ok','alt','u_known'],
+ fr:[{e:()=>`x + 1`,er:[[()=>`2x`,'x_cons']]}],
+ eq:[{e:(p,F)=>`x${pm(F[0])} = ${p.p}`,er:[[(p,F)=>`x·${F[0]} = ${p.p}`,'x_paren2'],[(p,F)=>`x + ${par(F[0])} = ${p.p}`,'x_prodsum']]}],
+ valid:r=>r>0,vk:'v_nat',fin:p=>[p.x,p.x+1],ck:p=>({x:p.x,b:p.x+1,p:p.p})},
+{id:'rectarea',ty:'2g',v:['x'],gen:()=>({x:RI(3,12),d:RI(2,8)}),mk:p=>{p.A=p.x*(p.x+p.d);},u:['ok','alt','u_known'],
+ fr:[{e:p=>`x + ${p.d}`,er:[[p=>`${p.d}x`,'x_more']]}],
+ eq:[{e:(p,F)=>`x${pm(F[0])} = ${p.A}`,er:[[(p,F)=>`x·${F[0]} = ${p.A}`,'x_paren2'],[(p,F)=>`2x + 2${pm(F[0])} = ${p.A}`,'x_perim2']]}],
+ valid:r=>r>0,vk:'v_len',fin:p=>[p.x,p.x+p.d],ck:p=>({x:p.x,b:p.x+p.d,A:p.A})},
+{id:'quadrat',ty:'2g',v:['x'],gen:()=>({r:RI(4,9)}),mk:p=>{p.v=p.r*p.r-2*p.r;p.q=2-p.r;},u:['ok','u_notbest','u_num'],
+ fr:[{e:()=>`x² − 2x`,er:[[()=>`2x − x²`,'x_resta'],[()=>`x² − 2`,'x_doble']]}],
+ eq:[{e:(p,F)=>`${F[0]} = ${p.v}`,er:[]}],
+ valid:()=>true,vk:'v_both',set:true,fin:p=>[p.r,p.q],ck:p=>({r:p.r,q:p.q,v:p.v})},
+{id:'marc',ty:'2g',v:['x'],gen:()=>{const a=pick([10,12,14,16,18,20]);return {a,b:a+2*RI(1,5),x:RI(1,4)};},mk:p=>{p.A=(p.a+2*p.x)*(p.b+2*p.x);},u:['ok','u_known','u_vague'],
+ fr:[{e:p=>`${p.a} + 2x`,er:[[p=>`${p.a} + x`,'x_both']]},{e:p=>`${p.b} + 2x`,er:[[p=>`${p.b} + x`,'x_both']]}],
+ eq:[{e:(p,F)=>`${pm(F[0])}${pm(F[1])} = ${p.A}`,er:[]}],
+ valid:r=>r>0,vk:'v_len',fin:p=>[p.x],ck:p=>({a:p.a,b:p.b,x:p.x,w:p.a+2*p.x,h:p.b+2*p.x,A:p.A})}
+];
+const TPI=Object.fromEntries(TP.map(T=>[T.id,T]));
+function mkP(T,base){const p=Object.assign({},base||T.gen());T.mk(p);return p;}
+const fragS=(T,p)=>T.fr.map(f=>f.e(p));
+const eqS=(T,p,F)=>T.eq.map(q=>q.e(p,F||fragS(T,p)));
+const tk=(T,k)=>'p.'+T.id+'.'+k;
+/* errors possibles d'una equació (directes i arrossegats d'una traducció) */
+function eqErrs(T,p,F){const L=[];T.eq.forEach((q,k)=>q.er.forEach(([fn,key])=>{const E=eqS(T,p,F);E[k]=fn(p,F);L.push({E,key});}));
+  T.fr.forEach((f,i)=>f.er.forEach(([fn,key])=>{const G=F.slice();G[i]=fn(p);L.push({E:eqS(T,p,G),key});}));return L;}
+/* ===== plantilles de «Tradueix» ===== */
+const TR=[
+{id:'dob',g:()=>({a:RI(2,9)}),e:p=>`2x + ${p.a}`,er:[[p=>`2(x + ${p.a})`,'x_parenX']]},
+{id:'dobsum',g:()=>({a:RI(2,9)}),e:p=>`2(x + ${p.a})`,er:[[p=>`2x + ${p.a}`,'x_paren']]},
+{id:'menys',g:()=>({a:RI(2,15)}),e:p=>`x − ${p.a}`,er:[[p=>`${p.a} − x`,'x_order']]},
+{id:'menysR',g:()=>({a:RI(2,15)}),e:p=>`${p.a} − x`,er:[[p=>`x − ${p.a}`,'x_order']]},
+{id:'quad',g:()=>({a:RI(2,9)}),e:p=>`x² + ${p.a}`,er:[[p=>`(x + ${p.a})²`,'x_sqall']]},
+{id:'quadsum',g:()=>({a:RI(2,9)}),e:p=>`(x + ${p.a})²`,er:[[p=>`x² + ${p.a}`,'x_paren'],[p=>`x² + ${p.a}²`,'x_sqdist']]},
+{id:'meitat',g:()=>({a:RI(2,9)}),e:p=>`x/2 − ${p.a}`,er:[[p=>`(x − ${p.a})/2`,'x_parenX']]},
+{id:'meitatdif',g:()=>({a:RI(2,9)}),e:p=>`(x − ${p.a})/2`,er:[[p=>`x/2 − ${p.a}`,'x_paren'],[p=>`x − ${p.a}/2`,'x_paren']]},
+{id:'terc',g:()=>({}),e:()=>`x/3`,er:[[()=>`3x`,'x_part'],[()=>`x − 3`,'x_part']]},
+{id:'cons3',g:()=>({}),e:()=>`x + (x + 1) + (x + 2)`,er:[[()=>`x + 2x + 3x`,'x_cons']]},
+{id:'parell',g:()=>({}),e:()=>`2x`,er:[[()=>`x + 2`,'x_even']]},
+{id:'senar',g:()=>({}),e:()=>`2x + 1`,al:[()=>`2x − 1`],er:[[()=>`x + 1`,'x_odd']]},
+{id:'perc',g:()=>({a:pick([10,20,25,30,40,75])}),e:p=>`${p.a}x/100`,er:[[p=>`${p.a}x`,'x_perc'],[p=>`x + ${p.a}`,'x_perc']]},
+{id:'augm',g:()=>({a:pick([10,15,20,25,30])}),e:p=>`x + ${p.a}x/100`,er:[[p=>`x + ${p.a}`,'x_perc2'],[p=>`${p.a}x/100`,'x_perc2']]},
+{id:'dins',g:()=>({a:RI(2,12)}),e:p=>`x + ${p.a}`,er:[[p=>`${p.a}x`,'x_mulyears']]},
+{id:'fa',g:()=>({a:RI(2,12)}),e:p=>`x − ${p.a}`,er:[[p=>`${p.a} − x`,'x_order'],[p=>`x + ${p.a}`,'x_ago']]},
+{id:'kg',g:()=>({a:RI(2,9)}),e:p=>`${p.a}x`,er:[[p=>`x + ${p.a}`,'x_mul2']]},
+{id:'altre',g:()=>({a:RI(12,60)}),e:p=>`${p.a} − x`,er:[[p=>`x − ${p.a}`,'x_order'],[p=>`${p.a}/x`,'x_divsum']]},
+{id:'invers',g:()=>({}),e:()=>`1/x`,er:[[()=>`−x`,'x_inv']]},
+{id:'sumquad',g:()=>({}),e:()=>`x² + (x + 1)²`,er:[[()=>`(x + x + 1)²`,'x_sqsum'],[()=>`x² + x + 1`,'x_paren']]},
+{id:'xifres',g:()=>({a:RI(2,9)}),e:p=>`10·${p.a} + x`,er:[[p=>`${p.a} + x`,'x_digits'],[p=>`${p.a}x`,'x_digits']]},
+{id:'tripmeit',g:()=>({}),e:()=>`3x − x/2`,er:[[()=>`(3x − x)/2`,'x_parenX'],[()=>`3x − 1/2`,'x_half']]},
+{id:'rectar',g:()=>({a:RI(2,9)}),e:p=>`x(x + ${p.a})`,er:[[p=>`x·x + ${p.a}`,'x_paren2'],[p=>`2x + 2(x + ${p.a})`,'x_perim2']]}
+];
+const TRI=Object.fromEntries(TR.map(T=>[T.id,T]));
+/* ===== famílies de «Al revés» ===== */
+const RV=[
+{id:'r1',w:1,g:()=>({a:RI(2,9),x:RI(2,12)}),o:[p=>`2x + ${p.a}`,p=>`2(x + ${p.a})`,p=>`x + 2·${p.a}`,p=>`(x + ${p.a})/2`]},
+{id:'r2',w:1,g:()=>({a:RI(2,6),x:RI(2,9)}),o:[p=>`x² + ${p.a}`,p=>`(x + ${p.a})²`,p=>`x² + ${p.a}²`,p=>`${p.a}x²`]},
+{id:'r3',w:1,g:()=>({a:RI(6,15),x:RI(1,20)}),o:[p=>`x − ${p.a}`,p=>`${p.a} − x`,p=>`2x − ${p.a}`,p=>`${p.a} − 2x`]},
+{id:'r4',w:1,g:()=>({a:RI(2,9),x:2*RI(2,10)}),o:[p=>`x/2 + ${p.a}`,p=>`(x + ${p.a})/2`,p=>`x + ${p.a}/2`,p=>`x/2 − ${p.a}`]},
+{id:'r5',w:1,g:()=>({x:RI(3,20)}),o:[()=>`x + (x + 1)`,()=>`x(x + 1)`,()=>`x + 2x`,()=>`x + (x + 2)`]},
+{id:'r6',w:0,g:()=>({a:RI(2,8),v:RI(20,40)}),o:[p=>[`x + ${p.a} = 2x`],p=>[`x − ${p.a} = x/2`],p=>[`2(x + ${p.a}) = ${p.v}`],p=>[`2x − ${p.a} = ${p.v}`]]},
+{id:'r7',w:0,g:()=>({a:RI(6,30),v:RI(2,10)}),o:[p=>[`x − ${p.a} = x/3`],p=>[`x − x/3 = ${p.a}`],p=>[`x/3 = ${p.a}`],p=>[`(x − ${p.a})/3 = ${p.v}`]]},
+{id:'r8',w:0,v:['x','y'],g:()=>{const x=RI(5,15),y=RI(3,12);return {c:x+y,p:2*x+4*y};},o:[p=>[`x + y = ${p.c}`,`2x + 4y = ${p.p}`],p=>[`x + y = ${p.c}`,`4x + 2y = ${p.p}`],p=>[`x + y = ${p.p}`,`2x + 4y = ${p.c}`],p=>[`x − y = ${p.c}`,`2x + 4y = ${p.p}`]]},
+{id:'r9',w:0,g:()=>{const a=RI(2,6),x=RI(3,10);return {a,v:x*(x+a)};},o:[p=>[`x(x + ${p.a}) = ${p.v}`],p=>[`2x + 2(x + ${p.a}) = ${p.v}`],p=>[`x² + ${p.a} = ${p.v}`],p=>[`x + ${p.a}x = ${p.v}`]]}
+];
+/* ===== estat ===== */
+let MODE='tr',FLT='all',lastIn=null,focusNext=false;
+const SC={tr:0,pl:0,plc:0,ca:0,rv:0};
+const NAMES=['Laia','Biel','Marta','Nil','Aina','Pau','Júlia','Joan','Carla','Dani'];
+const stage=$('#stage'),side=$('#side');
+const kbdH=(vars,eq)=>'<div class="kbd" role="group" aria-label="'+esc(t('aria.kbd'))+'">'+['x'].concat(vars&&vars.includes('y')?['y']:[]).concat(['²','(',')','/','·','−','+']).concat(eq?['=']:[]).map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('')+'</div>';
+const msgH=m=>m?'<div class="msgb" id="msg" aria-live="polite"><p class="'+(m.c==='ok'?'mok':m.c==='tip'?'mtip':'mbad')+'">'+t(m.k,m.p)+'</p></div>':'<div id="msg" aria-live="polite"></div>';
+const blH=(k,v,cls,tx)=>'<div class="bl'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><span class="v'+(tx?' tx':'')+'">'+v+'</span></div>';
+function bindInputs(store,onEnter){
+  $$('input[data-s]',side).forEach(inp=>{const i=+inp.dataset.s;inp.value=store[i]||'';
+    inp.addEventListener('input',()=>{store[i]=inp.value;});
+    inp.addEventListener('focus',()=>{lastIn=i;});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();focusNext=true;onEnter();}});});
+  $$('.kbd button',side).forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+  $$('.kbd button',side).forEach(b=>b.addEventListener('click',()=>{const ins=$$('input[data-s]',side);if(!ins.length)return;
+    const inp=ins.find(x=>+x.dataset.s===lastIn)||ins[0];const s0=inp.selectionStart??inp.value.length,s1=inp.selectionEnd??s0,k=b.dataset.k;
+    inp.value=inp.value.slice(0,s0)+k+inp.value.slice(s1);store[+inp.dataset.s]=inp.value;inp.focus();const c=s0+k.length;try{inp.setSelectionRange(c,c);}catch(e){}lastIn=+inp.dataset.s;}));
+  if(focusNext){focusNext=false;const f=$('input[data-s]',side);if(f)f.focus();}
+}
+const inH=(i,lab,wide)=>'<label class="fld"'+(wide?'':'')+'>'+(lab?'<span>'+lab+'</span>':'')+'<input class="eqin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-s="'+i+'"></label>';
+function genMsg(f,g,v){const E=v.length>1?{x:2,y:3}:{x:2};let a=f(E),b=g(E);
+  if(close(a,b)){E.x=5;if(E.y!==undefined)E.y=1;a=f(E);b=g(E);}
+  return v.length>1?{k:'x_gen2',p:{x0:ns(E.x),y0:ns(E.y),a:ns(a),b:ns(b)}}:{k:'x_gen1',p:{x0:ns(E.x),a:ns(a),b:ns(b)}};}
+/* ===== mode Tradueix ===== */
+const TS={T:null,p:null,inp:[''],msg:null,ok:false,shown:false};
+function trNew(id,p){let T=id?TRI[id]:null;if(!T){do{T=pick(TR);}while(TS.T&&T.id===TS.T.id);}Object.assign(TS,{T,p:p||T.g(),inp:[''],msg:null,ok:false,shown:false});}
+function trCheck(){const T=TS.T,p=TS.p,s=TS.inp[0];const f=parseE(s,{vars:['x'],n:true});
+  if(!f){TS.msg={k:'p_bad'};return render();}
+  const g=cE(T.e(p),['x']);const alts=(T.al||[]).map(a=>cE(a(p),['x']));
+  if(sameE(f,g,['x'])||alts.some(a=>sameE(f,a,['x']))){if(!TS.ok&&!TS.shown)SC.tr++;TS.ok=true;TS.msg={k:'tr_ok',c:'ok'};return render();}
+  for(const [fn,key] of T.er){if(sameE(f,cE(fn(p),['x']),['x'])){TS.msg={k:key,p:DP(p)};return render();}}
+  TS.msg=genMsg(f,g,['x']);render();}
+function rTR(){const T=TS.T,p=TS.p,P=DP(p);
+  let h='<p class="phrase">'+esc(t('tr.'+T.id+'.q',P))+'</p>';
+  if(TS.ok||TS.shown){h+='<div class="board">'+blH(t('tr_read'),brk(t('tr.'+T.id+'.st',P)),'',true)+blH(t('tr_expr'),esc(T.e(p)),'c0')+(TS.ok&&TS.inp[0]?blH(t('tr_your'),esc(TS.inp[0]),'ok'):'')+'</div>';}
+  stage.innerHTML=h;
+  side.innerHTML='<p class="lab">'+t('tr_prompt')+'</p>'+inH(0,'')+kbdH(['x'])+
+    '<div class="btns"><button class="btn primary" type="button" id="bChk">'+t('check')+'</button><button class="btn" type="button" id="bShow">'+t('b_show')+'</button></div>'+msgH(TS.msg)+
+    '<p class="score">'+t('tr_score',{n:SC.tr})+'</p>';
+  bindInputs(TS.inp,trCheck);$('#bChk').onclick=trCheck;
+  $('#bShow').onclick=()=>{TS.shown=true;TS.msg=null;render();};}
+/* ===== mode Planteja ===== */
+const PL={};
+function plNew(id,base){let T=id?TPI[id]:null;if(!T){const L=TP.filter(x=>FLT==='all'||x.ty===FLT);do{T=pick(L);}while(L.length>1&&PL.T&&T.id===PL.T.id);}
+  const p=mkP(T,base);const F=fragS(T,p),E=eqS(T,p,F);
+  Object.assign(PL,{T,p,F,E,S:solveEqs(E,T.v),st:1,fi:0,uo:shuffle([0,1,2]),msg:null,inp:['','',''],sel:[],rev:0,solv:false,done:false,uDone:false});}
+const plSteps=T=>T.ty==='2g'?[1,2,3,4,5,6]:[1,2,3,4,6];
+function plAdv(){const L=plSteps(PL.T);PL.st=L[L.indexOf(PL.st)+1];PL.inp=['','',''];focusNext=true;}
+function plU(i){const T=PL.T,s=T.u[i];
+  if(s==='ok'){PL.msg={k:'u_ok',c:'ok'};plAdv();}
+  else if(s==='alt'){PL.msg={k:'u_alt',p:{u:t(tk(T,'u0'),DP(PL.p))},c:'ok'};plAdv();}
+  else PL.msg={k:s,p:DP(PL.p)};render();}
+function plCheck(){const T=PL.T,p=PL.p,v=T.v;
+  if(PL.st===2){const f=parseE(PL.inp[0],{vars:v});if(!f){PL.msg={k:'p_bad'};return render();}
+    const g=cE(PL.F[PL.fi],v);if(sameE(f,g,v)){PL.fi++;PL.inp=['','',''];PL.msg={k:'ok_e',c:'ok'};if(PL.fi>=T.fr.length)plAdv();focusNext=true;return render();}
+    for(const [fn,key] of T.fr[PL.fi].er){if(sameE(f,cE(fn(p),v),v)){PL.msg={k:key,p:DP(p)};return render();}}
+    PL.msg=genMsg(f,g,v);return render();}
+  if(PL.st===3){const n=T.eq.length,fs=PL.inp.slice(0,n).map(s=>cQ(s,v));if(fs.some(f=>!f)){PL.msg={k:'p_badq'};return render();}
+    const C=PL.E.map(e=>cQ(e,v)),errs=eqErrs(T,p,PL.F);
+    const match=f=>C.findIndex(c=>sameQ(f,c,v));
+    const ms=fs.map(match);
+    if(n===1?ms[0]===0:(ms[0]>=0&&ms[1]>=0&&ms[0]!==ms[1])){PL.msg={k:'ok_eq',c:'ok'};plAdv();return render();}
+    if(n===2&&ms[0]>=0&&ms[0]===ms[1]){PL.msg={k:'q_dup'};return render();}
+    for(let i=0;i<n;i++){if(ms[i]>=0)continue;const f=fs[i];
+      for(const er of errs){if(er.E.some(e=>sameQ(f,cQ(e,v),v))){PL.msg={k:er.key,p:DP(p)};return render();}}}
+    PL.msg={k:n===1?'q_gen':'q_gen2'};return render();}
+  if(PL.st===4){const S=PL.S;
+    if(S.kind==='sys'){const a=numIn(PL.inp[0]),b=numIn(PL.inp[1]);if(a===null||b===null){PL.msg={k:'s_bad2'};return render();}
+      if(close(a,S.sols[0][0])&&close(b,S.sols[0][1])){PL.msg={k:'s_ok',p:{s:solTxt(S)},c:'ok'};plAdv();}else PL.msg={k:'s_bad2'};return render();}
+    if(S.kind==='two'){const a=numIn(PL.inp[0]),b=numIn(PL.inp[1]);if(a===null||b===null){PL.msg={k:'s_bad2'};return render();}
+      const [r1,r2]=S.sols;if((close(a,r1)&&close(b,r2))||(close(a,r2)&&close(b,r1))){PL.msg={k:'s_ok',p:{s:solTxt(S)},c:'ok'};plAdv();}else PL.msg={k:'s_bad2'};return render();}
+    const a=numIn(PL.inp[0]);if(a!==null&&close(a,S.sols[0])){PL.msg={k:'s_ok',p:{s:solTxt(S)},c:'ok'};plAdv();}else PL.msg={k:'s_bad'};return render();}
+  if(PL.st===5){const val=PL.S.sols.map(r=>T.valid(r));const ok=val.every((b,i)=>b===PL.sel.includes(i));
+    PL.msg=ok?{k:'v_ok',c:'ok'}:{k:'v_bad'};if(ok){PL.vmsg=T.vk;plAdv();}else PL.msg={k:'hi5',c:'tip'};return render();}
+  if(PL.st===6){const ex=T.fin(p),n=ex.length,vs=PL.inp.slice(0,n).map(numIn);
+    if(vs.some(x=>x===null)){PL.msg={k:'r_bad'};return render();}
+    let ok;if(T.set){ok=(close(vs[0],ex[0])&&close(vs[1],ex[1]))||(close(vs[0],ex[1])&&close(vs[1],ex[0]));}else ok=vs.every((x,i)=>close(x,ex[i]));
+    if(ok){PL.done=true;SC.pl++;if(!PL.rev)SC.plc++;PL.msg={k:'r_ok',c:'ok'};return render();}
+    const xs=PL.S.kind==='sys'?PL.S.sols[0]:PL.S.sols;
+    if(vs.some((x,i)=>!close(x,ex[i])&&xs.some(s=>close(x,s)))){PL.msg={k:'r_x'};return render();}
+    PL.msg={k:'r_bad'};return render();}}
+function plShow(){const T=PL.T,p=PL.p;PL.rev++;
+  if(PL.st===1){plU(PL.uo.find(i=>T.u[i]==='ok'));return;}
+  if(PL.st===2){PL.inp[0]=PL.F[PL.fi];}
+  else if(PL.st===3){PL.E.forEach((e,i)=>{PL.inp[i]=e;});}
+  else if(PL.st===4){const S=PL.S;if(S.kind==='sys'){PL.inp[0]=String(S.sols[0][0]);PL.inp[1]=String(S.sols[0][1]);}else S.sols.forEach((r,i)=>{PL.inp[i]=String(r);});}
+  else if(PL.st===5){PL.sel=PL.S.sols.map((r,i)=>T.valid(r)?i:-1).filter(i=>i>=0);}
+  else if(PL.st===6){T.fin(p).forEach((x,i)=>{PL.inp[i]=String(x);});}
+  plCheck();}
+function rPL(){const T=PL.T,p=PL.p,P=DP(p),v=T.v,sys=v.length>1,hl=T.hl||T.fr.map((f,i)=>String(i));
+  const on=PL.st===2?[hl[PL.fi]]:PL.st===3?(sys?hl.slice():['e']):[];
+  const L=plSteps(T);
+  let h='<div class="prog">'+L.map(s=>'<span class="'+(s===PL.st&&!PL.done?'cur':(L.indexOf(s)<L.indexOf(PL.st)||PL.done)?'dn':'')+'">'+t('st_'+s)+'</span>').join('')+'</div>';
+  h+='<p class="stmt">'+marks(t(tk(T,'t'),P),on)+'</p>';
+  let b='';
+  if(PL.st>1)b+=blH(t('b_unk'),esc(t(tk(T,'u0'),P)),'',true);
+  const nfr=PL.st>2?T.fr.length:PL.fi;
+  for(let i=0;i<nfr;i++)b+=blH(esc(t(tk(T,'f'+i),P)),esc(PL.F[i]),'c'+hl[i]);
+  if(PL.st>3)b+=blH(t(sys?'b_sys':'b_eq'),PL.E.map(esc).join('<br>'),'ce');
+  if(PL.solv&&PL.S.steps.length){b+=blH(t('b_res'),'<span class="tx">'+t(PL.S.lab)+'</span><br>'+PL.S.steps.map(esc).join('<br>'),'sub');}
+  if(PL.st>4)b+=blH(t(PL.S.kind==='two'?'b_sols':'b_sol'),esc(solTxt(PL.S)),'ok');
+  if(T.ty==='2g'&&PL.st>5)b+=blH(t('b_valid'),esc(PL.S.sols.filter(r=>T.valid(r)).map(r=>'x = '+ns(r)).join(' ; '))+'<br><span class="tx">'+t(T.vk)+'</span>','ok');
+  if(PL.done){b+=blH(t('b_ans'),esc(T.fin(p).map((x,i)=>t(tk(T,'a'+i),P)+': '+ns(x)).join(' · ')),'ok',true);b+=blH(t('b_chk'),esc(t(tk(T,'chk'),DP(T.ck(p)))),'ok',true);}
+  stage.innerHTML=h+'<div class="board">'+b+'</div>';
+  let s='';const hint=k=>'<button class="btn" type="button" id="bHint" data-h="'+k+'">'+t('b_hint')+'</button>';
+  const btns=(hk,extra)=>'<div class="btns"><button class="btn primary" type="button" id="bChk">'+t('check')+'</button>'+(extra||'')+hint(hk)+'<button class="btn" type="button" id="bShow">'+t('b_show')+'</button></div>';
+  if(PL.done){s+='<div class="btns"><button class="btn primary" type="button" id="bNew2">'+t('nw_pl')+'</button></div>';}
+  else if(PL.st===1){s+='<h3>'+t(sys?'q1s':'q1')+'</h3><div class="optl">'+PL.uo.map(i=>'<button class="opt" type="button" data-u="'+i+'">'+esc(t(tk(T,'u'+i),P))+'</button>').join('')+'</div><div class="btns">'+hint('hi1')+'<button class="btn" type="button" id="bShow">'+t('b_show')+'</button></div>';}
+  else if(PL.st===2){s+='<h3>'+t(sys?'q2s':'q2')+'</h3><p class="lab"><mark class="hl hl-'+hl[PL.fi]+'">'+esc(t(tk(T,'f'+PL.fi),P))+'</mark></p>'+inH(0,'')+kbdH(v)+btns('hi2');}
+  else if(PL.st===3){s+='<h3>'+t(sys?'q3s':'q3')+'</h3>'+T.eq.map((q,i)=>inH(i,'')).join('')+kbdH(v,true)+btns('hi3');}
+  else if(PL.st===4){const S=PL.S;s+='<h3>'+t(S.kind==='sys'?'q4s':S.kind==='two'?'q4q':'q4')+'</h3>';
+    s+='<div class="flds">'+(S.kind==='sys'?inH(0,'x =')+inH(1,'y ='):S.kind==='two'?inH(0,'x₁ =')+inH(1,'x₂ ='):inH(0,'x ='))+'</div>';
+    s+=btns(S.kind==='sys'?'hi4s':S.kind==='two'?'hi4q':'hi4','<button class="btn" type="button" id="bSolve">'+t('b_solve')+'</button>');}
+  else if(PL.st===5){s+='<h3>'+t('q5')+'</h3><div class="chips">'+PL.S.sols.map((r,i)=>'<button class="chip'+(PL.sel.includes(i)?' on':'')+'" type="button" data-r="'+i+'" aria-pressed="'+PL.sel.includes(i)+'">x = '+ns(r)+'</button>').join('')+'</div>'+btns('hi5');}
+  else if(PL.st===6){s+='<h3>'+t('q6')+'</h3><div class="flds">'+T.fin(p).map((x,i)=>inH(i,esc(t(tk(T,'a'+i),P)))).join('')+'</div>'+btns('hi6');}
+  s+=msgH(PL.msg)+'<p class="score">'+t('score_pl',{n:SC.pl,m:SC.plc})+'</p>';
+  side.innerHTML=s;
+  bindInputs(PL.inp,plCheck);
+  $$('[data-u]',side).forEach(b=>b.onclick=()=>plU(+b.dataset.u));
+  $$('[data-r]',side).forEach(b=>b.onclick=()=>{const i=+b.dataset.r;PL.sel=PL.sel.includes(i)?PL.sel.filter(x=>x!==i):PL.sel.concat([i]);render();});
+  const c=$('#bChk',side);if(c)c.onclick=plCheck;const sh=$('#bShow',side);if(sh)sh.onclick=plShow;
+  const hb=$('#bHint',side);if(hb)hb.onclick=()=>{PL.msg={k:hb.dataset.h,c:'tip'};render();};
+  const sv=$('#bSolve',side);if(sv)sv.onclick=()=>{PL.solv=true;render();};
+  const n2=$('#bNew2',side);if(n2)n2.onclick=()=>{plNew();render();};}
+/* ===== mode Caça l'error ===== */
+const CA={};
+function caNew(id,base){let T=id?TPI[id]:null;if(!T){const L=TP.filter(x=>FLT==='all'||x.ty===FLT);do{T=pick(L);}while(L.length>1&&CA.T&&T.id===CA.T.id);}
+  const p=mkP(T,base),F=fragS(T,p),E=eqS(T,p,F),v=T.v;const cands=[];
+  T.fr.forEach((f,i)=>f.er.forEach(([fn,k])=>cands.push({t:'f',i,s:fn(p),k})));
+  T.eq.forEach((q,j)=>q.er.forEach(([fn,k])=>cands.push({t:'q',i:j,s:fn(p,F),k})));
+  const c=pick(cands);const WF=F.slice();if(c.t==='f')WF[c.i]=c.s;const WE=eqS(T,p,WF);if(c.t==='q')WE[c.i]=c.s;
+  const lines=[{k:'u'}].concat(F.map((x,i)=>({k:'f',i})),E.map((x,i)=>({k:'q',i})),[{k:'s'}]);
+  const wrong=c.t==='f'?1+c.i:1+F.length+c.i;
+  Object.assign(CA,{T,p,F,E,WF,WE,c,lines,wrong,WS:solveEqs(WE,v),S:solveEqs(E,v),who:pick(NAMES),picked:false,fixed:false,msg:null,inp:[''],marks:{}});}
+function caClick(l){if(CA.fixed)return;const L=CA.lines[l];
+  if(l===CA.wrong){CA.picked=true;CA.marks[l]='bad';CA.msg={k:'ca_fix',c:'ok'};focusNext=true;}
+  else if(L.k==='s'){CA.marks[l]='fine';CA.msg={k:'c_sol'};}
+  else if(L.k==='q'&&CA.c.t==='f'){CA.marks[l]='fine';CA.msg={k:'c_conseq'};}
+  else{CA.marks[l]='fine';CA.msg={k:'c_fine'};}render();}
+function caCheck(){const T=CA.T,v=T.v,L=CA.lines[CA.wrong],s=CA.inp[0];
+  if(L.k==='f'){const f=parseE(s,{vars:v});if(!f){CA.msg={k:'p_bad'};return render();}
+    if(sameE(f,cE(CA.F[L.i],v),v)){CA.fixed=true;SC.ca++;CA.msg={k:'c_ok',p:{e:t(CA.c.k,DP(CA.p))},c:'ok'};return render();}
+    CA.msg=sameE(f,cE(CA.c.s,v),v)?{k:'c_same',p:{w:CA.who}}:{k:'c_not'};return render();}
+  const f=cQ(s,v);if(!f){CA.msg={k:'p_badq'};return render();}
+  if(sameQ(f,cQ(CA.E[L.i],v),v)){CA.fixed=true;SC.ca++;CA.msg={k:'c_ok',p:{e:t(CA.c.k,DP(CA.p))},c:'ok'};return render();}
+  CA.msg=sameQ(f,cQ(CA.WE[L.i],v),v)?{k:'c_same',p:{w:CA.who}}:{k:'c_not'};render();}
+function rCA(){const T=CA.T,p=CA.p,P=DP(p),sys=T.v.length>1,hl=T.hl||T.fr.map((f,i)=>String(i));
+  let h='<p class="stmt">'+marks(t(tk(T,'t'),P),[])+'</p><p class="who">'+esc(t('ca_by',{w:CA.who}))+'</p><div class="optl">';
+  CA.lines.forEach((L,l)=>{let k,v,tx=false,cl='';
+    if(L.k==='u'){k=t('b_unk');v=t(tk(T,'u0'),P);tx=true;}
+    else if(L.k==='f'){k=t(tk(T,'f'+L.i),P);v=CA.WF[L.i];cl=' c'+hl[L.i];}
+    else if(L.k==='q'){k=t('b_eq')+(sys?' '+(L.i+1):'');v=CA.WE[L.i];}
+    else{k=t('b_sol');v=solTxt(CA.WS);}
+    const m=CA.marks[l];h+='<button class="sl'+cl+(m==='bad'?' bad':m==='fine'?' fine':'')+'" type="button" data-l="'+l+'"'+(CA.fixed?' disabled':'')+'><span class="k">'+esc(k)+'</span><span class="v'+(tx?' tx':'')+'">'+esc(v)+'</span></button>';});
+  h+='</div>';
+  if(CA.fixed){h+='<div class="board">'+blH(t('c_now'),CA.E.map(esc).join('<br>'),'ce')+blH(t('b_sol'),esc(solTxt(CA.S)),'ok')+'</div>';}
+  stage.innerHTML=h;
+  const L=CA.lines[CA.wrong];
+  let s='<p class="lab">'+esc(t('ca_intro',{w:CA.who}))+'</p>';
+  if(CA.picked&&!CA.fixed){s+='<p class="lab"><b>'+esc(L.k==='f'?t(tk(T,'f'+L.i),P):t('b_eq'))+'</b></p>'+inH(0,'')+kbdH(T.v,L.k==='q')+'<div class="btns"><button class="btn primary" type="button" id="bChk">'+t('check')+'</button></div>';}
+  if(CA.fixed)s+='<div class="btns"><button class="btn primary" type="button" id="bNew2">'+t('nw_ca')+'</button></div>';
+  s+=msgH(CA.msg)+'<p class="score">'+t('score_ca',{n:SC.ca})+'</p>';
+  side.innerHTML=s;bindInputs(CA.inp,caCheck);
+  $$('[data-l]',stage).forEach(b=>b.onclick=()=>caClick(+b.dataset.l));
+  const c=$('#bChk',side);if(c)c.onclick=caCheck;const n2=$('#bNew2',side);if(n2)n2.onclick=()=>{caNew();render();};}
+/* ===== mode Al revés ===== */
+const RS={};
+function rvNew(id){let F=id?RV.find(x=>x.id===id):null;if(!F){do{F=pick(RV);}while(RS.F&&F.id===RS.F.id);}
+  const v=F.v||['x'];let p,tg,eqs,ok=false;
+  for(let n=0;n<40&&!ok;n++){p=F.g();tg=RI(0,3);
+    if(F.w){const val=cE(F.o[tg](p),v)({x:p.x});p.v=Math.round(val*1e6)/1e6;eqs=F.o.map(o=>[o(p)+' = '+ns(p.v)]);}
+    else eqs=F.o.map(o=>o(p));
+    ok=eqs.every((e,i)=>i===tg||!sameSys(e,eqs[tg],v));}
+  Object.assign(RS,{F,p,tg,eqs,v,order:shuffle([0,1,2,3]),tried:[],ok:false,msg:null,txt:''});}
+const rvTxt=i=>{const F=RS.F,P=DP(RS.p);return F.w?cap(t('rv_wrap',{f:t('rv.'+F.id+'.o'+i,P),v:ns(RS.p.v)})):t('rv.'+F.id+'.o'+i,P);};
+const eqDisp=e=>e.length>1?'<span class="sys">'+e.map(esc).join('<br>')+'</span>':esc(e[0]);
+function rRV(){const F=RS.F,E=RS.eqs[RS.tg];
+  let h='<p class="intro">'+esc(F.w?t('rv_x'):t('rv.'+F.id+'.i'))+'</p><p class="big">'+eqDisp(E)+'</p>';
+  if(RS.ok){h+='<div class="board"><p class="lab">'+t('rv_list')+'</p><ul class="rvl">'+RS.order.map(i=>'<li class="'+(i===RS.tg?'y':'')+'">'+(i===RS.tg?'✔ ':'✘ ')+esc(rvTxt(i))+'<br><b>'+RS.eqs[i].map(esc).join(' ; ')+'</b></li>').join('')+'</ul></div>';}
+  stage.innerHTML=h;
+  let s='<h3>'+t(E.length>1?'rv_qs':'rv_q')+'</h3><div class="optl">'+RS.order.map(i=>'<button class="opt'+(RS.tried.includes(i)?' no':'')+(RS.ok&&i===RS.tg?' yes':'')+'" type="button" data-o="'+i+'"'+(RS.ok?' disabled':'')+'>'+esc(rvTxt(i))+'</button>').join('')+'</div>';
+  s+=msgH(RS.msg);
+  if(RS.ok)s+='<p class="lab">'+t('rv_inv')+'</p><textarea id="rvT" aria-label="'+esc(t('rv_inv'))+'">'+esc(RS.txt)+'</textarea><p class="note">'+t('rv_tip')+'</p><div class="btns"><button class="btn primary" type="button" id="bNew2">'+t('nw_rv')+'</button></div>';
+  s+='<p class="score">'+t('score_rv',{n:SC.rv})+'</p>';
+  side.innerHTML=s;
+  $$('[data-o]',side).forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
+    if(i===RS.tg){if(!RS.tried.length)SC.rv++;RS.ok=true;RS.msg={k:'rv_ok',c:'ok'};}
+    else{if(!RS.tried.includes(i))RS.tried.push(i);RS.msg={k:'rv_ko',p:{e:RS.eqs[i].join(' ; ')}};}render();});
+  const ta=$('#rvT',side);if(ta)ta.oninput=()=>{RS.txt=ta.value;};
+  const n2=$('#bNew2',side);if(n2)n2.onclick=()=>{rvNew();render();};}
+/* ===== general ===== */
+function render(){
+  $$('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===MODE)));
+  $$('#flt button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===FLT)));
+  $('#flt').hidden=!(MODE==='pl'||MODE==='ca');$('#nw').textContent=t('nw_'+MODE);
+  ({tr:rTR,pl:rPL,ca:rCA,rv:rRV})[MODE]();}
+$$('#modes button').forEach(b=>b.addEventListener('click',()=>{MODE=b.dataset.m;render();}));
+$$('#flt button').forEach(b=>b.addEventListener('click',()=>{FLT=b.dataset.f;if(MODE==='pl')plNew();else caNew();render();}));
+$('#nw').addEventListener('click',()=>{({tr:()=>trNew(),pl:()=>plNew(),ca:()=>caNew(),rv:()=>rvNew()})[MODE]();render();});
+trNew();plNew();caNew();rvNew();
+App.hooks.push(render);
+
+/* ===== Raona-ho ===== */
+function loadP(id,base){MODE='pl';plNew(id,base);render();RZ.show(stage);}
+function loadT(id,p){MODE='tr';trNew(id,p);render();RZ.show(stage);}
+RZ.init({
+ F:{r:{l:'f_r'},x:{l:'x ='}},
+ M:[
+  {id:'m1',f:['r'],sim:()=>loadP('cons3',{x:15}),ok:()=>({k:'m1_ok'}),chk:([v])=>v===17?null:v===15?{k:'m1_x'}:{k:'m1_f'}},
+  {id:'m2',f:['r'],sim:null,ok:()=>({k:'m2_ok'}),chk:([v])=>v===14?null:{k:'m2_f'}},
+  {id:'m3',f:[{l:'m3.l'}],sim:()=>loadP('granja',{x:12,y:8}),ok:()=>({k:'m3_ok'}),chk:([v])=>v===8?null:v===12?{k:'m3_sw'}:{k:'m3_f'}},
+  {id:'m4',f:['r'],sim:()=>loadP('consprod',{x:11}),ok:()=>({k:'m4_ok'}),chk:([v])=>v===11?null:v===-12?{k:'m4_neg'}:{k:'m4_f'}},
+  {id:'m5',f:[{l:'f_r',u:'cm'}],sim:()=>loadP('marc',{a:20,b:30,x:2}),ok:()=>({k:'m5_ok'}),chk:([v])=>v===2?null:v===4?{k:'m5_4'}:v<0?{k:'m5_neg'}:{k:'m5_f'}}
+ ],
+ S:[
+  {id:'s1',ans:'M',sim:()=>loadT('dobsum',{a:3})},
+  {id:'s2',ans:'D',f:['x'],sim:()=>loadT('menysR',{a:10}),cx:([x])=>x===10?{k:'s2_cx_no'}:null,cxsim:null},
+  {id:'s3',ans:'D',f:['x'],sim:()=>loadT('terc',{}),cx:([x])=>x<=0?null:{k:'s3_cx_no',p:[ns(x),ns(x/3)]},cxsim:null},
+  {id:'s4',ans:'D',f:['x'],sim:()=>loadT('quadsum',{a:3}),cx:([x])=>x===0?{k:'s4_cx_no'}:null,cxsim:null},
+  {id:'s5',ans:'S',sim:()=>loadT('altre',{a:20})},
+  {id:'s6',ans:'S',sim:()=>loadT('augm',{a:20})}
+ ],
+ E:[
+  {id:'e1',who:0,sim:null},
+  {id:'e2',who:1,sim:()=>loadT('dobsum',{a:4})},
+  {id:'e3',who:1,sim:()=>loadP('cons3',{x:16})},
+  {id:'e4',who:0,sim:null},
+  {id:'e5',who:0,sim:()=>loadP('consprod',{x:5})},
+  {id:'e6',who:0,sim:null},
+  {id:'e7',who:1,sim:null}
+ ],
+ D:[
+  {id:'d1',f:[{l:'d1.l0'}],sim:null,ok:()=>({k:'d1_ok'}),chk:([v])=>v===3?null:v===2?{k:'d1_eq'}:{k:'d1_n'}},
+  {id:'d2',f:[{l:'d2.l0',u:'m'}],sim:null,ok:()=>({k:'d2_ok'}),chk:([v])=>v===7?null:v===10?{k:'d2_new'}:v<0?{k:'d2_neg'}:{k:'d2_n'}},
+  {id:'d3',f:[{l:'d3.l0'},{l:'d3.l1'}],sim:null,ok:()=>({k:'d3_ok'}),chk:([a,b])=>a===7&&b===5?null:a===5&&b===7?{k:'d3_sw'}:{k:'d3_n'}}
+ ]
+});
+initQuiz([]);
+render();
+initLang();applyLang();
+</script>
+</body>
+</html>

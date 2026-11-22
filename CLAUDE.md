@@ -114,3 +114,9 @@
 - El text ve del dossier en paper (mateixa font): `dossier.js` amb `WEB=1` escriu `content.json` `ampliacio.js` amb `WEB=1` escriu `ampliacio.json` i la SA ve de `sa.json`, el mateix JSON que genera els documents de la SA (els scripts del kit són fora del repositori). El que només és web (pla de minuts, pàgines del dossier, animacions, figures SVG i tasques «Raona-ho») està a `tools/unitats/ud3/extras.js`.
 - Regenerar: `OUTDIR=ud3-proporcionalitat-percentatges node tools/unitats/ud3/build.js` (des de l'arrel). Mode projecció: ▶/AvPàg revela el pas següent i, quan no en queden, passa a la pantalla següent.
 - La targeta (tipus `Unitat didàctica`, icona `ud`) i les 15 URLs del sitemap es mantenen a mà (ja hi són).
+
+# De l'enunciat a l'equació (`enunciat-equacio`, matèria `mates`)
+
+- Font: `tools/simuladors/src/enunciats.src.html` (amb «Raona-ho»); es genera amb `python3 tools/simuladors/genera.py enunciats`. No s'editen les pàgines generades.
+- Quatre modes: «Tradueix» (plantilles `TR`), «Planteja» i «Caça l'error» (plantilles de problemes `TP`, compartides: incògnita, traduccions `fr`, equacions `eq` i errors típics `er` de cada pas) i «Al revés» (famílies `RV`). Les respostes es comproven per equivalència numèrica (expressions iguals en diversos punts; equacions proporcionals), no per text. `loadP(id, base)` i `loadT(id, p)` carreguen un cas des de les activitats.
+- La targeta (icona `wordeq`) i les 2 URLs del sitemap es mantenen a mà (ja hi són).
