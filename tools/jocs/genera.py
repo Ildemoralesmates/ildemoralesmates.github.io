@@ -77,6 +77,18 @@ JOCS = {
          "desc": "Partit de 4 quarts d'1 minut: tria la pilota amb el resultat correcte de la resta i anota el triple. Sis nivells que s'adapten a l'alumne, de desenes rodones a centenes menys dues xifres portant-ne, pistes i resum d'errades. Bilingüe VAL/CAS."},
   "es": {"title": "Triples de restas: Baloncesto de cálculo mental por niveles",
          "desc": "Partido de 4 cuartos de 1 minuto: elige el balón con el resultado correcto de la resta y anota el triple. Seis niveles que se adaptan al alumno, de decenas redondas a centenas menos dos cifras con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
+ "proporcional-o-trampa": {
+  "src": "proporcional.src.html", "h1": "<title>Proporcional o trampa</title>",
+  "ca": {"title": "Proporcional o trampa?: Joc de proporcionalitat directa i inversa",
+         "desc": "Joc per equips per a la pissarra digital: decidiu si dues magnituds són directament proporcionals, inversament proporcionals o cap de les dues, amb rebot i taula de quocients i productes que ho demostra. 26 situacions amb trampes. 2n d'ESO. Bilingüe VAL/CAS."},
+  "es": {"title": "¿Proporcional o trampa?: Juego de proporcionalidad directa e inversa",
+         "desc": "Juego por equipos para la pizarra digital: decidid si dos magnitudes son directamente proporcionales, inversamente proporcionales o ninguna de las dos, con rebote y tabla de cocientes y productos que lo demuestra. 26 situaciones con trampas. 2.º de ESO. Bilingüe VAL/CAS."}},
+ "memory-equivalencies": {
+  "src": "memory.src.html", "h1": "<title>Memory d'equivalencies</title>",
+  "ca": {"title": "Memory d'equivalències: Fraccions, decimals, percentatges i variacions",
+         "desc": "Memory per equips per a la pissarra digital: emparella fraccions, decimals i percentatges, o variacions percentuals amb el seu multiplicador (baixa un 15 % = × 0,85). Tres nivells, cinc modes i explicació de cada error. Bilingüe VAL/CAS."},
+  "es": {"title": "Memory de equivalencias: Fracciones, decimales, porcentajes y variaciones",
+         "desc": "Memory por equipos para la pizarra digital: empareja fracciones, decimales y porcentajes, o variaciones porcentuales con su multiplicador (baja un 15 % = × 0,85). Tres niveles, cinco modos y explicación de cada error. Bilingüe VAL/CAS."}},
 }
 LOC = {"ca": {"home": "Tornar a la portada", "homeurl": "/", "locale": "ca_ES", "site": "Recursos de matemàtiques"},
        "es": {"home": "Volver a la portada", "homeurl": "/es/", "locale": "es_ES", "site": "Recursos de matemáticas"}}

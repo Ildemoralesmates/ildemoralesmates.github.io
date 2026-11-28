@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Proporcional o trampa?: Juego de proporcionalidad directa e inversa</title>
+<style>
+:root{
+  --bg:#f4f1ea;--ink:#1e2733;--muted:#5d6876;--line:#d9d3c7;--card:#fff;--soft:#f7f5f0;--dark:#1e2733;--onDark:#fff;
+  --d:#16865c;--dSoft:#e3f4ec;--i:#6c46c9;--iSoft:#efe9fb;--n:#c8432f;--nSoft:#fbe9e6;
+  --ok:#16865c;--okSoft:#e3f4ec;--no:#b3392a;--noSoft:#fbe9e6;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14161c;--ink:#e8eaf0;--muted:#9aa1b2;--line:#323746;--card:#1d2029;--soft:#262a33;--dark:#e8eaf0;--onDark:#14161c;
+    --d:#3ccf95;--dSoft:#163a2c;--i:#a98bff;--iSoft:#2c2347;--n:#ff7d68;--nSoft:#45211b;
+    --ok:#3ccf95;--okSoft:#163a2c;--no:#ff7d68;--noSoft:#45211b}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button{font:inherit;cursor:pointer}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button.small{padding:.4em .75em;font-size:.85rem;border-radius:9px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+button.ghost.on{border-color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem}
+
+/* Configuració */
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;z-index:10;overflow:auto;padding:16px}
+.overlay.hidden{display:none}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;max-width:820px;width:100%;margin:2vh auto}
+.sbox h1{margin:0;font-size:1.8rem}
+.sbox .sub{margin:4px 0 8px;color:var(--muted)}
+.sbox h2{margin:22px 0 6px;font-size:1.1rem}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0}
+.row>label{font-weight:700;min-width:90px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.seg button.on{border-color:var(--dark);background:var(--dark);color:var(--onDark)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.names input{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);width:170px;background:var(--card);color:var(--ink)}
+.big{font-size:1.1rem;font-weight:700;padding:12px 22px;border-radius:12px;border:0;background:var(--dark);color:var(--onDark)}
+.big:hover{filter:brightness(1.15)}
+.big.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+ul.rules{padding-left:20px;margin:6px 0 0}
+ul.rules li{margin:6px 0}
+kbd{background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.9em}
+
+/* Joc */
+#app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(16rem,1fr);gap:18px;padding:16px 20px;max-width:1440px;margin:0 auto;align-items:start}
+@media (max-width:820px){#app{grid-template-columns:1fr;padding:12px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+aside .box+.box{margin-top:14px}
+.mainc>.top{margin-bottom:12px}
+h3{margin:0 0 10px;font-size:1.08rem}
+.sit{border-width:2px;border-color:var(--dark)}
+.sit-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+.badge{color:#fff;padding:5px 12px;border-radius:999px;font-size:.95rem}
+.sit-text{font-size:clamp(1.2rem,2.2vw,1.8rem);margin:12px 0 14px;font-weight:600}
+.vars{display:flex;gap:12px;flex-wrap:wrap}
+.vars span.v{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:1.08rem}
+.hint{color:var(--muted);font-style:italic;margin:12px 0 0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:800;padding:16px 10px;border-radius:14px;border:3px solid;background:var(--card);position:relative;transition:transform .08s}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt small{position:absolute;top:6px;left:10px;font-size:.75rem;opacity:.6}
+.opt.d{border-color:var(--d);color:var(--d)}
+.opt.i{border-color:var(--i);color:var(--i)}
+.opt.n{border-color:var(--n);color:var(--n)}
+.opt:disabled{cursor:default;opacity:.35}
+.opt.wrong{opacity:.4;text-decoration:line-through}
+.opt.right{opacity:1;color:var(--card)}
+.opt.d.right{background:var(--d)}.opt.i.right{background:var(--i)}.opt.n.right{background:var(--n)}
+.verdict{font-size:1.3rem;font-weight:800;padding:10px 14px;border-radius:10px;margin:0 0 14px}
+.verdict.d{background:var(--dSoft);color:var(--d)}
+.verdict.i{background:var(--iSoft);color:var(--i)}
+.verdict.n{background:var(--nSoft);color:var(--n)}
+.tw{overflow-x:auto}
+table.vt{border-collapse:collapse;width:100%;font-size:1.1rem;text-align:center}
+table.vt th,table.vt td{border:1px solid var(--line);padding:8px 10px}
+table.vt th{background:var(--soft)}
+table.vt th small{font-weight:500;color:var(--muted)}
+table.vt td.ok,table.vt th.ok{background:var(--okSoft);color:var(--ok);font-weight:700}
+table.vt td.no,table.vt th.no{background:var(--noSoft);color:var(--no)}
+table.vt tr.foot td{font-weight:800;font-size:1rem}
+table.vt tr.foot td.blank{background:var(--card);border:0}
+.expl{font-size:1.1rem;margin:14px 0 0}
+
+/* Panell */
+.team{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin:4px 0;border:2px solid transparent}
+.team.act{border-color:currentColor}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.team .nm{flex:1;font-weight:700;color:var(--ink)}
+.team .sc{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.progress{margin-top:12px;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--soft);border-radius:99px;margin-top:6px;overflow:hidden}
+.bar>div{height:100%;background:var(--dark);border-radius:99px;transition:width .3s}
+.msg{font-size:1.08rem;font-weight:700;padding:12px 14px;border-radius:10px;background:var(--soft);min-height:48px}
+.msg.good{background:var(--okSoft);color:var(--ok)}
+.msg.bad{background:var(--noSoft);color:var(--no)}
+#nextBtn{width:100%;margin-top:12px}
+.key p{margin:8px 0;padding-left:10px;border-left:5px solid}
+.key p.d{border-color:var(--d)}.key p.i{border-color:var(--i)}.key p.n{border-color:var(--n)}
+.ghostw{width:100%;margin-top:14px;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.endtext{font-size:1.6rem;font-weight:800;margin:6px 0 16px}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 20px}
+.hl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:inherit;background:transparent;font-size:.9em}
+</style>
+<meta name="description" content="Juego por equipos para la pizarra digital: decidid si dos magnitudes son directamente proporcionales, inversamente proporcionales o ninguna de las dos, con rebote y tabla de cocientes y productos que lo demuestra. 26 situaciones con trampas. 2.º de ESO. Bilingüe VAL/CAS.">
+<link rel="canonical" href="https://ildemoralesmates.github.io/es/proporcional-o-trampa/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/proporcional-o-trampa/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/proporcional-o-trampa/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/proporcional-o-trampa/">
+<meta name="author" content="Ilde Morales">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Recursos de matemáticas">
+<meta property="og:title" content="¿Proporcional o trampa?: Juego de proporcionalidad directa e inversa">
+<meta property="og:description" content="Juego por equipos para la pizarra digital: decidid si dos magnitudes son directamente proporcionales, inversamente proporcionales o ninguna de las dos, con rebote y tabla de cocientes y productos que lo demuestra. 26 situaciones con trampas. 2.º de ESO. Bilingüe VAL/CAS.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/es/proporcional-o-trampa/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="setup" class="overlay"><div class="sbox"><div class="top"><div><h1>¿Proporcional o trampa?</h1><p class="sub">¿Directa, inversa o ninguna de las dos? Decididlo y demostradlo con una tabla.</p></div><div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost on" type="button" onclick="setLang('es')">CAS</button></div></div><div class="row"><label>Equipos</label><div class="seg"><button type="button" class="" onclick="setTeams(1)">1</button><button type="button" class="on" onclick="setTeams(2)">2</button><button type="button" class="" onclick="setTeams(3)">3</button><button type="button" class="" onclick="setTeams(4)">4</button></div></div><div class="names"><input value="" placeholder="Equipo 1" style="border-color:#2f6fde" oninput="setup.names[0]=this.value" aria-label="Equipo 1"><input value="" placeholder="Equipo 2" style="border-color:#e0590b" oninput="setup.names[1]=this.value" aria-label="Equipo 2"></div><div class="row"><label>Tarjetas</label><div class="seg"><button type="button" class="" onclick="setCards(8)">8</button><button type="button" class="on" onclick="setCards(12)">12</button><button type="button" class="" onclick="setCards(16)">16</button><button type="button" class="" onclick="setCards('all')">Todas (26)</button></div></div><div class="row"><button class="big" type="button" onclick="start()">¡Empezamos!</button></div><h2>Cómo se juega</h2><ul class="rules"><li>Aparece una situación con dos magnitudes, <b>x</b> e <b>y</b>.</li><li>El equipo que tiene el turno decide si son <b>directamente proporcionales</b>, <b>inversamente proporcionales</b> o <b>ninguna de las dos</b>. Si acierta: <b>+2 puntos</b>.</li><li>Si falla, hay <b>rebote</b>: el equipo siguiente elige entre las dos opciones que quedan y, si acierta, se lleva <b>+1</b>.</li><li>Después aparece la tabla que lo demuestra: mirad qué columna se mantiene constante.</li><li>Teclado: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> para responder e <kbd>Intro</kbd> para pasar de tarjeta.</li></ul></div></div>
+
+<div id="app">
+  <section class="mainc">
+    <div class="top">
+      <div class="logo" data-t="title"></div>
+      <div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost" id="bCa" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost" id="bEs" type="button" onclick="setLang('es')">CAS</button></div>
+    </div>
+    <div id="game">
+      <div class="box sit">
+        <div class="sit-top"><span id="cardNum"></span><span id="turnBadge" class="badge"></span></div>
+        <p id="sitText" class="sit-text"></p>
+        <div class="vars">
+          <span class="v"><b>x</b> = <span id="xLab"></span></span>
+          <span class="v"><b>y</b> = <span id="yLab"></span></span>
+        </div>
+        <p class="hint" data-t="hint"></p>
+      </div>
+      <div class="opts">
+        <button class="opt d" type="button" data-o="d"><small>1</small><span data-t="optD"></span></button>
+        <button class="opt i" type="button" data-o="i"><small>2</small><span data-t="optI"></span></button>
+        <button class="opt n" type="button" data-o="n"><small>3</small><span data-t="optN"></span></button>
+      </div>
+      <div id="reveal" class="box" hidden>
+        <p id="verdict" class="verdict"></p>
+        <div class="tw" id="tableWrap"></div>
+        <p id="expl" class="expl"></p>
+      </div>
+    </div>
+    <div id="end" class="box" hidden>
+      <h3 data-t="endTitle"></h3>
+      <p id="endText" class="endtext"></p>
+      <div id="endBoard"></div>
+      <div class="row"><button class="big" type="button" onclick="start()" data-t="again"></button></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="box">
+      <h3 data-t="scoreboard"></h3>
+      <div id="score"></div>
+      <div class="progress"><span id="progTxt"></span><div class="bar"><div id="progBar"></div></div></div>
+    </div>
+    <div class="box" id="msgBox">
+      <div id="msg" class="msg"></div>
+      <button class="big" id="nextBtn" type="button" onclick="next()" hidden></button>
+    </div>
+    <div class="box key">
+      <h3 data-t="keyTitle"></h3>
+      <p class="d" data-th="keyD"></p>
+      <p class="i" data-th="keyI"></p>
+      <p class="n" data-th="keyN"></p>
+    </div>
+    <button class="ghostw" type="button" onclick="openSetup()" data-t="menu"></button>
+  </aside>
+</div>
+<footer>Ilde Morales · CC BY-NC-SA 4.0</footer>
+
+<script>
+"use strict";
+const I18N = {
+ca:{
+  title:"Proporcional o trampa?",
+  subtitle:"Directa, inversa o cap de les dues? Decidiu-ho i demostreu-ho amb una taula.",
+  teamsLabel:"Equips", cardsLabel:"Targetes", all:"Totes",
+  team:"Equip", start:"Comencem!", resume:"Tornar a la partida", rulesTitle:"Com es juga",
+  rules:"<li>Apareix una situació amb dues magnituds, <b>x</b> i <b>y</b>.</li><li>L'equip que té el torn decideix si són <b>directament proporcionals</b>, <b>inversament proporcionals</b> o <b>cap de les dues</b>. Si l'encerta: <b>+2 punts</b>.</li><li>Si falla, hi ha <b>rebot</b>: l'equip següent tria entre les dues opcions que queden i, si l'encerta, s'emporta <b>+1</b>.</li><li>Després apareix la taula que ho demostra: mireu quina columna es manté constant.</li><li>Teclat: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> per a respondre i <kbd>Intro</kbd> per a passar de targeta.</li>",
+  optD:"Directa", optI:"Inversa", optN:"Cap de les dues",
+  card:"Targeta", of:"de", turnOf:"Torn de", reboundFor:"Rebot per a",
+  hint:"Per a discutir abans de respondre: si x es duplica, què li passa a y?",
+  verdictD:"Proporcionalitat DIRECTA", verdictI:"Proporcionalitat INVERSA", verdictN:"Ni directa ni inversa: NO és proporcional",
+  quot:"Quocient", prod:"Producte", constant:"constant ✔", varies:"no és constant ✘",
+  correctMsg:"Encert de {team}: +{p}!", failMsg:"{team} ha fallat.",
+  reboundMsg:"Rebot per a {team}: tria entre les dues opcions que queden.",
+  nobody:"Tampoc! Ningú no s'emporta punts en esta targeta.",
+  soloFail:"No era eixa. Mireu la taula.",
+  waiting:"{team}, trieu una resposta.",
+  next:"Següent targeta →", finish:"Vore els resultats →",
+  scoreboard:"Marcador", progress:"Targeta {i} de {n}",
+  keyTitle:"La clau per a justificar-ho",
+  keyD:"<b>Directa</b>: el quocient y ÷ x és sempre el mateix (és la constant de proporcionalitat).",
+  keyI:"<b>Inversa</b>: el producte x · y és sempre el mateix.",
+  keyN:"<b>Cap</b>: no es manté constant ni l'un ni l'altre. Que les dues magnituds pugen alhora <i>no</i> és suficient!",
+  menu:"⚙ Configuració", endTitle:"Fi de la partida",
+  winner:"Guanya {team}!", tie:"Empat entre {teams}!", and:" i ",
+  soloEnd:"Encerts: {n} de {m}.", again:"Tornem a jugar", pt:"pt"
+},
+es:{
+  title:"¿Proporcional o trampa?",
+  subtitle:"¿Directa, inversa o ninguna de las dos? Decididlo y demostradlo con una tabla.",
+  teamsLabel:"Equipos", cardsLabel:"Tarjetas", all:"Todas",
+  team:"Equipo", start:"¡Empezamos!", resume:"Volver a la partida", rulesTitle:"Cómo se juega",
+  rules:"<li>Aparece una situación con dos magnitudes, <b>x</b> e <b>y</b>.</li><li>El equipo que tiene el turno decide si son <b>directamente proporcionales</b>, <b>inversamente proporcionales</b> o <b>ninguna de las dos</b>. Si acierta: <b>+2 puntos</b>.</li><li>Si falla, hay <b>rebote</b>: el equipo siguiente elige entre las dos opciones que quedan y, si acierta, se lleva <b>+1</b>.</li><li>Después aparece la tabla que lo demuestra: mirad qué columna se mantiene constante.</li><li>Teclado: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> para responder e <kbd>Intro</kbd> para pasar de tarjeta.</li>",
+  optD:"Directa", optI:"Inversa", optN:"Ninguna",
+  card:"Tarjeta", of:"de", turnOf:"Turno de", reboundFor:"Rebote para",
+  hint:"Para discutir antes de responder: si x se duplica, ¿qué le pasa a y?",
+  verdictD:"Proporcionalidad DIRECTA", verdictI:"Proporcionalidad INVERSA", verdictN:"Ni directa ni inversa: NO es proporcional",
+  quot:"Cociente", prod:"Producto", constant:"constante ✔", varies:"no es constante ✘",
+  correctMsg:"¡Acierto de {team}: +{p}!", failMsg:"{team} ha fallado.",
+  reboundMsg:"Rebote para {team}: elige entre las dos opciones que quedan.",
+  nobody:"¡Tampoco! Nadie se lleva puntos en esta tarjeta.",
+  soloFail:"No era esa. Mirad la tabla.",
+  waiting:"{team}, elegid una respuesta.",
+  next:"Siguiente tarjeta →", finish:"Ver los resultados →",
+  scoreboard:"Marcador", progress:"Tarjeta {i} de {n}",
+  keyTitle:"La clave para justificarlo",
+  keyD:"<b>Directa</b>: el cociente y ÷ x es siempre el mismo (es la constante de proporcionalidad).",
+  keyI:"<b>Inversa</b>: el producto x · y es siempre el mismo.",
+  keyN:"<b>Ninguna</b>: no se mantiene constante ni uno ni otro. ¡Que las dos magnitudes suban a la vez <i>no</i> es suficiente!",
+  menu:"⚙ Configuración", endTitle:"Fin de la partida",
+  winner:"¡Gana {team}!", tie:"¡Empate entre {teams}!", and:" y ",
+  soloEnd:"Aciertos: {n} de {m}.", again:"Volvemos a jugar", pt:"pt"
+}};
+
+const CARDS = [
+/* DIRECTA */
+{type:"d",rows:[[1,1.2],[2,2.4],[5,6]],
+ ca:{t:"Comprem taronges a 1,20 € el quilo. Relacionem els quilos que comprem amb el preu que paguem.",x:"quilos (kg)",y:"preu (€)",e:"Si compres el doble de quilos, pagues el doble. El quocient preu ÷ quilos sempre és 1,2: el preu d'un quilo."},
+ es:{t:"Compramos naranjas a 1,20 € el kilo. Relacionamos los kilos que compramos con el precio que pagamos.",x:"kilos (kg)",y:"precio (€)",e:"Si compras el doble de kilos, pagas el doble. El cociente precio ÷ kilos siempre es 1,2: el precio de un kilo."}},
+{type:"d",rows:[[10,15],[20,30],[40,60]],
+ ca:{t:"En una gasolinera el litre costa 1,50 €. Relacionem els litres que posem amb el que paguem.",x:"litres",y:"preu (€)",e:"Cada litre costa el mateix. Doble de litres, doble de preu: quocient constant 1,5 €/L."},
+ es:{t:"En una gasolinera el litro cuesta 1,50 €. Relacionamos los litros que echamos con lo que pagamos.",x:"litros",y:"precio (€)",e:"Cada litro cuesta lo mismo. Doble de litros, doble de precio: cociente constante 1,5 €/L."}},
+{type:"d",rows:[[1,4],[3,12],[5,20]],
+ ca:{t:"Dibuixem quadrats de diferents mides. Relacionem el costat del quadrat amb el seu perímetre.",x:"costat (cm)",y:"perímetre (cm)",e:"El perímetre és 4 vegades el costat (P = 4·c). Constant de proporcionalitat: 4."},
+ es:{t:"Dibujamos cuadrados de distintos tamaños. Relacionamos el lado del cuadrado con su perímetro.",x:"lado (cm)",y:"perímetro (cm)",e:"El perímetro es 4 veces el lado (P = 4·l). Constante de proporcionalidad: 4."}},
+{type:"d",rows:[[1,90],[2,180],[3.5,315]],
+ ca:{t:"Un cotxe va per l'autovia sempre a 90 km/h. Relacionem el temps que va conduint amb la distància que recorre.",x:"temps (h)",y:"distància (km)",e:"A velocitat constant, distància ÷ temps = 90 km/h sempre. El doble de temps, el doble de quilòmetres."},
+ es:{t:"Un coche va por la autovía siempre a 90 km/h. Relacionamos el tiempo que va conduciendo con la distancia que recorre.",x:"tiempo (h)",y:"distancia (km)",e:"A velocidad constante, distancia ÷ tiempo = 90 km/h siempre. El doble de tiempo, el doble de kilómetros."}},
+{type:"d",rows:[[2,14],[4,28],[7,49]],
+ ca:{t:"Cada entrada del cinema costa 7 €. Relacionem el nombre d'entrades amb el preu total.",x:"entrades",y:"preu total (€)",e:"Quocient constant: 7 €, el preu d'una entrada."},
+ es:{t:"Cada entrada del cine cuesta 7 €. Relacionamos el número de entradas con el precio total.",x:"entradas",y:"precio total (€)",e:"Cociente constante: 7 €, el precio de una entrada."}},
+{type:"d",rows:[[2,200],[4,400],[6,600]],
+ ca:{t:"Per a fer una paella posem 100 g d'arròs per persona. Relacionem el nombre de persones amb els grams d'arròs.",x:"persones",y:"arròs (g)",e:"Cada persona «gasta» 100 g: el quocient sempre és 100. Escalar una recepta és proporcionalitat directa."},
+ es:{t:"Para hacer una paella ponemos 100 g de arroz por persona. Relacionamos el número de personas con los gramos de arroz.",x:"personas",y:"arroz (g)",e:"Cada persona «gasta» 100 g: el cociente siempre es 100. Escalar una receta es proporcionalidad directa."}},
+{type:"d",rows:[[5,60],[8,96],[20,240]],
+ ca:{t:"Un treball d'estiu es paga a 12 € l'hora. Relacionem les hores treballades amb el que cobres.",x:"hores",y:"sou (€)",e:"Quocient constant: 12 €/h. Si treballes el doble d'hores, cobres el doble."},
+ es:{t:"Un trabajo de verano se paga a 12 € la hora. Relacionamos las horas trabajadas con lo que cobras.",x:"horas",y:"sueldo (€)",e:"Cociente constante: 12 €/h. Si trabajas el doble de horas, cobras el doble."}},
+{type:"d",rows:[[1,0.5],[4,2],[10,5]],
+ ca:{t:"Un mapa té escala 1 : 50 000. Relacionem els centímetres que mesurem en el mapa amb els quilòmetres reals.",x:"mapa (cm)",y:"realitat (km)",e:"1 cm del mapa són 50 000 cm reals, és a dir, 0,5 km. Quocient constant: 0,5 km per cada cm."},
+ es:{t:"Un mapa tiene escala 1 : 50 000. Relacionamos los centímetros que medimos en el mapa con los kilómetros reales.",x:"mapa (cm)",y:"realidad (km)",e:"1 cm del mapa son 50 000 cm reales, es decir, 0,5 km. Cociente constante: 0,5 km por cada cm."}},
+{type:"d",rows:[[100,500],[250,1250],[500,2500]],
+ ca:{t:"Cada full de paper pesa 5 g. Relacionem el nombre de fulls d'un paquet amb el pes del paquet.",x:"fulls",y:"pes (g)",e:"Quocient constant: 5 g per full."},
+ es:{t:"Cada folio pesa 5 g. Relacionamos el número de folios de un paquete con el peso del paquete.",x:"folios",y:"peso (g)",e:"Cociente constante: 5 g por folio."}},
+/* INVERSA */
+{type:"i",rows:[[2,12],[3,8],[6,4]],
+ ca:{t:"Uns pintors, tots al mateix ritme, han de pintar una casa. Relacionem el nombre de pintors amb els dies que tarden.",x:"pintors",y:"dies",e:"El doble de pintors tarda la meitat. El producte pintors · dies = 24 «dies de feina» no canvia."},
+ es:{t:"Unos pintores, todos al mismo ritmo, tienen que pintar una casa. Relacionamos el número de pintores con los días que tardan.",x:"pintores",y:"días",e:"El doble de pintores tarda la mitad. El producto pintores · días = 24 «días de trabajo» no cambia."}},
+{type:"i",rows:[[40,3],[60,2],[120,1]],
+ ca:{t:"Hem de fer un viatge de 120 km. Relacionem la velocitat (sempre igual durant el viatge) amb el temps que tardem.",x:"velocitat (km/h)",y:"temps (h)",e:"Velocitat · temps = 120 km, la distància, que sempre és la mateixa."},
+ es:{t:"Tenemos que hacer un viaje de 120 km. Relacionamos la velocidad (siempre igual durante el viaje) con el tiempo que tardamos.",x:"velocidad (km/h)",y:"tiempo (h)",e:"Velocidad · tiempo = 120 km, la distancia, que siempre es la misma."}},
+{type:"i",rows:[[1,12],[2,6],[4,3]],
+ ca:{t:"Omplim una piscina amb aixetes iguals. Relacionem el nombre d'aixetes obertes amb les hores que tarda a omplir-se.",x:"aixetes",y:"temps (h)",e:"Amb el doble d'aixetes, la meitat de temps. Producte constant: 12."},
+ es:{t:"Llenamos una piscina con grifos iguales. Relacionamos el número de grifos abiertos con las horas que tarda en llenarse.",x:"grifos",y:"tiempo (h)",e:"Con el doble de grifos, la mitad de tiempo. Producto constante: 12."}},
+{type:"i",rows:[[2,30],[3,20],[5,12]],
+ ca:{t:"Un grup d'amics paga a parts iguals un regal de 60 €. Relacionem el nombre d'amics amb el que paga cadascun.",x:"amics",y:"paga cadascun (€)",e:"Com més amics, menys paga cadascun. Producte constant: 60 €, el preu del regal."},
+ es:{t:"Un grupo de amigos paga a partes iguales un regalo de 60 €. Relacionamos el número de amigos con lo que paga cada uno.",x:"amigos",y:"paga cada uno (€)",e:"Cuantos más amigos, menos paga cada uno. Producto constante: 60 €, el precio del regalo."}},
+{type:"i",rows:[[2,12],[3,8],[4,6]],
+ ca:{t:"Dibuixem rectangles que tenen tots 24 cm² d'àrea. Relacionem la base amb l'altura.",x:"base (cm)",y:"altura (cm)",e:"Base · altura = 24 cm², l'àrea, que és fixa."},
+ es:{t:"Dibujamos rectángulos que tienen todos 24 cm² de área. Relacionamos la base con la altura.",x:"base (cm)",y:"altura (cm)",e:"Base · altura = 24 cm², el área, que es fija."}},
+{type:"i",rows:[[10,30],[15,20],[20,15]],
+ ca:{t:"Un granger té pinso per a 30 dies si té 10 vaques. Relacionem el nombre de vaques amb els dies que li dura el pinso.",x:"vaques",y:"dies",e:"Més vaques, menys dies. El producte 300 («raccions de vaca i dia») és constant."},
+ es:{t:"Un granjero tiene pienso para 30 días si tiene 10 vacas. Relacionamos el número de vacas con los días que le dura el pienso.",x:"vacas",y:"días",e:"Más vacas, menos días. El producto 300 («raciones de vaca y día») es constante."}},
+{type:"i",rows:[[10,24],[20,12],[30,8]],
+ ca:{t:"Repartim 240 bombons en caixes, totes amb la mateixa quantitat. Relacionem el nombre de caixes amb els bombons de cada caixa.",x:"caixes",y:"bombons per caixa",e:"Producte constant: 240 bombons en total."},
+ es:{t:"Repartimos 240 bombones en cajas, todas con la misma cantidad. Relacionamos el número de cajas con los bombones de cada caja.",x:"cajas",y:"bombones por caja",e:"Producto constante: 240 bombones en total."}},
+{type:"i",rows:[[10,30],[20,15],[30,10]],
+ ca:{t:"Volem llegir un llibre de 300 pàgines. Relacionem les pàgines que llegim cada dia amb els dies que tardem a acabar-lo.",x:"pàgines/dia",y:"dies",e:"Producte constant: 300 pàgines. Si llegeixes el doble cada dia, tardes la meitat."},
+ es:{t:"Queremos leer un libro de 300 páginas. Relacionamos las páginas que leemos cada día con los días que tardamos en acabarlo.",x:"páginas/día",y:"días",e:"Producto constante: 300 páginas. Si lees el doble cada día, tardas la mitad."}},
+/* CAP */
+{type:"n",rows:[[1,75],[10,140],[20,175]],
+ ca:{t:"Relacionem l'edat d'una persona amb la seua altura.",x:"edat (anys)",y:"altura (cm)",e:"Amb 20 anys no tens el doble d'altura que amb 10. Que dues magnituds pugen alhora no vol dir que siguen proporcionals."},
+ es:{t:"Relacionamos la edad de una persona con su altura.",x:"edad (años)",y:"altura (cm)",e:"Con 20 años no mides el doble que con 10. Que dos magnitudes suban a la vez no significa que sean proporcionales."}},
+{type:"n",rows:[[2,5],[4,7],[10,13]],
+ ca:{t:"Un taxi cobra 3 € només per pujar-hi (baixada de bandera) i 1 € per cada quilòmetre. Relacionem els quilòmetres amb el preu.",x:"distància (km)",y:"preu (€)",e:"Si fas el doble de quilòmetres no pagues el doble: els 3 € fixos ho espatllen. És una relació afí (y = x + 3), no proporcional."},
+ es:{t:"Un taxi cobra 3 € solo por subir (bajada de bandera) y 1 € por cada kilómetro. Relacionamos los kilómetros con el precio.",x:"distancia (km)",y:"precio (€)",e:"Si haces el doble de kilómetros no pagas el doble: los 3 € fijos lo estropean. Es una relación afín (y = x + 3), no proporcional."}},
+{type:"n",rows:[[1,1],[2,4],[3,9]],
+ ca:{t:"Dibuixem quadrats de diferents mides. Relacionem el costat del quadrat amb la seua àrea.",x:"costat (cm)",y:"àrea (cm²)",e:"Si dupliques el costat, l'àrea es multiplica per 4, no per 2 (A = c²). En canvi, el perímetre sí que és proporcional al costat!"},
+ es:{t:"Dibujamos cuadrados de distintos tamaños. Relacionamos el lado del cuadrado con su área.",x:"lado (cm)",y:"área (cm²)",e:"Si duplicas el lado, el área se multiplica por 4, no por 2 (A = l²). En cambio, ¡el perímetro sí es proporcional al lado!"}},
+{type:"n",rows:[[1,55],[2,80],[4,130]],
+ ca:{t:"Un gimnàs cobra 30 € de matrícula i 25 € cada mes. Relacionem els mesos que hi vas amb el que has pagat en total.",x:"mesos",y:"total pagat (€)",e:"La matrícula fixa trenca la proporcionalitat: 2 mesos no costen el doble que 1."},
+ es:{t:"Un gimnasio cobra 30 € de matrícula y 25 € cada mes. Relacionamos los meses que vas con lo que has pagado en total.",x:"meses",y:"total pagado (€)",e:"La matrícula fija rompe la proporcionalidad: 2 meses no cuestan el doble que 1."}},
+{type:"n",rows:[[10,50],[20,68],[30,86]],
+ ca:{t:"Relacionem una temperatura en graus Celsius amb la mateixa temperatura en graus Fahrenheit.",x:"°C",y:"°F",e:"°F = 1,8·°C + 32. El +32 trenca la proporcionalitat: 20 °C no són «el doble de graus» en Fahrenheit que 10 °C."},
+ es:{t:"Relacionamos una temperatura en grados Celsius con la misma temperatura en grados Fahrenheit.",x:"°C",y:"°F",e:"°F = 1,8·°C + 32. El +32 rompe la proporcionalidad: 20 °C no son «el doble de grados» en Fahrenheit que 10 °C."}},
+{type:"n",rows:[[1,4],[2,4],[4,4]],
+ ca:{t:"Un grup de música toca una cançó que dura 4 minuts. Relacionem el nombre de músics amb el temps que dura la cançó.",x:"músics",y:"durada (min)",e:"Per molts músics que hi haja, la cançó dura el mateix! Sembla inversa (com els pintors), però ací el temps ni tan sols depén dels músics."},
+ es:{t:"Un grupo de música toca una canción que dura 4 minutos. Relacionamos el número de músicos con el tiempo que dura la canción.",x:"músicos",y:"duración (min)",e:"¡Por muchos músicos que haya, la canción dura lo mismo! Parece inversa (como los pintores), pero aquí el tiempo ni siquiera depende de los músicos."}},
+{type:"n",rows:[[1,3],[5,3],[10,3]],
+ ca:{t:"Estenem samarretes al sol (hi ha corda de sobra). Relacionem quantes samarretes estenem amb el temps que tarden a assecar-se.",x:"samarretes",y:"temps (h)",e:"S'assequen totes alhora: 10 samarretes no tarden 10 vegades més. El temps no depén del nombre de samarretes."},
+ es:{t:"Tendemos camisetas al sol (hay cuerda de sobra). Relacionamos cuántas camisetas tendemos con el tiempo que tardan en secarse.",x:"camisetas",y:"tiempo (h)",e:"Se secan todas a la vez: 10 camisetas no tardan 10 veces más. El tiempo no depende del número de camisetas."}},
+{type:"n",rows:[[1,1],[3,2],[6,4]],
+ ca:{t:"El forn fa l'oferta 3×2 en barres de pa d'1 €. Relacionem les barres que t'emportes amb el que pagues.",x:"barres",y:"preu (€)",e:"Amb el 3×2 el preu de cada barra canvia segons quantes en compres: no hi ha cap constant. Les ofertes trenquen la proporcionalitat."},
+ es:{t:"La panadería hace la oferta 3×2 en barras de pan de 1 €. Relacionamos las barras que te llevas con lo que pagas.",x:"barras",y:"precio (€)",e:"Con el 3×2 el precio de cada barra cambia según cuántas compres: no hay ninguna constante. Las ofertas rompen la proporcionalidad."}},
+{type:"n",rows:[[1,5],[2,7],[4,8]],
+ ca:{t:"Relacionem les hores que estudies per a un examen amb la nota que traus.",x:"hores d'estudi",y:"nota",e:"Estudiar ajuda, i molt, però 20 hores no garanteixen un 100 sobre 10. Hi ha relació, però no és proporcional."},
+ es:{t:"Relacionamos las horas que estudias para un examen con la nota que sacas.",x:"horas de estudio",y:"nota",e:"Estudiar ayuda, y mucho, pero 20 horas no garantizan un 100 sobre 10. Hay relación, pero no es proporcional."}}
+];
+
+const COLORS = ["#2f6fde","#e0590b","#16865c","#b8329a"];
+let lang = 'es';
+const setup = {teams:2, cards:12, names:["","","",""]};
+let S = null;
+let view = "setup";
+
+const $ = id => document.getElementById(id);
+function t(k, vars){
+  let s = (I18N[lang][k] !== undefined) ? I18N[lang][k] : (I18N.ca[k] !== undefined ? I18N.ca[k] : k);
+  if(vars) for(const v in vars) s = s.split("{"+v+"}").join(vars[v]);
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function teamName(i){ const n = (setup.names[i]||"").trim(); return n ? n : t("team")+" "+(i+1); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function fmt(n){
+  const r = Math.round(n*1000)/1000;
+  const s = new Intl.NumberFormat(lang==="ca"?"ca-ES":"es-ES",{maximumFractionDigits:3}).format(r);
+  return (Math.abs(r-n) > 1e-9 ? "≈ " : "") + s;
+}
+function same(arr){ return arr.every(v => Math.abs(v-arr[0]) <= 1e-9*Math.max(1,Math.abs(arr[0]))); }
+
+/* ---------- CONFIGURACIÓ (pantalla inicial) ---------- */
+function toolsHTML(){
+  return '<div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost'+(lang==='ca'?' on':'')+'" type="button" onclick="setLang(\'ca\')">VAL</button><button class="small ghost'+(lang==='es'?' on':'')+'" type="button" onclick="setLang(\'es\')">CAS</button></div>';
+}
+function renderSetup(){
+  let h = '<div class="sbox"><div class="top"><div><h1>'+esc(t("title"))+'</h1><p class="sub">'+esc(t("subtitle"))+'</p></div>'+toolsHTML()+'</div>';
+  h += '<div class="row"><label>'+esc(t("teamsLabel"))+'</label><div class="seg">';
+  [1,2,3,4].forEach(n => { h += '<button type="button" class="'+(n===setup.teams?'on':'')+'" onclick="setTeams('+n+')">'+n+'</button>'; });
+  h += '</div></div><div class="names">';
+  for(let i=0;i<setup.teams;i++) h += '<input value="'+esc(setup.names[i])+'" placeholder="'+esc(t("team")+" "+(i+1))+'" style="border-color:'+COLORS[i]+'" oninput="setup.names['+i+']=this.value" aria-label="'+esc(t("team")+" "+(i+1))+'">';
+  h += '</div><div class="row"><label>'+esc(t("cardsLabel"))+'</label><div class="seg">';
+  [8,12,16,"all"].forEach(n => {
+    const lab = n==="all" ? t("all")+" ("+CARDS.length+")" : n;
+    h += '<button type="button" class="'+(n===setup.cards?'on':'')+'" onclick="setCards('+(n==="all"?"\'all\'":n)+')">'+lab+'</button>';
+  });
+  h += '</div></div><div class="row"><button class="big" type="button" onclick="start()">'+esc(t("start"))+'</button>';
+  if(S && view==="game") h += '<button class="big alt" type="button" onclick="resume()">'+esc(t("resume"))+'</button>';
+  h += '</div><h2>'+esc(t("rulesTitle"))+'</h2><ul class="rules">'+t("rules")+'</ul></div>';
+  $("setup").innerHTML = h;
+}
+function setTeams(n){ setup.teams = n; renderSetup(); }
+function setCards(n){ setup.cards = n; renderSetup(); }
+function openSetup(){ renderSetup(); $("setup").classList.remove("hidden"); }
+function resume(){ $("setup").classList.add("hidden"); }
+
+/* ---------- PARTIDA ---------- */
+function buildDeck(n){
+  const g = {d:[],i:[],n:[]};
+  CARDS.forEach(c => g[c.type].push(c));
+  Object.values(g).forEach(shuffle);
+  const order = shuffle(["d","i","n"]);
+  const out = []; let k = 0;
+  while(out.length < n && (g.d.length || g.i.length || g.n.length)){
+    const ty = order[k%3]; if(g[ty].length) out.push(g[ty].pop()); k++;
+  }
+  return shuffle(out);
+}
+function start(){
+  const n = setup.cards==="all" ? CARDS.length : setup.cards;
+  S = {teams:Array.from({length:setup.teams},()=>({score:0})), deck:buildDeck(n), idx:0, turn:0,
+       phase:"answer", tried:[], reb:null, msg:null, hits:0};
+  $("setup").classList.add("hidden");
+  show("game");
+}
+function active(){ return S.phase==="rebound" ? S.reb : S.turn; }
+function answer(o){
+  if(!S || view!=="game") return;
+  const c = S.deck[S.idx];
+  const solo = S.teams.length === 1;
+  if(S.phase==="answer"){
+    S.tried.push(o);
+    if(o===c.type){
+      const p = solo ? 1 : 2; S.teams[S.turn].score += p; S.hits++;
+      S.msg = {k:"correct", team:S.turn, p}; S.phase="revealed";
+    } else if(!solo){
+      S.reb = (S.turn+1) % S.teams.length; S.phase = "rebound";
+      S.msg = {k:"rebound", failed:S.turn, team:S.reb};
+    } else {
+      S.msg = {k:"solofail"}; S.phase="revealed";
+    }
+  } else if(S.phase==="rebound"){
+    if(S.tried.includes(o)) return;
+    S.tried.push(o);
+    if(o===c.type){ S.teams[S.reb].score += 1; S.msg = {k:"correct", team:S.reb, p:1}; }
+    else S.msg = {k:"nobody"};
+    S.phase = "revealed";
+  } else return;
+  renderGame();
+}
+function next(){
+  if(!S || view!=="game" || S.phase!=="revealed") return;
+  if(S.idx+1 >= S.deck.length){ show("end"); return; }
+  S.idx++; S.turn = (S.turn+1) % S.teams.length;
+  S.phase="answer"; S.tried=[]; S.reb=null; S.msg=null;
+  renderGame();
+}
+function tableHTML(c){
+  const L = c[lang];
+  const q = c.rows.map(r => r[1]/r[0]), p = c.rows.map(r => r[0]*r[1]);
+  const qc = same(q), pc = same(p);
+  const cq = qc?"ok":"no", cp = pc?"ok":"no";
+  let h = '<table class="vt"><thead><tr>'+
+    '<th>x<br><small>'+esc(L.x)+'</small></th>'+
+    '<th>y<br><small>'+esc(L.y)+'</small></th>'+
+    '<th class="'+cq+'">'+t("quot")+'<br><small>y ÷ x</small></th>'+
+    '<th class="'+cp+'">'+t("prod")+'<br><small>x · y</small></th></tr></thead><tbody>';
+  c.rows.forEach((r,i) => {
+    h += '<tr><td>'+fmt(r[0])+'</td><td>'+fmt(r[1])+'</td><td class="'+cq+'">'+fmt(q[i])+'</td><td class="'+cp+'">'+fmt(p[i])+'</td></tr>';
+  });
+  h += '<tr class="foot"><td class="blank" colspan="2"></td><td class="'+cq+'">'+(qc?t("constant"):t("varies"))+'</td><td class="'+cp+'">'+(pc?t("constant"):t("varies"))+'</td></tr></tbody></table>';
+  return h;
+}
+function renderGame(){
+  if(!S) return;
+  const c = S.deck[S.idx], L = c[lang];
+  $("cardNum").textContent = t("card")+" "+(S.idx+1)+" "+t("of")+" "+S.deck.length;
+  const tb = $("turnBadge");
+  if(S.phase==="revealed"){ tb.hidden = true; }
+  else {
+    tb.hidden = false; const a = active();
+    tb.textContent = (S.phase==="rebound" ? t("reboundFor") : t("turnOf"))+" "+teamName(a);
+    tb.style.background = COLORS[a];
+  }
+  $("sitText").textContent = L.t;
+  $("xLab").textContent = L.x;
+  $("yLab").textContent = L.y;
+  document.querySelectorAll(".opt").forEach(b => {
+    const o = b.dataset.o;
+    b.classList.remove("wrong","right");
+    b.disabled = false;
+    if(S.phase==="revealed"){
+      b.disabled = true;
+      if(o===c.type) b.classList.add("right");
+      else if(S.tried.includes(o)) b.classList.add("wrong");
+    } else if(S.tried.includes(o)){ b.disabled = true; b.classList.add("wrong"); }
+  });
+  const rv = $("reveal");
+  if(S.phase==="revealed"){
+    rv.hidden = false;
+    const v = $("verdict");
+    v.className = "verdict "+c.type;
+    v.textContent = t(c.type==="d"?"verdictD":c.type==="i"?"verdictI":"verdictN");
+    $("tableWrap").innerHTML = tableHTML(c);
+    $("expl").textContent = L.e;
+  } else rv.hidden = true;
+  renderPanel();
+}
+function renderPanel(){
+  if(!S) return;
+  const sc = $("score"); sc.innerHTML = "";
+  const cur = (view==="game" && S.phase!=="revealed") ? active() : -1;
+  S.teams.forEach((tm,i) => {
+    const d = document.createElement("div");
+    d.className = "team"+(i===cur?" act":"");
+    d.style.color = COLORS[i];
+    d.innerHTML = '<span class="dot" style="background:'+COLORS[i]+'"></span><span class="nm">'+esc(teamName(i))+'</span><span class="sc">'+tm.score+'</span>';
+    sc.appendChild(d);
+  });
+  $("progTxt").textContent = t("progress",{i:Math.min(S.idx+1,S.deck.length), n:S.deck.length});
+  const done = S.idx + (S.phase==="revealed" ? 1 : 0);
+  $("progBar").style.width = (100*done/S.deck.length)+"%";
+  $("msgBox").hidden = view!=="game";
+  if(view!=="game") return;
+  const m = $("msg"); m.className = "msg";
+  const M = S.msg;
+  if(!M){ m.textContent = t("waiting",{team:teamName(S.turn)}); }
+  else if(M.k==="correct"){ m.textContent = t("correctMsg",{team:teamName(M.team),p:M.p}); m.classList.add("good"); }
+  else if(M.k==="rebound"){ m.textContent = t("failMsg",{team:teamName(M.failed)})+" "+t("reboundMsg",{team:teamName(M.team)}); m.classList.add("bad"); }
+  else if(M.k==="nobody"){ m.textContent = t("nobody"); m.classList.add("bad"); }
+  else if(M.k==="solofail"){ m.textContent = t("soloFail"); m.classList.add("bad"); }
+  const nb = $("nextBtn");
+  nb.hidden = S.phase!=="revealed";
+  nb.textContent = (S.idx+1 >= S.deck.length) ? t("finish") : t("next");
+}
+function renderEnd(){
+  const et = $("endText");
+  if(S.teams.length===1){ et.textContent = t("soloEnd",{n:S.hits, m:S.deck.length}); }
+  else {
+    const max = Math.max(...S.teams.map(x=>x.score));
+    const w = S.teams.map((x,i)=>i).filter(i=>S.teams[i].score===max).map(teamName);
+    et.textContent = w.length===1 ? t("winner",{team:w[0]}) : t("tie",{teams:w.join(t("and"))});
+  }
+  const eb = $("endBoard"); eb.innerHTML = "";
+  S.teams.map((x,i)=>({i,s:x.score})).sort((a,b)=>b.s-a.s).forEach(o => {
+    const d = document.createElement("div"); d.className="team"; d.style.color = COLORS[o.i];
+    d.innerHTML = '<span class="dot" style="background:'+COLORS[o.i]+'"></span><span class="nm">'+esc(teamName(o.i))+'</span><span class="sc">'+o.s+' '+t("pt")+'</span>';
+    eb.appendChild(d);
+  });
+  renderPanel();
+}
+function show(v){
+  view = v;
+  $("game").hidden = v!=="game";
+  $("end").hidden = v!=="end";
+  if(v==="game") renderGame();
+  if(v==="end") renderEnd();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- IDIOMA ---------- */
+function applyLang(){
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-th]").forEach(e => e.innerHTML = t(e.dataset.th));
+  $("bCa").classList.toggle("on", lang==="ca");
+  $("bEs").classList.toggle("on", lang==="es");
+  if(!$("setup").classList.contains("hidden")) renderSetup();
+  if(S){ if(view==="game") renderGame(); else renderEnd(); }
+}
+function setLang(l){
+  lang = l;
+  try { history.replaceState(null, '', l === 'es' ? '/es/proporcional-o-trampa/' : '/proporcional-o-trampa/' + location.search); } catch(e) {}
+  document.documentElement.lang = l;
+  applyLang();
+}
+
+document.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.o));
+document.addEventListener("keydown", e => {
+  if(!$("setup").classList.contains("hidden") || view!=="game" || e.target.tagName==="INPUT") return;
+  if(e.key==="1") answer("d");
+  else if(e.key==="2") answer("i");
+  else if(e.key==="3") answer("n");
+  else if(e.key==="Enter"){ e.preventDefault(); next(); }
+});
+/* Pantalla inicial: el joc arranca amb una partida preparada per davall de la configuració */
+S = null;
+renderSetup();
+applyLang();
+</script>
+</body>
+</html>

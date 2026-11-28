@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory d'equivalències: Fraccions, decimals, percentatges i variacions</title>
+<style>
+:root{
+  --bg:#f4f1ea;--ink:#1e2733;--muted:#5d6876;--line:#d9d3c7;--card:#fff;--soft:#f7f5f0;--dark:#1e2733;--onDark:#fff;
+  --ok:#16865c;--okSoft:#e3f4ec;--no:#b3392a;--noSoft:#fbe9e6;--back1:#2b3a4f;--back2:#3a4d68;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14161c;--ink:#e8eaf0;--muted:#9aa1b2;--line:#323746;--card:#1d2029;--soft:#262a33;--dark:#e8eaf0;--onDark:#14161c;
+    --ok:#3ccf95;--okSoft:#163a2c;--no:#ff7d68;--noSoft:#45211b;--back1:#2c3d57;--back2:#3b5274}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button{font:inherit;cursor:pointer}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button.small{padding:.4em .75em;font-size:.85rem;border-radius:9px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+button.ghost.on{border-color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem}
+
+/* Configuració */
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;z-index:10;overflow:auto;padding:16px}
+.overlay.hidden{display:none}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;max-width:880px;width:100%;margin:2vh auto}
+.sbox h1{margin:0;font-size:1.8rem}
+.sbox .sub{margin:4px 0 8px;color:var(--muted)}
+.sbox h2{margin:22px 0 6px;font-size:1.1rem}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0}
+.row>label{font-weight:700;min-width:120px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.seg button.on{border-color:var(--dark);background:var(--dark);color:var(--onDark)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.names input{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);width:170px;background:var(--card);color:var(--ink)}
+.big{font-size:1.1rem;font-weight:700;padding:12px 22px;border-radius:12px;border:0;background:var(--dark);color:var(--onDark)}
+.big:hover{filter:brightness(1.15)}
+.big.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+ul.rules{padding-left:20px;margin:6px 0 0}
+ul.rules li{margin:6px 0}
+
+/* Joc */
+#app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(16rem,1fr);gap:18px;padding:16px 20px;max-width:1440px;margin:0 auto;align-items:start}
+@media (max-width:820px){#app{grid-template-columns:1fr;padding:12px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+aside .box+.box{margin-top:14px}
+.mainc>.top{margin-bottom:12px}
+h3{margin:0 0 10px;font-size:1.08rem}
+.board{display:grid;gap:12px}
+@media (max-width:620px){.board{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px}}
+.mc{perspective:900px;cursor:pointer;aspect-ratio:4/3;min-width:0}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .in,.mc.done .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{background:repeating-linear-gradient(45deg,var(--back1) 0 12px,var(--back2) 12px 24px);border:3px solid var(--back1);color:#fff;font-size:2.2rem;font-weight:800}
+.back span{background:rgba(255,255,255,.14);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.front{transform:rotateY(180deg);background:var(--card);border:3px solid var(--ink);font-weight:800;font-size:clamp(1rem,2.4vw,2rem)}
+.front .vtx{font-size:max(.62em,.8rem);line-height:1.2;font-weight:700}
+.mc.done{cursor:default}
+.mc.done .front{background:var(--okSoft)}
+.mc.miss .front{background:var(--noSoft);border-color:var(--no)}
+.mc:not(.up):not(.done):hover .back{filter:brightness(1.2)}
+@media (max-width:620px){.back{font-size:1.4rem}.back span{width:36px;height:36px}.face{border-radius:10px}}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .1em}
+.frac>span:first-child{border-bottom:.08em solid currentColor;padding:0 .15em}
+.frac>span:last-child{padding:0 .15em}
+
+/* Panell */
+.team{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin:4px 0;border:2px solid transparent}
+.team.act{border-color:currentColor}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.team .nm{flex:1;font-weight:700;color:var(--ink)}
+.team .sc{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.stats{display:flex;gap:16px;margin-top:10px;color:var(--muted);font-weight:600}
+.msg{font-size:1.1rem;font-weight:700;padding:12px 14px;border-radius:10px;background:var(--soft);min-height:48px}
+.msg.good{background:var(--okSoft);color:var(--ok)}
+.msg.bad{background:var(--noSoft);color:var(--no)}
+.msg .sub{display:block;font-weight:600;color:var(--ink);margin-top:6px;font-size:1rem}
+.found{list-style:none;padding:0;margin:0;max-height:330px;overflow:auto}
+.found li{padding:7px 4px;border-bottom:1px dashed var(--line);font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.found li .dot{width:10px;height:10px}
+.muted{color:var(--muted)}
+.tip p{margin:6px 0}
+.ghostw{width:100%;margin-top:14px;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.endtext{font-size:1.6rem;font-weight:800;margin:6px 0 16px}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 20px}
+.hl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:inherit;background:transparent;font-size:.9em}
+</style>
+<meta name="description" content="Memory per equips per a la pissarra digital: emparella fraccions, decimals i percentatges, o variacions percentuals amb el seu multiplicador (baixa un 15 % = × 0,85). Tres nivells, cinc modes i explicació de cada error. Bilingüe VAL/CAS.">
+<link rel="canonical" href="https://ildemoralesmates.github.io/memory-equivalencies/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/memory-equivalencies/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/memory-equivalencies/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/memory-equivalencies/">
+<meta name="author" content="Ilde Morales">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:site_name" content="Recursos de matemàtiques">
+<meta property="og:title" content="Memory d'equivalències: Fraccions, decimals, percentatges i variacions">
+<meta property="og:description" content="Memory per equips per a la pissarra digital: emparella fraccions, decimals i percentatges, o variacions percentuals amb el seu multiplicador (baixa un 15 % = × 0,85). Tres nivells, cinc modes i explicació de cada error. Bilingüe VAL/CAS.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/memory-equivalencies/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="setup" class="overlay"><div class="sbox"><div class="top"><div><h1>Memory d'equivalències</h1><p class="sub">Fraccions, decimals, percentatges i índexs de variació: el mateix valor amb diferents vestits.</p></div><div class="tools"><a class="small ghost hl" href="/" title="Tornar a la portada" aria-label="Tornar a la portada">⌂</a><button class="small ghost on" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost" type="button" onclick="setLang('es')">CAS</button></div></div><div class="row"><label>Què emparellem?</label><div class="seg"><button type="button" class="on" onclick="setOpt('mode','fp')">Fracció ↔ %</button><button type="button" class="" onclick="setOpt('mode','dp')">Decimal ↔ %</button><button type="button" class="" onclick="setOpt('mode','fd')">Fracció ↔ Decimal</button><button type="button" class="" onclick="setOpt('mode','mix')">Barreja</button><button type="button" class="" onclick="setOpt('mode','var')">Variació ↔ Multiplicador</button></div></div><div class="row"><label>Nivell</label><div class="seg"><button type="button" class="on" onclick="setOpt('level','basic')">Bàsic</button><button type="button" class="" onclick="setOpt('level','adv')">Avançat</button><button type="button" class="" onclick="setOpt('level','all')">Tot</button></div></div><div class="row"><label>Cartes</label><div class="seg"><button type="button" class="" onclick="setOpt('size',12)">12 (6 parelles)</button><button type="button" class="on" onclick="setOpt('size',16)">16 (8 parelles)</button><button type="button" class="" onclick="setOpt('size',20)">20 (10 parelles)</button><button type="button" class="" onclick="setOpt('size',24)">24 (12 parelles)</button></div></div><div class="row"><label>Equips</label><div class="seg"><button type="button" class="" onclick="setOpt('teams',1)">1</button><button type="button" class="on" onclick="setOpt('teams',2)">2</button><button type="button" class="" onclick="setOpt('teams',3)">3</button><button type="button" class="" onclick="setOpt('teams',4)">4</button></div></div><div class="names"><input value="" placeholder="Equip 1" style="border-color:#2f6fde" oninput="setup.names[0]=this.value" aria-label="Equip 1"><input value="" placeholder="Equip 2" style="border-color:#e0590b" oninput="setup.names[1]=this.value" aria-label="Equip 2"></div><div class="row"><button class="big" type="button" onclick="start()">Comencem!</button></div><h2>Com es juga</h2><ul class="rules"><li>Per torns, cada equip gira dues cartes. Si valen el mateix, són parella: <b>+1 punt</b> i <b>torna a jugar</b>.</li><li>Si no valen el mateix, es tornen a girar i passa el torn. El panell diu quant valia cada carta.</li><li>Abans de girar la segona, cal dir en veu alta què es busca: «tinc 0,75, busque el 75 %».</li><li><b>Barreja</b>: cada parella pot ser fracció–decimal, fracció–% o decimal–%. <b>Variació</b>: «Baixa un 15 %» va amb «× 0,85».</li></ul></div></div>
+
+<div id="app">
+  <section class="mainc">
+    <div class="top">
+      <div class="logo" data-t="title"></div>
+      <div class="tools"><a class="small ghost hl" href="/" title="Tornar a la portada" aria-label="Tornar a la portada">⌂</a><button class="small ghost" id="bCa" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost" id="bEs" type="button" onclick="setLang('es')">CAS</button></div>
+    </div>
+    <div id="game"><div class="board" id="board"></div></div>
+    <div id="end" class="box" hidden>
+      <h3 data-t="endTitle"></h3>
+      <p id="endText" class="endtext"></p>
+      <div id="endBoard"></div>
+      <div class="row"><button class="big" type="button" onclick="start()" data-t="again"></button></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="box">
+      <h3 data-t="scoreboard"></h3>
+      <div id="score"></div>
+      <div class="stats"><span id="pairsTxt"></span><span id="attTxt"></span></div>
+    </div>
+    <div class="box" id="msgBox"><div id="msg" class="msg"></div></div>
+    <div class="box">
+      <h3 data-t="foundTitle"></h3>
+      <ul class="found" id="found"></ul>
+    </div>
+    <div class="box tip">
+      <h3 data-t="tipTitle"></h3>
+      <div data-th="tip"></div>
+    </div>
+    <button class="ghostw" type="button" onclick="openSetup()" data-t="menu"></button>
+  </aside>
+</div>
+<footer>Ilde Morales · CC BY-NC-SA 4.0</footer>
+
+<script>
+"use strict";
+const NB = " ";
+const I18N = {
+ca:{
+  title:"Memory d'equivalències",
+  subtitle:"Fraccions, decimals, percentatges i índexs de variació: el mateix valor amb diferents vestits.",
+  modeLabel:"Què emparellem?", levelLabel:"Nivell", sizeLabel:"Cartes", teamsLabel:"Equips",
+  m_fp:"Fracció ↔ %", m_dp:"Decimal ↔ %", m_fd:"Fracció ↔ Decimal", m_mix:"Barreja", m_var:"Variació ↔ Multiplicador",
+  l_basic:"Bàsic", l_adv:"Avançat", l_all:"Tot", pairsN:"{n} ({p} parelles)",
+  team:"Equip", start:"Comencem!", resume:"Tornar a la partida", rulesTitle:"Com es juga",
+  rules:"<li>Per torns, cada equip gira dues cartes. Si valen el mateix, són parella: <b>+1 punt</b> i <b>torna a jugar</b>.</li><li>Si no valen el mateix, es tornen a girar i passa el torn. El panell diu quant valia cada carta.</li><li>Abans de girar la segona, cal dir en veu alta què es busca: «tinc 0,75, busque el 75 %».</li><li><b>Barreja</b>: cada parella pot ser fracció–decimal, fracció–% o decimal–%. <b>Variació</b>: «Baixa un 15 %» va amb «× 0,85».</li>",
+  scoreboard:"Marcador", pairs:"Parelles: {a}/{b}", att:"Intents: {n}",
+  turn:"Torn de {team}: gireu dues cartes.",
+  match:"Parella! +1 per a {team}, que torna a jugar.",
+  miss:"No valen el mateix. Ara li toca a {team}.",
+  missSolo:"No valen el mateix. Torna-ho a provar.",
+  foundTitle:"Equivalències trobades", none:"Encara cap.",
+  up:"Puja un {p}"+NB+"%", down:"Baixa un {p}"+NB+"%", iva:"Afegir l'IVA del {p}"+NB+"%",
+  varExpl:"{v} → el {q} de l'inicial → × {m}",
+  tipTitle:"Recorda",
+  tip:"<p>Un percentatge és una fracció amb denominador 100: <b>35"+NB+"% = 35/100 = 0,35</b>.</p><p>Pujar un 20"+NB+"% és quedar-se amb el 120"+NB+"%: <b>× 1,2</b>. Baixar un 20"+NB+"% és quedar-se amb el 80"+NB+"%: <b>× 0,8</b>.</p>",
+  menu:"⚙ Configuració", endTitle:"Totes les parelles trobades!",
+  winner:"Guanya {team}!", tie:"Empat entre {teams}!", and:" i ",
+  soloEnd:"Ho has fet en {n} intents (el mínim possible era {m}).", again:"Tornem a jugar", pt:"pt"
+},
+es:{
+  title:"Memory de equivalencias",
+  subtitle:"Fracciones, decimales, porcentajes e índices de variación: el mismo valor con distintos disfraces.",
+  modeLabel:"¿Qué emparejamos?", levelLabel:"Nivel", sizeLabel:"Cartas", teamsLabel:"Equipos",
+  m_fp:"Fracción ↔ %", m_dp:"Decimal ↔ %", m_fd:"Fracción ↔ Decimal", m_mix:"Mezcla", m_var:"Variación ↔ Multiplicador",
+  l_basic:"Básico", l_adv:"Avanzado", l_all:"Todo", pairsN:"{n} ({p} parejas)",
+  team:"Equipo", start:"¡Empezamos!", resume:"Volver a la partida", rulesTitle:"Cómo se juega",
+  rules:"<li>Por turnos, cada equipo gira dos cartas. Si valen lo mismo, son pareja: <b>+1 punto</b> y <b>vuelve a jugar</b>.</li><li>Si no valen lo mismo, se vuelven a girar y pasa el turno. El panel dice cuánto valía cada carta.</li><li>Antes de girar la segunda, hay que decir en voz alta qué se busca: «tengo 0,75, busco el 75 %».</li><li><b>Mezcla</b>: cada pareja puede ser fracción–decimal, fracción–% o decimal–%. <b>Variación</b>: «Baja un 15 %» va con «× 0,85».</li>",
+  scoreboard:"Marcador", pairs:"Parejas: {a}/{b}", att:"Intentos: {n}",
+  turn:"Turno de {team}: girad dos cartas.",
+  match:"¡Pareja! +1 para {team}, que vuelve a jugar.",
+  miss:"No valen lo mismo. Ahora le toca a {team}.",
+  missSolo:"No valen lo mismo. Vuelve a intentarlo.",
+  foundTitle:"Equivalencias encontradas", none:"Todavía ninguna.",
+  up:"Sube un {p}"+NB+"%", down:"Baja un {p}"+NB+"%", iva:"Añadir el IVA del {p}"+NB+"%",
+  varExpl:"{v} → el {q} del inicial → × {m}",
+  tipTitle:"Recuerda",
+  tip:"<p>Un porcentaje es una fracción con denominador 100: <b>35"+NB+"% = 35/100 = 0,35</b>.</p><p>Subir un 20"+NB+"% es quedarse con el 120"+NB+"%: <b>× 1,2</b>. Bajar un 20"+NB+"% es quedarse con el 80"+NB+"%: <b>× 0,8</b>.</p>",
+  menu:"⚙ Configuración", endTitle:"¡Todas las parejas encontradas!",
+  winner:"¡Gana {team}!", tie:"¡Empate entre {teams}!", and:" y ",
+  soloEnd:"Lo has hecho en {n} intentos (el mínimo posible era {m}).", again:"Volvemos a jugar", pt:"pt"
+}};
+
+/* ---------- DADES ---------- */
+const F_BASIC = [[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[1,100]];
+const F_ADV   = [[1,8],[3,8],[5,8],[1,3],[2,3],[3,2],[5,4],[1,50],[1,40],[9,20],[7,4],[1,25],[1,200],[6,5]];
+const V_BASIC = [10,-10,20,-20,50,-50,100,-25,25,5,-5,-75].map(p=>({p}));
+const V_ADV   = [-15,15,-90,12,-12,150,200,-35,3,-1,75].map(p=>({p})).concat([{p:21,iva:true}]);
+
+const COLORS = ["#2f6fde","#e0590b","#16865c","#b8329a"];
+let lang = 'ca';
+const setup = {mode:"fp", level:"basic", size:16, teams:2, names:["","","",""]};
+let B = null, view = "setup", lock = false;
+
+const $ = id => document.getElementById(id);
+function t(k, vars){
+  let s = (I18N[lang][k] !== undefined) ? I18N[lang][k] : (I18N.ca[k] !== undefined ? I18N.ca[k] : k);
+  if(vars) for(const v in vars) s = s.split("{"+v+"}").join(vars[v]);
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function teamName(i){ const n = (setup.names[i]||"").trim(); return n ? n : t("team")+" "+(i+1); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function nf(x, d){ return new Intl.NumberFormat(lang==="ca"?"ca-ES":"es-ES",{maximumFractionDigits:d}).format(Math.round(x*1e6)/1e6); }
+
+/* Representacions */
+function fracH(v){ return '<span class="frac"><span>'+v[0]+'</span><span>'+v[1]+'</span></span>'; }
+function decS(v){ if(v[1]===3) return v[0]===1 ? "0,333…" : "0,666…"; return nf(v[0]/v[1],3); }
+function pctS(v){ if(v[1]===3) return (v[0]===1 ? "33,3…" : "66,6…")+NB+"%"; return nf(100*v[0]/v[1],2)+NB+"%"; }
+function varS(o){ if(o.iva) return t("iva",{p:o.p}); return o.p>0 ? t("up",{p:o.p}) : t("down",{p:-o.p}); }
+function mulS(o){ return "×"+NB+nf(1+o.p/100,2); }
+function face(c){
+  const v = B.pool[c.id];
+  switch(c.kind){
+    case "frac": return fracH(v);
+    case "dec":  return decS(v);
+    case "pct":  return pctS(v);
+    case "var":  return '<span class="vtx">'+esc(varS(v))+'</span>';
+    case "mul":  return mulS(v);
+  }
+}
+function worth(c){ /* què val la carta, per a explicar un error */
+  const v = B.pool[c.id];
+  switch(c.kind){
+    case "frac": return fracH(v)+" = "+decS(v);
+    case "pct":  return pctS(v)+" = "+decS(v);
+    case "dec":  return decS(v);
+    case "var":  return esc(varS(v))+" = "+mulS(v);
+    case "mul":  return mulS(v);
+  }
+}
+function equiv(id){
+  const v = B.pool[id];
+  if(B.mode==="var") return esc(t("varExpl",{v:varS(v), q:nf(100+v.p,2)+NB+"%", m:nf(1+v.p/100,2)}));
+  return fracH(v)+" = "+decS(v)+" = "+pctS(v);
+}
+
+/* ---------- CONFIGURACIÓ (pantalla inicial) ---------- */
+function toolsHTML(){
+  return '<div class="tools"><a class="small ghost hl" href="/" title="Tornar a la portada" aria-label="Tornar a la portada">⌂</a><button class="small ghost'+(lang==='ca'?' on':'')+'" type="button" onclick="setLang(\'ca\')">VAL</button><button class="small ghost'+(lang==='es'?' on':'')+'" type="button" onclick="setLang(\'es\')">CAS</button></div>';
+}
+function segHTML(key, items){
+  let h = '<div class="seg">';
+  items.forEach(([val,label]) => {
+    const arg = typeof val==="number" ? val : "\'"+val+"\'";
+    h += '<button type="button" class="'+(setup[key]===val?'on':'')+'" onclick="setOpt(\''+key+'\','+arg+')">'+esc(label)+'</button>';
+  });
+  return h+'</div>';
+}
+function renderSetup(){
+  let h = '<div class="sbox"><div class="top"><div><h1>'+esc(t("title"))+'</h1><p class="sub">'+esc(t("subtitle"))+'</p></div>'+toolsHTML()+'</div>';
+  h += '<div class="row"><label>'+esc(t("modeLabel"))+'</label>'+segHTML("mode",[["fp",t("m_fp")],["dp",t("m_dp")],["fd",t("m_fd")],["mix",t("m_mix")],["var",t("m_var")]])+'</div>';
+  h += '<div class="row"><label>'+esc(t("levelLabel"))+'</label>'+segHTML("level",[["basic",t("l_basic")],["adv",t("l_adv")],["all",t("l_all")]])+'</div>';
+  h += '<div class="row"><label>'+esc(t("sizeLabel"))+'</label>'+segHTML("size",[12,16,20,24].map(n=>[n,t("pairsN",{n,p:n/2})]))+'</div>';
+  h += '<div class="row"><label>'+esc(t("teamsLabel"))+'</label>'+segHTML("teams",[1,2,3,4].map(n=>[n,String(n)]))+'</div><div class="names">';
+  for(let i=0;i<setup.teams;i++) h += '<input value="'+esc(setup.names[i])+'" placeholder="'+esc(t("team")+" "+(i+1))+'" style="border-color:'+COLORS[i]+'" oninput="setup.names['+i+']=this.value" aria-label="'+esc(t("team")+" "+(i+1))+'">';
+  h += '</div><div class="row"><button class="big" type="button" onclick="start()">'+esc(t("start"))+'</button>';
+  if(B && view==="game") h += '<button class="big alt" type="button" onclick="resume()">'+esc(t("resume"))+'</button>';
+  h += '</div><h2>'+esc(t("rulesTitle"))+'</h2><ul class="rules">'+t("rules")+'</ul></div>';
+  $("setup").innerHTML = h;
+}
+function setOpt(k, v){ setup[k] = v; renderSetup(); }
+function openSetup(){ renderSetup(); $("setup").classList.remove("hidden"); }
+function resume(){ $("setup").classList.add("hidden"); }
+
+/* ---------- PARTIDA ---------- */
+function start(){
+  const nP = setup.size/2;
+  let src;
+  if(setup.mode==="var") src = setup.level==="basic" ? V_BASIC : setup.level==="adv" ? V_ADV : V_BASIC.concat(V_ADV);
+  else src = setup.level==="basic" ? F_BASIC : setup.level==="adv" ? F_ADV : F_BASIC.concat(F_ADV);
+  const pool = shuffle(src.slice()).slice(0, nP);
+  const cards = [];
+  pool.forEach((v,id) => {
+    let kinds;
+    switch(setup.mode){
+      case "fp": kinds=["frac","pct"]; break;
+      case "dp": kinds=["dec","pct"]; break;
+      case "fd": kinds=["frac","dec"]; break;
+      case "mix": kinds=shuffle(["frac","dec","pct"]).slice(0,2); break;
+      default: kinds=["var","mul"];
+    }
+    kinds.forEach(k => cards.push({id, kind:k, up:false, done:false, team:null, miss:false}));
+  });
+  B = {mode:setup.mode, pool, cards:shuffle(cards), teams:Array.from({length:setup.teams},()=>({score:0})),
+       turn:0, open:[], attempts:0, found:[], msg:null};
+  lock = false;
+  buildBoard();
+  $("setup").classList.add("hidden");
+  show("game");
+}
+function buildBoard(){
+  const bd = $("board"); bd.innerHTML = "";
+  const cols = {12:4,16:4,20:5,24:6}[B.cards.length] || 4;
+  bd.style.gridTemplateColumns = "repeat("+cols+", minmax(0,1fr))";
+  B.cards.forEach((c,i) => {
+    const el = document.createElement("div");
+    el.className = "mc";
+    el.innerHTML = '<div class="in"><div class="face back"><span>?</span></div><div class="face front"></div></div>';
+    el.onclick = () => pick(i);
+    bd.appendChild(el);
+  });
+  paintBoard(true);
+}
+function paintBoard(faces){
+  const els = $("board").children;
+  B.cards.forEach((c,i) => {
+    const el = els[i];
+    el.classList.toggle("up", c.up);
+    el.classList.toggle("done", c.done);
+    el.classList.toggle("miss", c.miss);
+    const fr = el.querySelector(".front");
+    if(faces) fr.innerHTML = face(c);
+    fr.style.borderColor = c.done ? COLORS[c.team] : "";
+  });
+}
+function pick(i){
+  if(lock || view!=="game") return;
+  const c = B.cards[i];
+  if(c.up || c.done) return;
+  c.up = true; B.open.push(i);
+  if(B.open.length===2){
+    B.attempts++;
+    const a = B.cards[B.open[0]], b = B.cards[B.open[1]];
+    if(a.id===b.id){
+      a.done = b.done = true; a.team = b.team = B.turn;
+      B.teams[B.turn].score++; B.found.unshift({id:a.id, team:B.turn});
+      B.msg = {k:"match", team:B.turn, id:a.id};
+      B.open = [];
+      paintBoard(false); renderPanel();
+      if(B.cards.every(x=>x.done)) setTimeout(()=>show("end"), 1100);
+      return;
+    }
+    a.miss = b.miss = true; lock = true;
+    const nextTurn = (B.turn+1) % B.teams.length;
+    B.msg = {k:"miss", a:B.open[0], b:B.open[1], next:nextTurn};
+    paintBoard(false); renderPanel();
+    setTimeout(() => {
+      a.up = b.up = false; a.miss = b.miss = false;
+      B.open = []; B.turn = nextTurn; lock = false;
+      paintBoard(false); renderPanel();
+    }, 1900);
+    return;
+  }
+  paintBoard(false); renderPanel();
+}
+function renderPanel(){
+  if(!B) return;
+  const sc = $("score"); sc.innerHTML = "";
+  B.teams.forEach((tm,i) => {
+    const d = document.createElement("div");
+    d.className = "team"+(view==="game" && i===B.turn ? " act" : "");
+    d.style.color = COLORS[i];
+    d.innerHTML = '<span class="dot" style="background:'+COLORS[i]+'"></span><span class="nm">'+esc(teamName(i))+'</span><span class="sc">'+tm.score+'</span>';
+    sc.appendChild(d);
+  });
+  $("pairsTxt").textContent = t("pairs",{a:B.found.length, b:B.pool.length});
+  $("attTxt").textContent = t("att",{n:B.attempts});
+  $("msgBox").hidden = view!=="game";
+  const m = $("msg"); m.className = "msg";
+  const M = B.msg;
+  if(!M) m.textContent = t("turn",{team:teamName(B.turn)});
+  else if(M.k==="match"){
+    m.classList.add("good");
+    m.innerHTML = esc(t("match",{team:teamName(M.team)}))+'<span class="sub">'+equiv(M.id)+'</span>';
+  } else {
+    m.classList.add("bad");
+    const txt = B.teams.length===1 ? t("missSolo") : t("miss",{team:teamName(M.next)});
+    m.innerHTML = esc(txt)+'<span class="sub">'+worth(B.cards[M.a])+' &nbsp;≠&nbsp; '+worth(B.cards[M.b])+'</span>';
+  }
+  const fl = $("found"); fl.innerHTML = "";
+  if(!B.found.length) fl.innerHTML = '<li class="muted">'+esc(t("none"))+'</li>';
+  B.found.forEach(f => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="dot" style="background:'+COLORS[f.team]+'"></span><span>'+equiv(f.id)+'</span>';
+    fl.appendChild(li);
+  });
+}
+function renderEnd(){
+  const et = $("endText");
+  if(B.teams.length===1) et.textContent = t("soloEnd",{n:B.attempts, m:B.pool.length});
+  else {
+    const max = Math.max(...B.teams.map(x=>x.score));
+    const w = B.teams.map((x,i)=>i).filter(i=>B.teams[i].score===max).map(teamName);
+    et.textContent = w.length===1 ? t("winner",{team:w[0]}) : t("tie",{teams:w.join(t("and"))});
+  }
+  const eb = $("endBoard"); eb.innerHTML = "";
+  B.teams.map((x,i)=>({i,s:x.score})).sort((a,b)=>b.s-a.s).forEach(o => {
+    const d = document.createElement("div"); d.className="team"; d.style.color = COLORS[o.i];
+    d.innerHTML = '<span class="dot" style="background:'+COLORS[o.i]+'"></span><span class="nm">'+esc(teamName(o.i))+'</span><span class="sc">'+o.s+' '+t("pt")+'</span>';
+    eb.appendChild(d);
+  });
+  renderPanel();
+}
+function show(v){
+  view = v;
+  $("game").hidden = v!=="game";
+  $("end").hidden = v!=="end";
+  if(v==="game") renderPanel();
+  if(v==="end") renderEnd();
+}
+
+/* ---------- IDIOMA ---------- */
+function applyLang(){
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-th]").forEach(e => e.innerHTML = t(e.dataset.th));
+  $("bCa").classList.toggle("on", lang==="ca");
+  $("bEs").classList.toggle("on", lang==="es");
+  if(!$("setup").classList.contains("hidden")) renderSetup();
+  if(B){ paintBoard(true); view==="end" ? renderEnd() : renderPanel(); }
+}
+function setLang(l){
+  lang = l;
+  try { history.replaceState(null, '', l === 'es' ? '/es/memory-equivalencies/' : '/memory-equivalencies/' + location.search); } catch(e) {}
+  document.documentElement.lang = l;
+  applyLang();
+}
+
+renderSetup();
+applyLang();
+</script>
+</body>
+</html>
