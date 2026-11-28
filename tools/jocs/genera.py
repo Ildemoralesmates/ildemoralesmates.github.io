@@ -67,10 +67,10 @@ JOCS = {
          "desc": "Defensa de torres con dos escenarios (piratas o tienda de golosinas): solo la torre con el resultado exacto de la suma destruye al enemigo. Sumas de dos cifras acabadas en 0 o 5, con pistas. Bilingüe VAL/CAS."}},
  "triples-de-sumes": {
   "src": "triples-de-sumes.src.html", "h1": "<title>triples-de-sumes</title>", "arcade": True,
-  "ca": {"title": "Triples de sumes: Bàsquet amb sumes de dues xifres acabades en 5 i 0",
-         "desc": "Bàsquet de sumes: tria la pilota amb el resultat correcte i anota el triple. Rellotge de tir, pistes si falles i mode «en flames». Sumes de dues xifres acabades en 0 o 5. Bilingüe VAL/CAS."},
-  "es": {"title": "Triples de sumas: Baloncesto con sumas de dos cifras acabadas en 5 y 0",
-         "desc": "Baloncesto de sumas: elige el balón con el resultado correcto y anota el triple. Reloj de tiro, pistas si fallas y modo «en llamas». Sumas de dos cifras acabadas en 0 o 5. Bilingüe VAL/CAS."}},
+  "ca": {"title": "Triples de sumes: Bàsquet de càlcul mental per nivells",
+         "desc": "Partit de 4 quarts d'1 minut: tria la pilota amb el resultat correcte i anota el triple. Sis nivells que s'adapten a l'alumne, de desenes rodones a centenes més dues xifres amb portades, pistes i resum d'errades. Bilingüe VAL/CAS."},
+  "es": {"title": "Triples de sumas: Baloncesto de cálculo mental por niveles",
+         "desc": "Partido de 4 cuartos de 1 minuto: elige el balón con el resultado correcto y anota el triple. Seis niveles que se adaptan al alumno, de decenas redondas a centenas más dos cifras con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
  "triples-de-restes": {
   "src": "triples-de-restes.src.html", "h1": "<title>triples-de-restes</title>", "arcade": True,
   "ca": {"title": "Triples de restes: Bàsquet amb restes de dues xifres acabades en 5 i 0",
