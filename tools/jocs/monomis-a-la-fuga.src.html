@@ -72,6 +72,7 @@ tr.me td{color:var(--yl);font-weight:800;background:rgba(214,255,58,.1)}
   <div class="sub" id="overWho"></div>
   <div class="big" id="overScore">0</div>
   <div class="rec" id="overRec" style="display:none"></div>
+  <div class="how" id="overErr" style="margin-top:10px"></div>
   <table id="hsOver"></table>
   <div><button class="btn" id="bAgain" data-t="again"></button></div>
   <div><button class="btn alt" id="bMenu2" data-t="menu"></button></div>
@@ -83,18 +84,18 @@ tr.me td{color:var(--yl);font-weight:800;background:rgba(214,255,58,.1)}
 /* ================= datos y textos ================= */
 const TX={
 es:{title:'Monomios a la fuga',tag:'Descifra cada paquete de datos antes de que el rastreo te alcance',
- how:'<b>Teclado:</b> ← → eligen carril · <b>Espacio</b> dispara · o pulsa directamente <b>1 · 2 · 3</b> (también A · S · D)<br><b>Táctil:</b> toca el carril con la respuesta correcta<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido',
+ how:'<b>Teclado:</b> ← → eligen carril · <b>Espacio</b> dispara · o pulsa directamente <b>1 · 2 · 3</b> (también A · S · D)<br><b>Táctil:</b> toca el carril con la respuesta correcta<br>La partida dura <b>3 minutos</b>. Cada error o cada monomio que se escapa resta <b>3 segundos</b>. El nivel sube cuando aciertas y baja si te cuesta.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido',
  pilot:'Piloto',pname:'Nombre de jugador',other:'Escribe tu nombre',guest:'Invitado',play:'¡Jugar!',best:'Mejores pilotos',
  paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'Misión terminada',again:'Jugar otra vez',
  newrec:'¡Nuevo récord!',score:'PUNTOS',level:'NIVEL',combo:'COMBO',sol:'Solución',pts:'Puntos',lv:'Nivel',
- lvl:['Acceso básico: sumas y restas','¡Cae el cortafuegos: productos!','Descifrando divisiones','Dos variables: x e y','Modo root'],
+ lvl:['Sumas y restas','Sumas y restas con signos','Productos','Productos con signos','Divisiones','Dos variables: x e y'],
  ok:['¡Acceso!','Descifrado','¡Hackeado!','¡Root!'],pilotOf:'Piloto: ',empty:'Aún no hay récords. ¡Sé el primero!'},
 ca:{title:'Monomis a la fuga',tag:'Desxifra cada paquet de dades abans que el rastreig t\u2019agafe',
- how:'<b>Teclat:</b> ← → trien carril · <b>Espai</b> dispara · o prem directament <b>1 · 2 · 3</b> (també A · S · D)<br><b>Tàctil:</b> toca el carril amb la resposta correcta<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so',
+ how:'<b>Teclat:</b> ← → trien carril · <b>Espai</b> dispara · o prem directament <b>1 · 2 · 3</b> (també A · S · D)<br><b>Tàctil:</b> toca el carril amb la resposta correcta<br>La partida dura <b>3 minuts</b>. Cada errada o cada monomi que s’escapa resta <b>3 segons</b>. El nivell puja quan encertes i baixa si et costa.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so',
  pilot:'Pilot',pname:'Nom de jugador',other:'Escriu el teu nom',guest:'Convidat',play:'Jugar!',best:'Millors pilots',
  paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'Missió acabada',again:'Jugar una altra vegada',
  newrec:'Nou rècord!',score:'PUNTS',level:'NIVELL',combo:'COMBO',sol:'Solució',pts:'Punts',lv:'Nivell',
- lvl:['Accés bàsic: sumes i restes','Cau el tallafocs: productes!','Desxifrant divisions','Dues variables: x i y','Mode root'],
+ lvl:['Sumes i restes','Sumes i restes amb signes','Productes','Productes amb signes','Divisions','Dues variables: x i y'],
  ok:['Accés!','Desxifrat','Hackejat!','Root!'],pilotOf:'Pilot: ',empty:'Encara no hi ha rècords. Sigues el primer!'}
 };
 let lang = 'ca';
@@ -170,67 +171,108 @@ function drawRich(tokens,cx,cy,size,color){
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[ri(0,a.length-1)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-function coef(L,neg){let c=ri(1,L<3?6:9);if(neg&&Math.random()<.5)c=-c;return c}
-function vpart(L,minTot){
-  const two=L>=4,me=L<4?3:4;let x,y;
-  do{x=two?ri(0,me):ri(minTot>0?1:0,me);y=two?ri(0,me):0}while(x+y<minTot);
-  return {x,y};
-}
+/* ---- generador de preguntes per a 2n ESO: 6 nivells adaptatius ----
+   1 sumes i restes (coeficients positius) · 2 sumes i restes amb signes · 3 productes
+   4 productes amb signes · 5 divisions exactes · 6 dues variables (x i y), totes les operacions.
+   Cada distractor du el tipus d'error que representa (per al resum final):
+   s signes · l part literal en sumar/restar · c coeficients · x exponents en multiplicar/dividir · k càlcul */
+const MAXLV=6;
+const LV_OPS=[null,['+','-'],['+','-'],['*','*','*','+','-'],['*','*','*','+','-'],['/','/','/','*','+','-'],['+','-','*','*','/','/']];
+function coef(max,neg){let c=ri(1,max);if(neg&&Math.random()<.5)c=-c;return c}
+function vpart(two,lo,hi,minTot){let x,y,g=0;do{x=ri(lo,hi);y=two?ri(0,hi):0}while(x+y<minTot&&g++<50);if(x+y<minTot)x=minTot;return {x,y}}
 function mulM(a,b){return mk(a.c*b.c,a.v.x+b.v.x,a.v.y+b.v.y)}
 function valid(m){return m.c!==0&&Math.abs(m.c)<=999&&m.v.x>=0&&m.v.y>=0&&m.v.x<=9&&m.v.y<=9}
 function distractors(op,a,b,r){
-  const C=[],P=(c,x,y)=>C.push(mk(c,x,y));
-  const rx=r.v.x,ry=r.v.y;
-  P(-r.c,rx,ry);
-  if(op==='+'){P(a.c-b.c,rx,ry);P(a.c*b.c,rx,ry);P(r.c,rx*2,ry*2);P(r.c,rx+1,ry)}
-  else if(op==='-'){P(a.c+b.c,rx,ry);P(b.c-a.c,rx,ry);P(r.c,rx*2,ry*2);P(r.c,rx+1,ry)}
-  else if(op==='*'){P(a.c+b.c,rx,ry);P(r.c,a.v.x*b.v.x,a.v.y*b.v.y);P(r.c,Math.max(a.v.x,b.v.x),Math.max(a.v.y,b.v.y));P(r.c,rx+1,ry);P(r.c,Math.max(rx-1,0),ry)}
-  else {P(a.c-b.c,rx,ry);P(a.c*b.c,rx,ry);P(r.c,a.v.x+b.v.x,a.v.y+b.v.y);P(r.c,rx+1,ry);P(r.c,Math.max(rx-1,0),ry)}
-  P(r.c+pick([-2,-1,1,2]),rx,ry);
-  if(rx>0)P(r.c,rx+pick([-1,1]),ry);
-  if(ry>0)P(r.c,rx,ry+pick([-1,1]));
+  const C=[],P=(c,x,y,k)=>C.push({m:mk(c,x,y),k});
+  const rx=r.v.x,ry=r.v.y,lit=(op==='+'||op==='-')?'l':'x',pos=a.c>0&&b.c>0;
+  P(-r.c,rx,ry,'s');
+  if(op==='+'){P(a.c-b.c,rx,ry,pos?'c':'s');P(a.c*b.c,rx,ry,'c');P(r.c,rx*2,ry*2,'l');P(r.c,rx+1,ry,'l')}
+  else if(op==='-'){P(a.c+b.c,rx,ry,pos?'c':'s');P(b.c-a.c,rx,ry,'s');P(r.c,rx*2,ry*2,'l');P(r.c,rx+1,ry,'l')}
+  else if(op==='*'){P(a.c+b.c,rx,ry,'c');P(r.c,a.v.x*b.v.x,a.v.y*b.v.y,'x');P(r.c,Math.max(a.v.x,b.v.x),Math.max(a.v.y,b.v.y),'x');P(r.c,rx+1,ry,'x');P(r.c,Math.max(rx-1,0),ry,'x')}
+  else {P(a.c-b.c,rx,ry,'c');P(a.c*b.c,rx,ry,'c');P(r.c,a.v.x+b.v.x,a.v.y+b.v.y,'x');P(r.c,rx+1,ry,'x');P(r.c,Math.max(rx-1,0),ry,'x')}
+  P(r.c+pick([-2,-1,1,2]),rx,ry,'k');
+  if(rx>0)P(r.c,rx+pick([-1,1]),ry,lit);
+  if(ry>0)P(r.c,rx,ry+pick([-1,1]),lit);
   const seen=new Set([key(r)]),out=[];
-  for(const m of shuffle(C)){if(valid(m)&&!seen.has(key(m))){seen.add(key(m));out.push(m)}if(out.length===2)break}
+  for(const o of shuffle(C)){
+    if(o.m.c===-r.c&&o.m.v.x===rx&&o.m.v.y===ry)o.k='s';   // si l'únic canvi és el signe, és un error de signe
+    if(valid(o.m)&&!seen.has(key(o.m))){seen.add(key(o.m));out.push(o)}if(out.length===2)break}
   let guard=0;
   while(out.length<2&&guard++<60){
     const m=mk(r.c+pick([-3,-2,-1,1,2,3]),Math.max(0,rx+pick([-1,0,1])),Math.max(0,ry+pick([0,0,1])));
-    if(valid(m)&&!seen.has(key(m))){seen.add(key(m));out.push(m)}
+    if(valid(m)&&!seen.has(key(m))){seen.add(key(m));out.push({m,k:'k'})}
   }
   return out;
 }
-function makeQ(L,forceOp){
-  let op=forceOp;
-  if(!op){
-    if(L<2)op=pick(['+','-']);
-    else if(L<3)op=pick(['+','-','*','*']);
-    else op=pick(['+','-','*','*','/','/']);
-  }
+function makeQ(L){
+  L=Math.max(1,Math.min(MAXLV,L||1));
+  const op=pick(LV_OPS[L]),two=L>=6,neg=L!==1&&!(L===3&&op==='*');
   let a,b,r,expr;
   if(op==='+'||op==='-'){
-    const vp=vpart(L,1);let c1,c2;
-    do{c1=coef(L,L>=2);c2=coef(L,L>=2)}while(op==='+'?(c1+c2===0):(c1===c2));
+    const vp=vpart(two,1,L===1?2:3,1);let c1,c2,g=0;
+    do{c1=coef(9,neg);c2=coef(9,neg)}while((op==='+'?(c1+c2===0):(c1===c2||(!neg&&c1<c2)))&&g++<80);
     a=mk(c1,vp.x,vp.y);b=mk(c2,vp.x,vp.y);
     r=mk(op==='+'?c1+c2:c1-c2,vp.x,vp.y);
     expr=[...monoTok(a),tk(op==='+'?'  +  ':'  '+MINUS+'  '),...(c2<0?par(b):monoTok(b))];
   }else if(op==='*'){
-    const v1=vpart(L,L<3?1:0),v2=vpart(L,L<3?1:0);
-    a=mk(coef(L,L>=2),v1.x,v1.y);b=mk(coef(L,L>=2),v2.x,v2.y);
+    const lo=L<=3?1:0,hi=two?2:4,v1=vpart(two,lo,hi,1),v2=vpart(two,lo,hi,1),cm=L<=3?6:7;
+    a=mk(coef(cm,neg),v1.x,v1.y);b=mk(coef(cm,neg),v2.x,v2.y);
     r=mulM(a,b);
-    expr=[...par(a),tk(' \u00b7 '),...par(b)];
+    expr=[...par(a),tk(' · '),...par(b)];
   }else{
-    const q=mk(coef(L,true),...Object.values(vpart(L,0)));
-    const dv=Math.random()<.25?{x:0,y:0}:vpart(L,1);
-    b=mk(coef(L,true),dv.x,dv.y);
+    const qv=vpart(two,0,3,0),cst=Math.random()<.25,dv=cst?{x:0,y:0}:vpart(two,1,3,1);
+    const q=mk(coef(6,neg),qv.x,qv.y);
+    b=mk(cst?(neg&&Math.random()<.5?-1:1)*ri(2,6):coef(6,neg),dv.x,dv.y);
     a=mulM(q,b);r=q;
-    expr=[...par(a),tk('  \u00f7  '),...par(b)];
+    expr=[...par(a),tk('  ÷  '),...par(b)];
   }
   const ds=distractors(op,a,b,r);
-  const opts=shuffle([{m:r,ok:true},{m:ds[0]},{m:ds[1]}]);
+  const opts=shuffle([{m:r,ok:true,k:'ok'},{m:ds[0].m,k:ds[0].k},{m:ds[1].m,k:ds[1].k}]);
   opts.forEach(o=>o.tok=monoTok(o.m));
   const ansTok=monoTok(r);
   return {op,expr,opts,correct:opts.findIndex(o=>o.ok),sol:[...expr,tk('  =  '),...ansTok],a,b,r};
 }
-window.__makeQ=makeQ; /* para pruebas */
+window.__makeQ=makeQ; /* per a proves */
+window.__g={get st(){return{state,score,level,maxLv,gclock,errs:{...errs},q:q&&{correct:q.correct,bad:q.bad.slice(),dead:q.dead,ks:q.opts.map(o=>o.k)}}},set(o){if('gclock'in o)gclock=o.gclock;if('level'in o)level=o.level},fire:l=>fire(l)};
+/* ---- partida de 3 minuts amb nivell adaptatiu i resum d'errades ----
+   Sense vides: cada errada o cada monomi que s'escapa resta PENALTY segons.
+   El nivell puja amb UP encerts nets i baixa amb DOWN fallades seguides. */
+const GAME=180,PENALTY=3,UP=4,DOWN=2;
+let gclock=GAME,gTick=99,lvGood=0,badRun=0,maxLv=1,errs={};
+function resetCore(){gclock=GAME;gTick=99;lvGood=0;badRun=0;maxLv=1;errs={s:0,l:0,c:0,x:0,k:0,t:0}}
+resetCore();
+const lvName=()=>t('lvl')[Math.min(level,MAXLV)-1];
+const elapsedMin=()=>Math.floor((GAME-gclock)/60);
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function adapt(res){
+  if(res==='clean'){badRun=0;lvGood++;
+    if(lvGood>=UP&&level<MAXLV){level++;lvGood=0;maxLv=Math.max(maxLv,level);banner={txt:lvName(),sub:t('lv')+' '+level,t:2.3};sfx.level()}}
+  else if(res==='help'){badRun=0}
+  else{badRun++;
+    if(badRun>=DOWN&&level>1){level--;lvGood=0;badRun=0;banner={txt:lvName(),sub:t('lvDown')+' · '+t('lv')+' '+level,t:2.3}}}
+}
+function penal(){gclock=Math.max(.5,gclock-PENALTY)}
+function tickClock(dt){
+  gclock-=dt;
+  const s=Math.ceil(gclock);
+  if(gclock<10.05&&s<gTick&&s>0){gTick=s;tone(900,.05,'square',.04)}
+  return gclock<=0;
+}
+function errHTML(){
+  const ek=Object.keys(errs).filter(k=>errs[k]>0).sort((a,b)=>errs[b]-errs[a]);
+  return ek.length?t('errTitle')+ek.map(k=>t('errs')[k]+' <b>×'+errs[k]+'</b>').join(', '):t('noErr');
+}
+function drawClock(x,y,size,align){
+  ctx.save();ctx.textBaseline='top';ctx.textAlign=align||'left';ctx.font=`900 ${size}px ${FONT}`;
+  ctx.lineWidth=4;ctx.strokeStyle='rgba(8,12,40,.8)';const s='⏱ '+fmtT(gclock);ctx.strokeText(s,x,y);
+  ctx.fillStyle=gclock<15?'#ff4d6a':'#9fe3ff';ctx.fillText(s,x,y);ctx.restore();
+}
+Object.assign(TX.es,{lvDown:'Más tranquilo',timeUp:'¡Tiempo!',minus:'−3 s',
+ errTitle:'Dónde se ha equivocado: ',noErr:'¡Ningún error en toda la partida!',
+ errs:{s:'los signos',l:'cambiar la parte literal al sumar o restar',c:'operar mal los coeficientes',x:'los exponentes al multiplicar o dividir',k:'errores de cálculo',t:'no llegar a tiempo'}});
+Object.assign(TX.ca,{lvDown:'Més tranquil',timeUp:'Temps!',minus:'−3 s',
+ errTitle:'On s’ha equivocat: ',noErr:'Cap errada en tota la partida!',
+ errs:{s:'els signes',l:'canviar la part literal en sumar o restar',c:'operar malament els coeficients',x:'els exponents en multiplicar o dividir',k:'errors de càlcul',t:'no arribar a temps'}});
 
 /* ================= audio ================= */
 let AC=null,muted=store.get('mono_muted',false);
@@ -260,16 +302,16 @@ let ship={lane:1,x:0,y:0,boost:0,hurt:0};
 let laneFx=[0,0,0],laneBad=[0,0,0],laneGood=[0,0,0];
 let best=0;
 
-function fallTime(L){return Math.max(4.6,10.5-.5*(L-1))}
+/* la velocitat puja amb el temps de partida; els nivells difícils cauen més a poc a poc */
+function fallTime(L){return Math.max(5,10.5-1.6*elapsedMin())+.5*(L-1)}
 function resetGame(){
-  score=0;lives=4;streak=0;solved=0;level=1;q=null;nextT=.35;time=0;shake=0;flash=0;flashCol='#ff4d6a';
+  score=0;lives=0;streak=0;solved=0;level=1;q=null;nextT=.35;resetCore();time=0;shake=0;flash=0;flashCol='#ff4d6a';
   banner={txt:t('lvl')[0],sub:t('lv')+' 1',t:2.2};toast=null;
   parts=[];floats=[];beams=[];rings=[];ship={lane:1,x:colX+laneW*1.5,y:laneY-24,boost:0,hurt:0};
   laneFx=[0,0,0];laneBad=[0,0,0];laneGood=[0,0,0];overLock=0;
 }
 function spawnQ(){
   let force=null;
-  if(solved>0&&solved%5===0&&q===null&&level===1+Math.floor(solved/5)&&!spawnQ.done[level]){spawnQ.done[level]=1;if(level===2)force='*';if(level===3)force='/'}
   const d=makeQ(level,force);
   d.T=fallTime(level);d.p=0;d.y=-70;d.x=W/2;d.ph=Math.random()*6.28;d.sway=Math.min(colW*.12,70);d.dead=false;d.bad=[false,false,false];
   q=d;
@@ -299,6 +341,7 @@ function fire(lane){
     hit();
   }else{
     q.bad[lane]=true;laneBad[lane]=1;
+    {const k=q.opts[lane].k;if(k in errs)errs[k]++}
     beams.push({x1:sx,y1:sy,x2:sx,y2:q.y+60,t:.16,max:.16,col:'#ff6b86'});
     boom(sx,sy-8,['#ff4d6a','#ff9a6b'],20,260);
     wrong(sx,sy);
@@ -316,27 +359,24 @@ function hit(){
   if(streak>=3&&streak%3===0)floatTxt(q.x,q.y+34,t('combo')+' \u00d7'+mult+'!','#ffb000',24);
   else floatTxt(q.x,q.y+34,pick(t('ok')),'#4dff9a',22);
   sfx.hit(streak);
-  if(solved%10===0&&lives<5){lives++;floatTxt(W/2,H*.3,'+1 \u2665','#ff4d6a',34);sfx.life()}
-  const nl=1+Math.floor(solved/5);
-  if(nl>level){
-    level=nl;const nm=t('lvl');banner={txt:nm[Math.min(level-1,nm.length-1)],sub:t('lv')+' '+level,t:2.3};sfx.level();
-    boom(W/2,H*.35,COLS,50,420);
-  }
+  {const nb=q.bad.filter(Boolean).length;adapt(nb===0?'clean':nb===1?'help':'fail')}
   q=null;nextT=.55;
 }
 function wrong(x,y){
-  lives--;streak=0;shake=Math.max(shake,15);flash=.35;flashCol='#ff4d6a';ship.hurt=1;
+  penal();streak=0;shake=Math.max(shake,15);floatTxt(x,y-90,t('minus'),'#ff4d6a',26);flash=.35;flashCol='#ff4d6a';ship.hurt=1;
   sfx.wrong();floatTxt(x,y-50,'\u2715','#ff4d6a',34);
-  if(lives<=0)endGame();
 }
 function miss(){
-  q.dead=true;lives--;streak=0;
+  q.dead=true;penal();errs.t++;adapt('fail');streak=0;
   boom(q.x,hitY+40,['#ff4d6a','#ff9a6b','#d6ff3a'],60,460);addRing(q.x,hitY+40,'#ff4d6a',150);
   shake=Math.max(shake,20);flash=.4;flashCol='#ff4d6a';sfx.miss();
   laneGood[q.correct]=1.6;
   toast={tok:q.sol,t:2.6,max:2.6};
   q=null;nextT=1.4;
-  if(lives<=0)endGame();
+}
+function timeUp(){
+  if(state!=='play')return;
+  state='dying';stateT=0;banner={txt:t('timeUp'),sub:'',t:2.3};sfx.level();if(q)q.dead=true;
 }
 function endGame(){
   if(state!=='play')return;
@@ -346,7 +386,7 @@ function endGame(){
 }
 
 /* ================= clasificación ================= */
-function loadHS(){return store.get('jocs_monomis-a-la-fuga_hs',[])}
+function loadHS(){return store.get('jocs_monomis-a-la-fuga_3min_hs',[])}
 function renderHS(el,hl){
   const hs=loadHS();
   if(!hs.length){el.innerHTML='<tr><td style="text-align:center;color:#5fae6e">'+t('empty')+'</td></tr>';return}
@@ -378,9 +418,10 @@ function toOver(){
   if(score>0){
     id=Date.now()+'-'+Math.random().toString(36).slice(2,6);
     rec=hs.length===0||score>hs[0].s;
-    hs.push({id,n:player,s:score,l:level});hs.sort((a,b)=>b.s-a.s);store.set('jocs_monomis-a-la-fuga_hs',hs.slice(0,10));
+    hs.push({id,n:player,s:score,l:maxLv});hs.sort((a,b)=>b.s-a.s);store.set('jocs_monomis-a-la-fuga_3min_hs',hs.slice(0,10));
   }
   $('#overWho').textContent=t('pilotOf')+player;
+  $('#overErr').innerHTML=errHTML();
   $('#overScore').textContent=score;
   const r=$('#overRec');r.style.display=rec?'':'none';r.textContent=t('newrec');
   renderHS($('#hsOver'),id);
@@ -475,6 +516,7 @@ function update(dt){
   const tx=colX+laneW*(ship.lane+.5);ship.x+=(tx-ship.x)*Math.min(1,dt*18);ship.y=laneY-24;
 
   if(state==='play'){
+    if(tickClock(dt)){timeUp();return}
     if(!q){nextT-=dt;if(nextT<=0)spawnQ()}
     else if(!q.dead){
       q.p+=dt/q.T;
@@ -611,14 +653,13 @@ function drawHUD(){
   ctx.fillStyle='#5fae6e';ctx.font=`800 ${12}px ${FONT}`;ctx.fillText(t('score'),pad,12);
   ctx.fillStyle='#fff';ctx.font=`900 ${Math.round(34*Math.max(.8,s))}px ${FONT}`;
   ctx.shadowColor='#39ff14';ctx.shadowBlur=12;ctx.fillText(String(score),pad,26);ctx.shadowBlur=0;
-  /* vidas */
-  ctx.font=`900 ${Math.round(22*Math.max(.85,s))}px ${FONT}`;
-  for(let i=0;i<5;i++){ctx.fillStyle=i<lives?'#ff4d6a':'rgba(255,255,255,.15)';if(i<lives){ctx.shadowColor='#ff4d6a';ctx.shadowBlur=8}ctx.fillText('\u2665',pad+i*24*Math.max(.85,s),26+Math.round(40*Math.max(.8,s)));ctx.shadowBlur=0}
+  /* temps */
+  drawClock(pad,26+Math.round(40*Math.max(.8,s)),Math.round(22*Math.max(.85,s)));
   /* nivel y progreso */
   ctx.textAlign='center';
   const cx=W/2;
   ctx.fillStyle='#5fae6e';ctx.font=`800 12px ${FONT}`;ctx.fillText(t('level')+' '+level,cx,12);
-  const bw=Math.min(120,W*.28),prog=(solved%5)/5;
+  const bw=Math.min(120,W*.28),prog=lvGood/UP;
   ctx.fillStyle='rgba(255,255,255,.12)';rr(cx-bw/2,32,bw,7,3.5);ctx.fill();
   ctx.fillStyle='#39ff14';rr(cx-bw/2,32,Math.max(7,bw*prog),7,3.5);ctx.fill();
   const mult=Math.min(5,1+Math.floor(streak/3));

@@ -72,6 +72,7 @@ tr.me td{color:var(--yl);font-weight:800;background:rgba(255,216,74,.1)}
   <div class="sub" id="overWho"></div>
   <div class="big" id="overScore">0</div>
   <div class="rec" id="overRec" style="display:none"></div>
+  <div class="how" id="overErr" style="margin-top:10px"></div>
   <table id="hsOver"></table>
   <div><button class="btn" id="bAgain" data-t="again"></button></div>
   <div><button class="btn alt" id="bMenu2" data-t="menu"></button></div>
@@ -86,9 +87,9 @@ const supE=n=>n>1?toSup(n):'';
 const cs=n=>(n<0?'−':'')+Math.abs(n);
 const TX={
 es:{title:'Defensa Monomial',tag:'Elige la torre cuyo monomio divide exactamente al enemigo antes de que llegue a la muralla',
- how:'<b>Teclado:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparan esa torre · <b>← →</b> cambian de enemigo<br><b>Táctil:</b> toca una torre para disparar · toca un enemigo para apuntarle<br>Una torre solo hace daño si su monomio <b>divide exactamente</b> al del enemigo. Si el enemigo es «A · □ = P», dispara la torre con el <b>factor que falta</b>. Si te equivocas, la torre se atasca.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido',
- pilot:'Piloto',pname:'Nombre de jugador',other:'Escribe tu nombre',guest:'Invitado',play:'¡Jugar!',best:'Mejores jugadores',
- paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'La muralla ha caído',again:'Jugar otra vez',
+ how:'<b>Teclado:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparan esa torre · <b>← →</b> cambian de enemigo<br><b>Táctil:</b> toca una torre para disparar · toca un enemigo para apuntarle<br>Una torre solo hace daño si su monomio <b>divide exactamente</b> al del enemigo. Si el enemigo es «A · □ = P», dispara la torre con el <b>factor que falta</b>. Si te equivocas, la torre se atasca.<br>La partida dura <b>3 minutos</b>. Cada enemigo que llega a la muralla resta <b>3 segundos</b>. El nivel sube cuando aciertas y baja si te cuesta.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido',
+ pilot:'Piloto',pname:'Nombre de jugador',other:'Escribe tu nombre',guest:'Invitado',play:'¡Jugar!',best:'Mejores partidas',
+ paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'Fin de la partida',again:'Jugar otra vez',
  newrec:'¡Nuevo récord!',score:'PUNTOS',level:'NIVEL',combo:'COMBO',pts:'Puntos',lv:'Nivel',
  lvl:['Divisores sencillos','¡Coeficientes negativos!','¡Blindados! Busca el factor que falta','Dos variables: x e y','Modo experto'],
  ok:['¡Bien!','¡Crack!','¡Directo!','¡Limpio!'],pilotOf:'Jugador: ',empty:'Aún no hay récords. ¡Sé el primero!',
@@ -97,9 +98,9 @@ es:{title:'Defensa Monomial',tag:'Elige la torre cuyo monomio divide exactamente
  rc:(a,b)=>`${a} no es múltiplo de ${b}`,
  rv:(v,e,f)=>e===0?`no hay ${v}`:`${v}${supE(e)} no llega a ${v}${supE(f)}`},
 ca:{title:'Defensa Monomial',tag:'Tria la torre el monomi de la qual divideix exactament l’enemic abans que arribe a la muralla',
- how:'<b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparen eixa torre · <b>← →</b> canvien d’enemic<br><b>Tàctil:</b> toca una torre per disparar · toca un enemic per apuntar-lo<br>Una torre només fa mal si el seu monomi <b>divideix exactament</b> el de l’enemic. Si l’enemic és «A · □ = P», dispara la torre amb el <b>factor que falta</b>. Si t’equivoques, la torre s’encalla.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so',
- pilot:'Pilot',pname:'Nom de jugador',other:'Escriu el teu nom',guest:'Convidat',play:'Jugar!',best:'Millors jugadors',
- paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'La muralla ha caigut',again:'Jugar una altra vegada',
+ how:'<b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparen eixa torre · <b>← →</b> canvien d’enemic<br><b>Tàctil:</b> toca una torre per disparar · toca un enemic per apuntar-lo<br>Una torre només fa mal si el seu monomi <b>divideix exactament</b> el de l’enemic. Si l’enemic és «A · □ = P», dispara la torre amb el <b>factor que falta</b>. Si t’equivoques, la torre s’encalla.<br>La partida dura <b>3 minuts</b>. Cada enemic que arriba a la muralla resta <b>3 segons</b>. El nivell puja quan encertes i baixa si et costa.<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so',
+ pilot:'Pilot',pname:'Nom de jugador',other:'Escriu el teu nom',guest:'Convidat',play:'Jugar!',best:'Millors partides',
+ paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'Fi de la partida',again:'Jugar una altra vegada',
  newrec:'Nou rècord!',score:'PUNTS',level:'NIVELL',combo:'COMBO',pts:'Punts',lv:'Nivell',
  lvl:['Divisors senzills','Coeficients negatius!','Blindats! Busca el factor que falta','Dues variables: x i y','Mode expert'],
  ok:['Bé!','Crack!','Directe!','Net!'],pilotOf:'Jugador: ',empty:'Encara no hi ha rècords. Sigues el primer!',
@@ -220,7 +221,7 @@ const sfx={
 
 
 /* ================= clasificación ================= */
-function loadHS(){return store.get('jocs_defensa-monomial_hs',[])}
+function loadHS(){return store.get('jocs_defensa-monomial_3min_hs',[])}
 function renderHS(el,hl){
   const hs=loadHS();
   if(!hs.length){el.innerHTML='<tr><td style="text-align:center;color:#8d99e6">'+t('empty')+'</td></tr>';return}
@@ -252,9 +253,10 @@ function toOver(){
   if(score>0){
     id=Date.now()+'-'+Math.random().toString(36).slice(2,6);
     rec=hs.length===0||score>hs[0].s;
-    hs.push({id,n:player,s:score,l:level});hs.sort((a,b)=>b.s-a.s);store.set('jocs_defensa-monomial_hs',hs.slice(0,10));
+    hs.push({id,n:player,s:score,l:maxLv});hs.sort((a,b)=>b.s-a.s);store.set('jocs_defensa-monomial_3min_hs',hs.slice(0,10));
   }
   $('#overWho').textContent=t('pilotOf')+player;
+  $('#overErr').innerHTML=errHTML();
   $('#overScore').textContent=score;
   const r=$('#overRec');r.style.display=rec?'':'none';r.textContent=t('newrec');
   renderHS($('#hsOver'),id);
@@ -326,6 +328,53 @@ function divisorOf(E){
   return mk(E.c,E.v.x,E.v.y);
 }
 const towerFor=e=>e.kind==='D'?divisorOf(e.E):mk(e.req.c,e.req.v.x,e.req.v.y);
+/* tipus d'error d'un tret equivocat (per al resum final) */
+function errKind(e,T){
+  if(e.kind==='D'){if(T.c===0||e.E.c%T.c!==0)return 'c';for(const v of ['x','y'])if(e.E.v[v]<T.v[v])return 'x';return 'k'}
+  const P2=mulM(e.A,T);if(P2.c===-e.P.c&&P2.v.x===e.P.v.x&&P2.v.y===e.P.v.y)return 's';
+  if(Math.abs(P2.c)!==Math.abs(e.P.c))return 'c';return 'x';
+}
+const MAXLV=5;
+/* ---- partida de 3 minuts amb nivell adaptatiu i resum d'errades ----
+   Sense vides: cada errada o cada monomi que s'escapa resta PENALTY segons.
+   El nivell puja amb UP encerts nets i baixa amb DOWN fallades seguides. */
+const GAME=180,PENALTY=3,UP=3,DOWN=2;   // aquí van menys enemics per minut: es puja amb 3 encerts nets
+let gclock=GAME,gTick=99,lvGood=0,badRun=0,maxLv=1,errs={};
+function resetCore(){gclock=GAME;gTick=99;lvGood=0;badRun=0;maxLv=1;errs={s:0,l:0,c:0,x:0,k:0,t:0}}
+resetCore();
+const lvName=()=>t('lvl')[Math.min(level,MAXLV)-1];
+const elapsedMin=()=>Math.floor((GAME-gclock)/60);
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function adapt(res){
+  if(res==='clean'){badRun=0;lvGood++;
+    if(lvGood>=UP&&level<MAXLV){level++;lvGood=0;maxLv=Math.max(maxLv,level);banner={txt:lvName(),sub:t('lv')+' '+level,t:2.3};sfx.level()}}
+  else if(res==='help'){badRun=0}
+  else{badRun++;
+    if(badRun>=DOWN&&level>1){level--;lvGood=0;badRun=0;banner={txt:lvName(),sub:t('lvDown')+' · '+t('lv')+' '+level,t:2.3}}}
+}
+function penal(){gclock=Math.max(.5,gclock-PENALTY)}
+function tickClock(dt){
+  gclock-=dt;
+  const s=Math.ceil(gclock);
+  if(gclock<10.05&&s<gTick&&s>0){gTick=s;tone(900,.05,'square',.04)}
+  return gclock<=0;
+}
+function errHTML(){
+  const ek=Object.keys(errs).filter(k=>errs[k]>0).sort((a,b)=>errs[b]-errs[a]);
+  return ek.length?t('errTitle')+ek.map(k=>t('errs')[k]+' <b>×'+errs[k]+'</b>').join(', '):t('noErr');
+}
+function drawClock(x,y,size,align){
+  ctx.save();ctx.textBaseline='top';ctx.textAlign=align||'left';ctx.font=`900 ${size}px ${FONT}`;
+  ctx.lineWidth=4;ctx.strokeStyle='rgba(8,12,40,.8)';const s='⏱ '+fmtT(gclock);ctx.strokeText(s,x,y);
+  ctx.fillStyle=gclock<15?'#ff4d6a':'#9fe3ff';ctx.fillText(s,x,y);ctx.restore();
+}
+Object.assign(TX.es,{lvDown:'Más tranquilo',timeUp:'¡Tiempo!',minus:'−3 s',
+ errTitle:'Dónde se ha equivocado: ',noErr:'¡Ningún error en toda la partida!',
+ errs:{s:'los signos',l:'cambiar la parte literal al sumar o restar',c:'operar mal los coeficientes',x:'los exponentes al multiplicar o dividir',k:'errores de cálculo',t:'no llegar a tiempo'}});
+Object.assign(TX.ca,{lvDown:'Més tranquil',timeUp:'Temps!',minus:'−3 s',
+ errTitle:'On s’ha equivocat: ',noErr:'Cap errada en tota la partida!',
+ errs:{s:'els signes',l:'canviar la part literal en sumar o restar',c:'operar malament els coeficients',x:'els exponents en multiplicar o dividir',k:'errors de càlcul',t:'no arribar a temps'}});
+
 
 /* ================= sonidos extra ================= */
 sfx.tick=function(){tone(700,.05,'square',.04,900)};
@@ -335,7 +384,8 @@ sfx.jam=function(){tone(120,.35,'sawtooth',.1,50);tone(90,.3,'square',.05,40,.05
 let state='start',stateT=0;
 let score=0,lives=5,streak=0,kills=0,level=1,time=0,shake=0,flash=0,flashCol='#ff4d6a',banner=null,player='',overLock=0,best=0;
 let enemies=[],projs=[],towers=[],parts=[],floats=[],rings=[],tgt=null,spawnT=0,auditT=0,lastLane=-1;
-const fallTime=L=>Math.max(6.5,15-1.1*(L-1));
+/* la velocitat puja amb el temps de partida; els nivells difícils baixen més a poc a poc */
+const fallTime=L=>Math.max(7.5,15-2.2*elapsedMin())+.8*(L-1);
 const maxConc=()=>level<3?1:2;
 
 function makeTowers(){
@@ -347,7 +397,7 @@ function makeTowers(){
   return arr;
 }
 function resetGame(){
-  score=0;lives=5;streak=0;kills=0;level=1;time=0;shake=0;flash=0;flashCol='#ff4d6a';
+  score=0;lives=0;streak=0;kills=0;level=1;resetCore();time=0;shake=0;flash=0;flashCol='#ff4d6a';
   enemies=[];projs=[];parts=[];floats=[];rings=[];tgt=null;spawnT=.6;auditT=0;lastLane=-1;
   towers=makeTowers();overLock=0;
   banner={txt:t('lvl')[0],sub:t('lv')+' 1',t:2.2};
@@ -451,9 +501,7 @@ function killEnemy(e){
   if(streak>=3&&streak%3===0)floatTxt(e.x,e.y+24,t('combo')+' ×'+mult+'!','#ff3fd0',24);
   else floatTxt(e.x,e.y+24,pick(t('ok')),'#4dff9a',22);
   sfx.hit(streak);
-  if(kills%8===0&&lives<6){lives++;floatTxt(W/2,H*.4,'+1 ♥','#ff4d6a',34);sfx.life()}
-  const nl=1+Math.floor(kills/6);
-  if(nl>level){level=nl;const nm=t('lvl');banner={txt:nm[Math.min(level-1,nm.length-1)],sub:t('lv')+' '+level,t:2.4};sfx.level();boom(W/2,H*.3,TCOL,50,420)}
+  {const nb=e.wrongs||0;adapt(nb===0?'clean':nb===1?'help':'fail')}
   if(tgt===e)tgt=null;
 }
 function reasonText(e,T){
@@ -467,19 +515,23 @@ function arrive(p){
   const e=p.e;
   if(p.ok){damage(e,p.m);return}
   streak=0;shake=Math.max(shake,10);flash=.22;flashCol='#ff4d6a';sfx.wrong();sfx.jam();
+  if(!e.dead){e.wrongs=(e.wrongs||0)+1;const k=errKind(e,p.m);if(k in errs)errs[k]++}
   boom(e.x,e.y,['#ff4d6a','#ffb06b','#888'],22,300);
   floatTxt(clamp(e.x,90,W-90),e.y+40*KS,'✕ '+reasonText(e,p.m),'#ff9aa8',17,2.4);
   floatTxt(towX(p.i),towTop-4,t('jam'),'#ff4d6a',20,1.2);
 }
 function reachBase(e){
-  e.dead=true;lives--;streak=0;
+  e.dead=true;penal();errs.t++;adapt('fail');streak=0;
   const bx=pathX(hitY);
   boom(bx,hitY+10,['#ff4d6a','#ff9a6b','#ffd84a','#888'],60,480);addRing(bx,hitY+10,'#ff4d6a',150);
   shake=Math.max(shake,22);flash=.4;flashCol='#ff4d6a';sfx.miss();
-  floatTxt(W/2,hitY-34,t('wall'),'#ff4d6a',24,1.6);
+  floatTxt(W/2,hitY-34,t('wall')+'  '+t('minus'),'#ff4d6a',24,1.6);
   floatTxt(clamp(bx,90,W-90),hitY-62,t('served')+monoStr(e.src),'#a8ffc8',18,2.4);
   if(tgt===e)tgt=null;
-  if(lives<=0)endGame();
+}
+function timeUp(){
+  if(state!=='play')return;
+  state='dying';stateT=0;banner={txt:t('timeUp'),sub:'',t:2.3};sfx.level();
 }
 function endGame(){
   if(state!=='play')return;
@@ -601,10 +653,10 @@ function drawHUD(){
   otext(t('score'),pad,8,11,'#cfe6ff');
   otext(String(score),pad,20,30,'#ffffff');
   ctx.textAlign='left';ctx.textBaseline='top';
-  for(let i=0;i<6;i++){ctx.font=`900 20px ${FONT}`;ctx.lineWidth=4;ctx.strokeStyle='rgba(8,20,40,.85)';ctx.strokeText('♥',pad+i*23,54);ctx.fillStyle=i<lives?'#ff4d6a':'rgba(255,255,255,.28)';ctx.fillText('♥',pad+i*23,54)}
+  drawClock(pad,54,20);
   const cx=W/2;
   otext(t('level')+' '+level,cx,8,13,'#cfe6ff','center');
-  const bw=Math.min(120,W*.28),prog=(kills%6)/6;
+  const bw=Math.min(120,W*.28),prog=lvGood/UP;
   ctx.fillStyle='rgba(8,20,40,.55)';rr(cx-bw/2,30,bw,8,4);ctx.fill();
   ctx.fillStyle='#ffd84a';rr(cx-bw/2,30,Math.max(8,bw*prog),8,4);ctx.fill();
   const mult=Math.min(5,1+Math.floor(streak/3));
@@ -673,6 +725,7 @@ function update(dt){
     if(T.cd>0){T.cd-=dt;if(T.cd<=0&&!T.m&&state==='play')reloadTower(i)}
   });
   if(state==='play'){
+    if(tickClock(dt)){timeUp();return}
     for(const e of enemies){
       if(e.dead)continue;
       e.t+=dt;e.hit=Math.max(0,e.hit-dt*5);
@@ -709,7 +762,7 @@ function frame(now){
 resize();
 setMute(muted);
 applyLang();renderHS($('#hsStart'));
-window.__g={state:()=>state,enemies:()=>enemies,towers:()=>towers,fire:fireTower,lives:()=>lives,kills:()=>kills,level:()=>level,valid,target,reasonText,monoStr};
+window.__g={get st(){return{state,score,level,maxLv,gclock,errs:{...errs}}},set(o){if('gclock'in o)gclock=o.gclock;if('level'in o)level=o.level},state:()=>state,enemies:()=>enemies,towers:()=>towers,fire:fireTower,lives:()=>lives,kills:()=>kills,level:()=>level,valid,target,reasonText,monoStr};
 requestAnimationFrame(frame);
 })();
 
