@@ -55,16 +55,16 @@ JOCS = {
          "desc": "Elige la torre cuyo monomio divide exactamente al enemigo, o la que lleva el factor que falta en el producto: las operaciones de monomios al revés, con pistas de error. Bilingüe VAL/CAS."}},
  "tetris-de-sumes": {
   "src": "tetris-de-sumes.src.html", "h1": "<title>tetris-de-sumes</title>", "arcade": True,
-  "ca": {"title": "Tetris de sumes: Sumes de dues xifres acabades en 5 i 0",
-         "desc": "Tetris en què, en completar una línia, cal resoldre una suma de dos nombres de dues xifres acabats en 0 o 5 per netejar-la. Amb pistes, nivells, teclat i tàctil. Bilingüe VAL/CAS."},
-  "es": {"title": "Tetris de sumas: Sumas de dos cifras acabadas en 5 y 0",
-         "desc": "Tetris en el que, al completar una línea, hay que resolver una suma de dos números de dos cifras acabados en 0 o 5 para limpiarla. Con pistas, niveles, teclado y táctil. Bilingüe VAL/CAS."}},
+  "ca": {"title": "Tetris de sumes: Partida de 4 minuts amb sumes per nivells",
+         "desc": "Tetris de 4 minuts en què, en completar una línia, cal resoldre una suma per netejar-la. Sis nivells de suma que s'adapten a l'alumne, de desenes rodones a centenes més dues xifres portant-ne, pistes i resum d'errades. Bilingüe VAL/CAS."},
+  "es": {"title": "Tetris de sumas: Partida de 4 minutos con sumas por niveles",
+         "desc": "Tetris de 4 minutos en el que, al completar una línea, hay que resolver una suma para limpiarla. Seis niveles de suma que se adaptan al alumno, de decenas redondas a centenas más dos cifras con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
  "defensa-de-sumes": {
   "src": "defensa-de-sumes.src.html", "h1": "<title>defensa-de-sumes</title>", "arcade": True,
-  "ca": {"title": "Defensa de sumes: Torres amb sumes de dues xifres acabades en 5 i 0",
-         "desc": "Defensa de torres amb dos escenaris (pirates o tenda de caramels): només la torre amb el resultat exacte de la suma destrueix l'enemic. Sumes de dues xifres acabades en 0 o 5, amb pistes. Bilingüe VAL/CAS."},
-  "es": {"title": "Defensa de sumas: Torres con sumas de dos cifras acabadas en 5 y 0",
-         "desc": "Defensa de torres con dos escenarios (piratas o tienda de golosinas): solo la torre con el resultado exacto de la suma destruye al enemigo. Sumas de dos cifras acabadas en 0 o 5, con pistas. Bilingüe VAL/CAS."}},
+  "ca": {"title": "Defensa de sumes: Aguanta 4 minuts amb sumes per nivells",
+         "desc": "Defensa de torres amb dos escenaris (pirates o tenda de caramels): aguanta 4 minuts disparant la torre amb el resultat exacte de la suma. Sis nivells que s'adapten a l'alumne, de desenes rodones a centenes portant-ne, pistes i resum d'errades. Bilingüe VAL/CAS."},
+  "es": {"title": "Defensa de sumas: Aguanta 4 minutos con sumas por niveles",
+         "desc": "Defensa de torres con dos escenarios (piratas o tienda de golosinas): aguanta 4 minutos disparando la torre con el resultado exacto de la suma. Seis niveles que se adaptan al alumno, de decenas redondas a centenas con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
  "triples-de-sumes": {
   "src": "triples-de-sumes.src.html", "h1": "<title>triples-de-sumes</title>", "arcade": True,
   "ca": {"title": "Triples de sumes: Bàsquet de càlcul mental per nivells",
@@ -73,10 +73,10 @@ JOCS = {
          "desc": "Partido de 4 cuartos de 1 minuto: elige el balón con el resultado correcto y anota el triple. Seis niveles que se adaptan al alumno, de decenas redondas a centenas más dos cifras con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
  "triples-de-restes": {
   "src": "triples-de-restes.src.html", "h1": "<title>triples-de-restes</title>", "arcade": True,
-  "ca": {"title": "Triples de restes: Bàsquet amb restes de dues xifres acabades en 5 i 0",
-         "desc": "Bàsquet de restes: tria la pilota amb el resultat correcte i anota el triple. Rellotge de tir, pistes si falles i mode «en flames». Restes de dues xifres acabades en 0 o 5. Bilingüe VAL/CAS."},
-  "es": {"title": "Triples de restas: Baloncesto con restas de dos cifras acabadas en 5 y 0",
-         "desc": "Baloncesto de restas: elige el balón con el resultado correcto y anota el triple. Reloj de tiro, pistas si fallas y modo «en llamas». Restas de dos cifras acabadas en 0 o 5. Bilingüe VAL/CAS."}},
+  "ca": {"title": "Triples de restes: Bàsquet de càlcul mental per nivells",
+         "desc": "Partit de 4 quarts d'1 minut: tria la pilota amb el resultat correcte de la resta i anota el triple. Sis nivells que s'adapten a l'alumne, de desenes rodones a centenes menys dues xifres portant-ne, pistes i resum d'errades. Bilingüe VAL/CAS."},
+  "es": {"title": "Triples de restas: Baloncesto de cálculo mental por niveles",
+         "desc": "Partido de 4 cuartos de 1 minuto: elige el balón con el resultado correcto de la resta y anota el triple. Seis niveles que se adaptan al alumno, de decenas redondas a centenas menos dos cifras con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
 }
 LOC = {"ca": {"home": "Tornar a la portada", "homeurl": "/", "locale": "ca_ES", "site": "Recursos de matemàtiques"},
        "es": {"home": "Volver a la portada", "homeurl": "/es/", "locale": "es_ES", "site": "Recursos de matemáticas"}}
