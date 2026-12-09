@@ -65,6 +65,12 @@ JOCS = {
          "desc": "Defensa de torres amb dos escenaris (pirates o tenda de caramels): aguanta 4 minuts disparant la torre amb el resultat exacte de la suma. Sis nivells que s'adapten a l'alumne, de desenes rodones a centenes portant-ne, pistes i resum d'errades. Bilingüe VAL/CAS."},
   "es": {"title": "Defensa de sumas: Aguanta 4 minutos con sumas por niveles",
          "desc": "Defensa de torres con dos escenarios (piratas o tienda de golosinas): aguanta 4 minutos disparando la torre con el resultado exacto de la suma. Seis niveles que se adaptan al alumno, de decenas redondas a centenas con llevadas, pistas y resumen de errores. Bilingüe VAL/CAS."}},
+ "defensa-de-sumes-contrarellotge": {
+  "src": "defensa-de-sumes-contrarellotge.src.html", "h1": "<title>defensa-de-sumes-contrarellotge</title>", "arcade": True,
+  "ca": {"title": "Defensa contrarellotge: Sumes per nivells on cada errada resta temps",
+         "desc": "Variant de Defensa de sumes: aguanta 4 minuts disparant la torre amb el resultat exacte de la suma, però cada tret equivocat encalla la torre i resta 3 segons del rellotge. Pirates o tenda de caramels, sis nivells que s'adapten, pistes i resum d'errades. Bilingüe VAL/CAS."},
+  "es": {"title": "Defensa contrarreloj: Sumas por niveles donde cada fallo resta tiempo",
+         "desc": "Variante de Defensa de sumas: aguanta 4 minutos disparando la torre con el resultado exacto de la suma, pero cada disparo fallado atasca la torre y resta 3 segundos del reloj. Piratas o tienda de golosinas, seis niveles que se adaptan, pistas y resumen de errores. Bilingüe VAL/CAS."}},
  "triples-de-sumes": {
   "src": "triples-de-sumes.src.html", "h1": "<title>triples-de-sumes</title>", "arcade": True,
   "ca": {"title": "Triples de sumes: Bàsquet de càlcul mental per nivells",

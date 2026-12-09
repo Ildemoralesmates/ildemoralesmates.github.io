@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c24">
+<title>Defensa contrarellotge: Sumes per nivells on cada errada resta temps</title>
+<style>
+:root{--cy:#35e6ff;--mg:#ff3fd0;--yl:#ffd84a;--gn:#4dff9a;--rd:#ff4d6a;--bg:#0a0c24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:none;background:rgba(6,8,30,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow:auto;padding:14px;touch-action:pan-y;z-index:20}
+.ov.on{display:flex}
+.panel{margin:auto;width:100%;max-width:720px;text-align:center;padding:10px}
+h1{margin:0 0 4px;font-size:clamp(30px,7vw,54px);letter-spacing:2px;line-height:1.05;text-transform:uppercase;background:linear-gradient(90deg,var(--cy),var(--mg),var(--yl));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(53,230,255,.45))}
+h2{margin:0 0 8px;font-size:clamp(26px,6vw,44px);letter-spacing:2px;color:var(--yl);text-shadow:0 0 18px rgba(255,216,74,.5)}
+.sub{margin:0 0 14px;color:#b9c3ff;font-size:clamp(14px,3.6vw,18px)}
+.how{margin:0 auto 14px;max-width:560px;font-size:clamp(12px,3.2vw,15px);color:#cfd6ff;line-height:1.5;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px}
+.how b{color:var(--cy)}
+.lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8d99e6;margin:10px 0 6px}
+input.nm{font:inherit;font-size:18px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;width:min(300px,90%);text-align:center;outline:none;-webkit-user-select:text;user-select:text}
+input.nm:focus{border-color:var(--cy);box-shadow:0 0 12px rgba(53,230,255,.4)}
+.btn{font:inherit;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:clamp(16px,4.4vw,22px);color:#0a0c24;background:linear-gradient(90deg,var(--cy),var(--gn));border:0;border-radius:14px;padding:14px 34px;margin:10px 6px 4px;cursor:pointer;box-shadow:0 0 22px rgba(53,230,255,.55),0 6px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s;animation:pulse 1.6s ease-in-out infinite}
+.btn:active{transform:translateY(4px);box-shadow:0 0 18px rgba(53,230,255,.5),0 2px 0 rgba(0,0,0,.35)}
+.btn.alt{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.3);font-size:clamp(13px,3.6vw,16px);padding:11px 22px;animation:none}
+@keyframes pulse{50%{transform:scale(1.04)}}
+table{margin:6px auto 0;border-collapse:collapse;width:min(460px,100%);font-size:clamp(12px,3.3vw,15px)}
+td,th{padding:5px 8px;text-align:left}
+th{color:#8d99e6;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.18)}
+td.r,th.r{text-align:right}
+tr.me td{color:var(--yl);font-weight:800;background:rgba(255,216,74,.1)}
+.big{font-size:clamp(46px,14vw,92px);font-weight:900;color:#fff;text-shadow:0 0 24px rgba(53,230,255,.7);line-height:1}
+.rec{color:var(--gn);font-weight:800;letter-spacing:2px;animation:pulse 1s infinite;margin:4px 0}
+.tb{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));display:flex;gap:8px;z-index:30}
+.tb button{font:inherit;font-size:18px;width:42px;height:42px;border-radius:12px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);cursor:pointer;padding:0}
+.tb button.lg{width:auto;padding:0 12px;font-size:13px;font-weight:800;letter-spacing:1px}
+.btn.alt.on{border-color:var(--cy);background:rgba(53,230,255,.25);box-shadow:0 0 14px rgba(53,230,255,.45)}
+#thRow{margin-bottom:4px}
+/* pista */
+#hint{position:fixed;display:none;z-index:9;text-align:left;font-size:clamp(13px,3.6vw,16px);line-height:1.5;color:#e4e9ff;background:rgba(14,16,50,.95);border:1px solid rgba(255,216,74,.6);border-radius:14px;padding:8px 12px;box-shadow:0 8px 28px rgba(0,0,0,.5);pointer-events:none}
+#hint.on{display:block;animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+#hint b{color:#4dff9a;font-size:1.15em}
+#hint .hh{color:#ffd84a;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:.8em;display:block;margin-bottom:2px}
+.tb a.hl{display:flex;align-items:center;justify-content:center;font:inherit;font-size:18px;width:42px;height:42px;border-radius:12px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);text-decoration:none}
+.tb button.lg.on{border-color:var(--cy);box-shadow:0 0 12px rgba(255,255,255,.25);background:rgba(255,255,255,.22)}
+.tb.inplay .nl{display:none}
+</style>
+<meta name="description" content="Variant de Defensa de sumes: aguanta 4 minuts disparant la torre amb el resultat exacte de la suma, però cada tret equivocat encalla la torre i resta 3 segons del rellotge. Pirates o tenda de caramels, sis nivells que s'adapten, pistes i resum d'errades. Bilingüe VAL/CAS.">
+<link rel="canonical" href="https://ildemoralesmates.github.io/defensa-de-sumes-contrarellotge/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/defensa-de-sumes-contrarellotge/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/defensa-de-sumes-contrarellotge/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/defensa-de-sumes-contrarellotge/">
+<meta name="author" content="Ilde Morales">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:site_name" content="Recursos de matemàtiques">
+<meta property="og:title" content="Defensa contrarellotge: Sumes per nivells on cada errada resta temps">
+<meta property="og:description" content="Variant de Defensa de sumes: aguanta 4 minuts disparant la torre amb el resultat exacte de la suma, però cada tret equivocat encalla la torre i resta 3 segons del rellotge. Pirates o tenda de caramels, sis nivells que s'adapten, pistes i resum d'errades. Bilingüe VAL/CAS.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/defensa-de-sumes-contrarellotge/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="tb" id="tb">
+  <a class="hl nl" href="/" title="Tornar a la portada" aria-label="Tornar a la portada">⌂</a><button id="bLangCa" class="lg nl" tabindex="-1" aria-label="Valencià">VAL</button><button id="bLangEs" class="lg nl" tabindex="-1" aria-label="Castellano">CAS</button>
+  <button id="bMute" tabindex="-1" aria-label="Sonido">🔊</button>
+  <button id="bPause" tabindex="-1" aria-label="Pausa" style="display:none">⏸</button>
+</div>
+
+<div id="hint" aria-live="polite"></div>
+
+<div class="ov on" id="ovStart"><div class="panel">
+  <h1 data-t="title">Defensa contrarellotge</h1>
+  <p class="sub" data-t="tag">Enfonsa els vaixells pirates amb el canó que du el resultat de la suma</p>
+  <div class="how" id="how">Els vaixells pirates porten una suma escrita a la vela i s’acosten al port. <b>Només el canó que té el resultat exacte</b> els enfonsa; si falles, el canó s’encalla un moment, el rellotge perd <b>3 segons</b> i et donem una <b>pista</b>.<br><b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparen cada canó<br><b>Tàctil:</b> toca el canó<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so<br><b>Aguanta 4 minuts</b>: cada vaixell que atraca al port et lleva un cor (i no es recuperen). Les sumes es fan més difícils quan encertes i més fàcils si et costa.</div>
+  <div class="lbl" data-t="theme">Escenari</div>
+  <div id="thRow"><button class="btn alt on" id="thPir" data-t="thPir">🏴‍☠️ Pirates</button><button class="btn alt" id="thShop" data-t="thShop">🍬 Tenda de caramels</button></div>
+  <div class="lbl" data-t="pname">Nom de jugador</div>
+  <input class="nm" id="nameIn" maxlength="22" autocomplete="off" autocapitalize="words" spellcheck="false" data-ph="other" placeholder="Escriu el teu nom">
+  <div><button class="btn" id="bPlay" data-t="play">Jugar!</button></div>
+  <div class="lbl" data-t="best">Millors partides</div>
+  <table id="hsStart"><tbody><tr><td style="text-align:center;color:#8d99e6">Encara no hi ha rècords. Sigues el primer!</td></tr></tbody></table>
+</div></div>
+
+<div class="ov" id="ovPause"><div class="panel">
+  <h2 data-t="paused">PAUSA</h2>
+  <div><button class="btn" id="bResume" data-t="resume"></button></div>
+  <div><button class="btn alt" id="bRestart1" data-t="restart"></button><button class="btn alt" id="bMenu1" data-t="menu"></button></div>
+</div></div>
+
+<div class="ov" id="ovOver"><div class="panel">
+  <h2 data-t="over"></h2>
+  <div class="sub" id="overWho"></div>
+  <div class="big" id="overScore">0</div>
+  <div class="rec" id="overRec" style="display:none"></div>
+  <div class="how" id="overErr" style="margin-top:10px"></div>
+  <table id="hsOver"></table>
+  <div><button class="btn" id="bAgain" data-t="again"></button></div>
+  <div><button class="btn alt" id="bMenu2" data-t="menu"></button></div>
+</div></div>
+
+<script>
+(()=>{
+'use strict';
+/* ================= textos ================= */
+const TX={
+es:{title:'Defensa contrarreloj',tag:'Cada fallo cuesta 3 segundos: dispara la torre con el resultado de la suma',
+ how:'Los monstruos traen una suma escrita y se acercan al castillo. <b>Solo la torre que tiene el resultado exacto</b> los destruye; si te equivocas, la torre se atasca un momento, el reloj pierde <b>3 segundos</b> y te damos una <b>pista</b>.<br><b>Teclado:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparan cada torre<br><b>Táctil:</b> toca la torre<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido<br><b>Aguanta 4 minutos</b>: cada monstruo que llega al castillo te quita un corazón (y no se recuperan). Las sumas se ponen más difíciles cuando aciertas y más fáciles si te cuesta.',
+ pname:'Nombre de jugador',other:'Escribe tu nombre',guest:'Invitado',play:'¡Jugar!',best:'Mejores partidas',player:'Jugador',
+ paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'El castillo ha caído',again:'Jugar otra vez',
+ newrec:'¡Nuevo récord!',score:'PUNTOS',level:'NIVEL',combo:'COMBO',pts:'Puntos',lv:'Nivel',
+ lvl:['Decenas redondas','Con un 5','Sin llevar','Llevando','Pasando de 100','Centenas'],
+ hint:'Pista',solution:'Solución',lvUp:'¡Nivel ',lvDown:'Más tranquilo: nivel ',win:'¡Lo has conseguido!',winSub:'Has aguantado los 4 minutos',bonus:'Bonus de corazones: +',jam:'¡Atascada!',leak:'¡Se ha colado!',
+ good:['¡Bien!','¡Crack!','¡Directo!','¡Limpio!','¡Eso es!'],late:'¡Bien, con ayuda!',
+ sumsOf:' monstruos',whoIs:'Jugador: ',empty:'Aún no hay récords. ¡Sé el primero!',
+ errTitle:'Dónde se ha equivocado: ',errs:{p:'olvidar la llevada',d:'las decenas',u:'las unidades',c:'las centenas'},noErr:'¡Ningún disparo fallado!',
+ pl:{c:'Centenas',d:'Decenas',u:'Unidades'},join:'Ahora júntalo todo:'},
+ca:{title:'Defensa contrarellotge',tag:'Cada errada costa 3 segons: dispara la torre amb el resultat de la suma',
+ how:'Els monstres porten una suma escrita i s’acosten al castell. <b>Només la torre que té el resultat exacte</b> els destrueix; si t’equivoques, la torre s’encalla un moment, el rellotge perd <b>3 segons</b> i et donem una <b>pista</b>.<br><b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparen cada torre<br><b>Tàctil:</b> toca la torre<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so<br><b>Aguanta 4 minuts</b>: cada monstre que arriba al castell et lleva un cor (i no es recuperen). Les sumes es fan més difícils quan encertes i més fàcils si et costa.',
+ pname:'Nom de jugador',other:'Escriu el teu nom',guest:'Convidat',play:'Jugar!',best:'Millors partides',player:'Jugador',
+ paused:'Pausa',resume:'Continuar',restart:'Reiniciar',menu:'Menú',over:'El castell ha caigut',again:'Jugar una altra vegada',
+ newrec:'Nou rècord!',score:'PUNTS',level:'NIVELL',combo:'COMBO',pts:'Punts',lv:'Nivell',
+ lvl:['Desenes rodones','Amb un 5','Sense portar-ne','Portant-ne','Passant de 100','Centenes'],
+ hint:'Pista',solution:'Solució',lvUp:'Nivell ',lvDown:'Més tranquil: nivell ',win:'Ho has aconseguit!',winSub:'Has aguantat els 4 minuts',bonus:'Bonus de cors: +',jam:'Encallada!',leak:'S’ha colat!',
+ good:['Bé!','Crack!','Directe!','Net!','Això és!'],late:'Bé, amb ajuda!',
+ sumsOf:' monstres',whoIs:'Jugador: ',empty:'Encara no hi ha rècords. Sigues el primer!',
+ errTitle:'On s’ha equivocat: ',errs:{p:'oblidar-se de portar-ne',d:'les desenes',u:'les unitats',c:'les centenes'},noErr:'Cap tret fallat!',
+ pl:{c:'Centenes',d:'Desenes',u:'Unitats'},join:'Ara ajunta-ho tot:'}
+};
+/* pista: suma per ordres (centenes, desenes, unitats) */
+function placeLines(a,b){
+  const out=[],P=[['c',100],['d',10],['u',1]];
+  for(const[k,m]of P){
+    const da=Math.floor(a/m)%10,db=Math.floor(b/m)%10;
+    if(da===0&&db===0)continue;
+    out.push({k,m,da,db,v:(da+db)*m});
+  }
+  return out;
+}
+function hintHTML(a,b,full){
+  const L=placeLines(a,b);
+  if(L.length===1){
+    const o=L[0];
+    return t('pl')[o.k]+': '+o.da+' + '+o.db+' = '+(full?(o.da+o.db)+' → <b>'+(a+b)+'</b>':'?');
+  }
+  let h=L.map(o=>t('pl')[o.k]+': '+o.da+' + '+o.db+' = '+(o.m>1?(o.da+o.db)+' → <b>'+o.v+'</b>':'<b>'+o.v+'</b>')).join('<br>');
+  if(full)h+='<br>'+t('join')+' '+L.map(o=>o.v).join(' + ')+' = <b>'+(a+b)+'</b>';
+  return h;
+}
+let lang = 'ca';
+const PAGE_TITLES = {"ca": "Defensa contrarellotge: Sumes per nivells on cada errada resta temps", "es": "Defensa contrarreloj: Sumas por niveles donde cada fallo resta tiempo"};
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+Object.assign(TX.es,{theme:'Escenario',thPir:'🏴‍☠️ Piratas',thShop:'🍬 Tienda de golosinas',unit:''});
+Object.assign(TX.ca,{theme:'Escenari',thPir:'🏴‍☠️ Pirates',thShop:'🍬 Tenda de caramels',unit:''});
+TX.es.pir={tag:'Hunde los barcos piratas con el cañón que lleva el resultado de la suma',
+ how:'Los barcos piratas llevan una suma escrita en la vela y se acercan al puerto. <b>Solo el cañón que tiene el resultado exacto</b> los hunde; si fallas, el cañón se atasca un momento, el reloj pierde <b>3 segundos</b> y te damos una <b>pista</b>.<br><b>Teclado:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparan cada cañón<br><b>Táctil:</b> toca el cañón<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido<br><b>Aguanta 4 minutos</b>: cada barco que atraca en el puerto te quita un corazón (y no se recuperan). Las sumas se ponen más difíciles cuando aciertas y más fáciles si te cuesta.',
+ over:'El puerto ha caído',leak:'¡Ha atracado!',jam:'¡Atascado!',sumsOf:' barcos',unit:''};
+TX.ca.pir={tag:'Enfonsa els vaixells pirates amb el canó que du el resultat de la suma',
+ how:'Els vaixells pirates porten una suma escrita a la vela i s’acosten al port. <b>Només el canó que té el resultat exacte</b> els enfonsa; si falles, el canó s’encalla un moment, el rellotge perd <b>3 segons</b> i et donem una <b>pista</b>.<br><b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) disparen cada canó<br><b>Tàctil:</b> toca el canó<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so<br><b>Aguanta 4 minuts</b>: cada vaixell que atraca al port et lleva un cor (i no es recuperen). Les sumes es fan més difícils quan encertes i més fàcils si et costa.',
+ over:'El port ha caigut',leak:'Ha atracat!',jam:'Encallat!',sumsOf:' vaixells',unit:''};
+TX.es.shop={tag:'Sirve cada pedido con el tarro que tiene el total exacto (en céntimos)',
+ how:'Los clientes llegan con un pedido de golosinas (en céntimos) y van hacia el mostrador. <b>Solo el tarro que tiene el total exacto</b> sirve el pedido; si te equivocas, el tarro se atasca un momento, el reloj pierde <b>3 segundos</b> y te damos una <b>pista</b>.<br><b>Teclado:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) abren cada tarro<br><b>Táctil:</b> toca el tarro<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> sonido<br><b>Aguanta 4 minutos</b>: cada cliente que llega al mostrador sin que lo sirvas se va enfadado y te quita un corazón (y no se recuperan). Las sumas se ponen más difíciles cuando aciertas y más fáciles si te cuesta.',
+ over:'La tienda ha cerrado',leak:'¡Se va sin comprar!',jam:'¡Atascado!',sumsOf:' clientes',unit:' cts'};
+TX.ca.shop={tag:'Serveix cada comanda amb el pot que té el total exacte (en cèntims)',
+ how:'Els clients arriben amb una comanda de caramels (en cèntims) i van cap al taulell. <b>Només el pot que té el total exacte</b> serveix la comanda; si t’equivoques, el pot s’encalla un moment, el rellotge perd <b>3 segons</b> i et donem una <b>pista</b>.<br><b>Teclat:</b> <b>1 · 2 · 3 · 4</b> (o A · S · D · F) obrin cada pot<br><b>Tàctil:</b> toca el pot<br><b>P</b> / <b>Esc</b> pausa · <b>M</b> so<br><b>Aguanta 4 minuts</b>: cada client que arriba al taulell sense que el servisques se’n va enfadat i et lleva un cor (i no es recuperen). Les sumes es fan més difícils quan encertes i més fàcils si et costa.',
+ over:'La tenda ha tancat',leak:'Se’n va sense comprar!',jam:'Encallat!',sumsOf:' clients',unit:' cts'};
+let theme=store.get('mono_theme_sumas','pir');if(theme!=='pir'&&theme!=='shop')theme='pir';
+const t=k=>{const o=TX[lang][theme];return o&&k in o?o[k]:TX[lang][k]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+/* ================= sumas ================= */
+/* Nivells (4t de Primària):
+   1 desenes rodones (40+30) · 2 amb un 5 (45+30) · 3 dues xifres sense portar-ne (23+45)
+   4 dues xifres portant-ne (38+47) · 5 passant de 100 (67+58) · 6 centenes + dues xifres (156+27) */
+const MAXLV=6;
+function genAB(lv){
+  let a,b,ua,ub;
+  switch(lv){
+    case 1:a=ri(1,9)*10;b=ri(1,9)*10;return a+b<=100?[a,b]:null;
+    case 2:a=ri(1,9)*10+5;b=ri(1,9)*10;return a+b<100?[a,b]:null;
+    case 3:ua=ri(1,8);ub=ri(1,9-ua);a=ri(1,8)*10+ua;b=ri(1,8)*10+ub;return a+b<100?[a,b]:null;
+    case 4:ua=ri(2,9);ub=ri(Math.max(1,10-ua),9);a=ri(1,7)*10+ua;b=ri(1,7)*10+ub;return a+b<100?[a,b]:null;
+    case 5:a=ri(41,98);b=ri(31,98);return a+b>100&&a%10&&b%10?[a,b]:null;
+    default:a=ri(101,899);b=ri(12,98);return a+b<1000&&a%100>=10&&b%10?[a,b]:null;
+  }
+}
+function genSum(lv,prev,n){
+  const N=n||3;
+  let ab=null,tries=0;
+  while(++tries<400){
+    ab=genAB(lv);
+    if(ab&&!(prev&&prev.a===ab[0]&&prev.b===ab[1]))break;
+    ab=null;
+  }
+  if(!ab)ab=[[40,30],[45,30],[23,45],[38,47],[67,58],[156,27]][lv-1];
+  let[a,b]=ab;
+  if(Math.random()<.5)[a,b]=[b,a];
+  const r=a+b,ua=a%10,ub=b%10,uCarry=ua+ub>=10;
+  const tCarry=Math.floor(a/10)%10+Math.floor(b/10)%10+(uCarry?1:0)>=10;
+  /* distractors amb el tipus d'error que representen:
+     p = oblidar-se de portar-ne · d = desenes · u = unitats · c = centenes */
+  const cand=[];
+  if(lv===1)cand.push({v:r+10,k:'d'},{v:r-10,k:'d'},{v:r+20,k:'d'},{v:r-20,k:'d'});
+  else if(lv===2)cand.push({v:r+10,k:'d'},{v:r-10,k:'d'},{v:r-5,k:'u'},{v:r+5,k:'u'});
+  else{
+    cand.push({v:r+10,k:'d'},{v:r-10,k:'d'},{v:r+1,k:'u'},{v:r-1,k:'u'});
+    if(lv===6)cand.push({v:r+100,k:'c'},{v:r-100,k:'c'});
+  }
+  const carry=[];
+  if(uCarry)carry.push({v:r-10,k:'p'});
+  if(lv===6&&tCarry)carry.push({v:r-100,k:'p'});
+  const set=[{v:r,k:'ok'}],has=v=>set.some(o=>o.v===v);
+  if(carry.length&&Math.random()<.8){const c=carry[ri(0,carry.length-1)];set.push(c)}
+  let guard=0;
+  while(set.length<N&&guard++<100){
+    const c=cand[ri(0,cand.length-1)];
+    if(c.v>0&&!has(c.v))set.push(c);
+  }
+  while(set.length<N){const v=r+10*set.length+1;if(!has(v))set.push({v,k:'d'})}
+  // si -10 és "portar-ne" en aquest cas, l'etiqueta és p
+  set.forEach(o=>{if(uCarry&&o.v===r-10)o.k='p'});
+  const opts=set.sort((x,y)=>x.v-y.v);
+  return{a,b,r,opts:opts.map(o=>o.v),kinds:opts.map(o=>o.k)};
+}
+
+/* ================= audio ================= */
+let AC=null,muted=store.get('mono_muted',false);
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type,v,f2,delay){
+  const a=ac();if(!a||muted)return;const t0=a.currentTime+(delay||0);
+  const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';
+  o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  g.gain.setValueAtTime(v||.1,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.03);
+}
+const sfx={
+  move(){tone(300,.04,'square',.025)},
+  rot(){tone(480,.06,'square',.04,620)},
+  lock(){tone(140,.09,'triangle',.12,90)},
+  drop(){tone(220,.12,'sawtooth',.06,70)},
+  line(){[523,784].forEach((f,i)=>tone(f,.14,'triangle',.1,f*1.02,i*.08))},
+  hit(s){const f=440*Math.pow(1.0595,Math.min(s,10)*2);tone(f,.18,'triangle',.14,f*2);tone(f*1.5,.3,'sine',.08,f*3,.05)},
+  clear(){[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.1,f*1.01,i*.06))},
+  wrong(){tone(170,.32,'sawtooth',.11,60)},
+  level(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.11,f*1.01,i*.09))},
+  life(){[660,880].forEach((f,i)=>tone(f,.16,'sine',.1,f,i*.08))},
+  over(){[392,330,262,196].forEach((f,i)=>tone(f,.3,'sawtooth',.09,f*.9,i*.16))}
+};
+
+sfx.shoot=()=>tone(900,.12,'square',.05,260);
+sfx.miss=()=>tone(110,.45,'sawtooth',.14,35);
+
+/* ================= estado ================= */
+const cv=$('#c'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,HUDH=62,er=26,towerH=110,towerTop=0,wallY=0,tw=120;
+let state='start',stateT=0,player='',overLock=0,last=performance.now(),time=0;
+let enemies=[],towers=[],proj=[],parts=[],floaters=[],target=null,lastQ=null;
+const GAME=240,UP=4,DOWN=2,PENALTY=3;   // aguanta 4 min; cada tret equivocat resta 3 s; +1 nivell cada 4 nets, −1 amb 2 fallades seguides
+let score=0,hearts=5,streak=0,kills=0,level=1,maxLv=1,lvGood=0,badRun=0,spawnT=0,shakeT=0,hintT=0,lastHint=null;
+let gclock=GAME,gTick=99,won=false,errs={p:0,d:0,u:0,c:0};
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const mins=()=>Math.floor((GAME-gclock)/60);
+const mult=()=>Math.min(5,1+Math.floor(streak/3));
+const lvName=()=>t('lvl')[Math.min(level,MAXLV)-1];
+const tx=i=>W*(i+.5)/4;
+const HUES=[155,200,280,330,35];
+
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  er=Math.max(18,Math.min(34,Math.min(W*.06,H*.055)));
+  towerH=Math.max(84,Math.min(150,H*.2));towerTop=H-towerH-6;wallY=towerTop-16;
+  tw=Math.min(W/4-10,150);
+  const hw=Math.min(W-16,460),hl=$('#hint');hl.style.width=hw+'px';hl.style.left=Math.round((W-hw)/2)+'px';hl.style.top=(HUDH+6)+'px';
+}
+addEventListener('resize',resize);
+
+/* ================= enemigos y torres ================= */
+function bw(){const fs=Math.max(15,er*.72);return ((3+t('unit').length)*2+3)*fs*.64+18}
+function spawnEnemy(){
+  const q=genSum(level,lastQ,4);lastQ=q;
+  const m=bw()/2+6;
+  enemies.push({x:m+Math.random()*(W-2*m),y:HUDH+er*2.6,a:q.a,b:q.b,r:q.r,opts:q.opts,kinds:q.kinds,wrongs:0,dying:false,ph:Math.random()*6,hue:HUES[ri(0,HUES.length-1)]});
+  if(!target)retarget();
+}
+function retarget(){
+  hideHint();
+  let f=null;for(const e of enemies)if(!e.dying&&(!f||e.y>f.y))f=e;
+  target=f;
+  for(const T of towers){T.jam=0;T.glow=false}
+  if(!f)return;
+  const nums=f.opts.map((v,i)=>({v,k:f.kinds[i]}));
+  for(let i=nums.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nums[i],nums[j]]=[nums[j],nums[i]]}
+  towers.forEach((T,i)=>{T.n=nums[i].v;T.k=nums[i].k;T.flip=.35});
+}
+function newTowers(){towers=[0,1,2,3].map(()=>({n:0,jam:0,cd:0,recoil:0,flip:0,glow:false}))}
+
+/* ================= pistas ================= */
+const hintEl=$('#hint');
+function hideHint(){hintEl.classList.remove('on');hintT=0;lastHint=null}
+function showHint(e,full){
+  lastHint={e,full};
+  hintEl.innerHTML='<span class="hh">'+(full?t('solution'):t('hint'))+' · '+e.a+t('unit')+' + '+e.b+t('unit')+'</span>'+hintHTML(e.a,e.b,full);
+  hintEl.classList.add('on');hintT=9;
+}
+
+/* ================= disparo ================= */
+const muzzleY=()=>towerTop-(theme==='pir'?towerH*.28:4);
+function fire(i){
+  if(state!=='play'||!target||target.dying)return;
+  const T=towers[i];if(!T||T.jam>0||T.cd>0)return;
+  const ok=T.n===target.r;
+  T.cd=.3;T.recoil=.18;
+  if(ok)target.dying=true;
+  proj.push({i,e:target,t:0,ok,x0:tx(i),y0:muzzleY()});
+  sfx.shoot();
+}
+function burst(x,y,hue,n,sp){for(let k=0;k<n;k++){const a=Math.random()*6.283,v=(.3+Math.random())*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,t:0,life:.5+Math.random()*.4,hue:hue==='rand'?ri(0,360):hue,s:2+Math.random()*3})}}
+function pop(s,col,x,y){floaters.push({s,col,x,y,t:0})}
+function resolve(p){
+  const e=p.e;
+  if(!enemies.includes(e))return;
+  if(p.ok){
+    enemies.splice(enemies.indexOf(e),1);
+    burst(e.x,e.y,theme==='shop'?'rand':200,26,260);
+    const first=e.wrongs===0;
+    let pts;
+    if(first){pts=100*mult();streak++;sfx.hit(streak);
+      const g=t('good');pop(g[ri(0,g.length-1)],'#ffd84a',e.x,e.y-er*2)}
+    else{pts=e.wrongs===1?50:25;sfx.hit(0);pop(t('late'),'#35e6ff',e.x,e.y-er*2)}
+    score+=pts;pop('+'+pts+(first&&mult()>1?' ×'+mult():''),'#4dff9a',e.x,e.y);
+    kills++;
+    adapt(e.wrongs===0?'clean':e.wrongs===1?'help':'fail');
+    retarget();
+  }else{
+    const T=towers[p.i];T.jam=1.4;streak=0;e.wrongs++;sfx.wrong();
+    if(errs[T.k]!==undefined)errs[T.k]++;
+    burst(e.x,e.y,0,10,120);pop('✗','#ff4d6a',e.x,e.y-er*3.2);
+    pop(t('jam'),'#ff4d6a',tx(p.i),towerTop-20);
+    gclock=Math.max(.5,gclock-PENALTY);pop('−'+PENALTY+' s','#ff4d6a',tx(p.i),towerTop-46);
+    if(e.wrongs===1)showHint(e,false);
+    else{showHint(e,true);towers.forEach(X=>{X.glow=(X.n===e.r)})}
+  }
+}
+function leak(e){
+  enemies.splice(enemies.indexOf(e),1);
+  hearts--;streak=0;shakeT=.35;sfx.miss();adapt('fail');
+  pop('♥ −1','#ff4d6a',e.x,wallY-er);pop(t('leak'),'#ff4d6a',W/2,H*.4);
+  retarget();
+  if(hearts<=0)gameOver();
+}
+
+/* nivell adaptatiu: puja amb encerts nets, baixa si en falla dues seguides */
+function adapt(res){
+  if(res==='clean'){badRun=0;lvGood++;
+    if(lvGood>=UP&&level<MAXLV){level++;lvGood=0;maxLv=Math.max(maxLv,level);sfx.level();pop(t('lvUp')+level+'! '+lvName(),'#ffd84a',W/2,H*.3)}}
+  else if(res==='help'){badRun=0}
+  else{badRun++;
+    if(badRun>=DOWN&&level>1){level--;lvGood=0;badRun=0;pop(t('lvDown')+level,'#8fd3ff',W/2,H*.3)}}
+}
+/* ================= clasificación ================= */
+const HSK='jocs_defensa-de-sumes-contrarellotge_hs';   // clau nova: els rècords de la versió sense límit no són comparables
+function loadHS(){return store.get(HSK,[])}
+function renderHS(el,hl){
+  const hs=loadHS();
+  if(!hs.length){el.innerHTML='<tr><td style="text-align:center;color:#8d99e6">'+t('empty')+'</td></tr>';return}
+  let h='<tr><th>#</th><th>'+t('player')+'</th><th class="r">'+t('pts')+'</th><th class="r">'+t('lv')+'</th></tr>';
+  hs.slice(0,8).forEach((e,i)=>{h+='<tr'+(e.id===hl?' class="me"':'')+'><td>'+(i+1)+'</td><td>'+esc(e.n)+'</td><td class="r">'+e.s+'</td><td class="r">'+e.l+'</td></tr>'});
+  el.innerHTML=h;
+}
+
+/* ================= pantallas ================= */
+const ovS=$('#ovStart'),ovP=$('#ovPause'),ovO=$('#ovOver'),bPause=$('#bPause');
+function show(s){
+  state=s;stateT=0;
+  $('#tb').classList.toggle('inplay',s==='play');
+  ovS.classList.toggle('on',s==='start');ovP.classList.toggle('on',s==='pause');ovO.classList.toggle('on',s==='over');
+  bPause.style.display=(s==='play'||s==='pause')?'':'none';
+  if(s!=='play'&&s!=='pause')hideHint();
+  if(s==='start')renderHS($('#hsStart'));
+}
+function resetGame(){
+  enemies=[];proj=[];parts=[];floaters=[];target=null;lastQ=null;
+  score=0;hearts=5;streak=0;kills=0;level=1;maxLv=1;lvGood=0;badRun=0;spawnT=.5;shakeT=0;
+  gclock=GAME;gTick=99;won=false;errs={p:0,d:0,u:0,c:0};
+  newTowers();hideHint();
+}
+function startGame(){
+  ac();
+  const typed=$('#nameIn').value.trim();
+  player=typed||t('guest');store.set('mono_name',typed);
+  resetGame();show('play');last=performance.now();
+}
+function gameOver(){
+  if(state==='over')return;
+  let bonusTxt='';
+  if(won){const b=hearts*100;score+=b;bonusTxt=t('bonus')+b;sfx.level()}else sfx.over();
+  $('#ovOver h2').textContent=won?t('win'):t('over');
+  const hs=loadHS();let id=null,rec=false;
+  if(score>0){
+    id=Date.now()+'-'+Math.random().toString(36).slice(2,6);
+    rec=hs.length===0||score>hs[0].s;
+    hs.push({id,n:player,s:score,l:maxLv});hs.sort((a,b)=>b.s-a.s);store.set(HSK,hs.slice(0,10));
+  }
+  $('#overWho').innerHTML=(won?'<b style="color:#4dff9a">'+t('winSub')+'</b><br>':'')+esc(t('whoIs')+player)+' · '+kills+t('sumsOf')+(bonusTxt?'<br>'+bonusTxt:'');
+  const ek=Object.keys(errs).filter(k=>errs[k]>0).sort((x,y)=>errs[y]-errs[x]);
+  $('#overErr').innerHTML=ek.length?t('errTitle')+ek.map(k=>t('errs')[k]+' <b>×'+errs[k]+'</b>').join(', '):t('noErr');
+  $('#overScore').textContent=score;
+  const r=$('#overRec');r.style.display=rec?'':'none';r.textContent=t('newrec');
+  renderHS($('#hsOver'),id);
+  show('over');overLock=.7;
+}
+function togglePause(){
+  if(state==='play')show('pause');
+  else if(state==='pause'){show('play');last=performance.now()}
+}
+$('#nameIn').value=store.get('mono_name','');
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+  $('#how').innerHTML=t('how');
+  $('#bLangCa').classList.toggle('on',lang==='ca');$('#bLangEs').classList.toggle('on',lang==='es');
+  if(PAGE_TITLES)document.title=PAGE_TITLES[lang];
+  if(state==='start')renderHS($('#hsStart'));
+  if(lastHint&&enemies.includes(lastHint.e))showHint(lastHint.e,lastHint.full);
+}
+function setLang(l){lang=l;try { history.replaceState(null, '', l === 'es' ? '/es/defensa-de-sumes-contrarellotge/' : '/defensa-de-sumes-contrarellotge/' + location.search); } catch(e) {}applyLang()}
+$('#bLangCa').onclick=e=>{setLang('ca');e.currentTarget.blur()};
+$('#bLangEs').onclick=e=>{setLang('es');e.currentTarget.blur()};
+function setMute(m){muted=m;store.set('mono_muted',m);$('#bMute').textContent=m?'🔇':'🔊'}
+$('#bMute').onclick=e=>{setMute(!muted);e.currentTarget.blur()};
+$('#bPause').onclick=e=>{togglePause();e.currentTarget.blur()};
+function setTheme(th){theme=th;store.set('mono_theme_sumas',th);$('#thPir').classList.toggle('on',th==='pir');$('#thShop').classList.toggle('on',th==='shop');applyLang()}
+$('#thPir').onclick=e=>{setTheme('pir');e.currentTarget.blur()};
+$('#thShop').onclick=e=>{setTheme('shop');e.currentTarget.blur()};
+$('#bPlay').onclick=startGame;
+$('#bResume').onclick=togglePause;
+$('#bRestart1').onclick=startGame;
+$('#bMenu1').onclick=()=>show('start');
+$('#bAgain').onclick=startGame;
+$('#bMenu2').onclick=()=>show('start');
+
+/* ================= entrada ================= */
+addEventListener('keydown',e=>{
+  const k=e.key,inInput=e.target&&e.target.tagName==='INPUT';
+  if(k==='m'||k==='M'){if(!inInput){setMute(!muted);return}}
+  if(state==='start'){if(k==='Enter'||(k===' '&&!inInput)){e.preventDefault();startGame()}return}
+  if(state==='play'){
+    if(k==='p'||k==='P'||k==='Escape'){togglePause();return}
+    const i='1234'.indexOf(k);const j='asdfASDF'.indexOf(k);
+    if(i>=0)fire(i);else if(j>=0)fire(j%4);
+    return;
+  }
+  if(state==='pause'){
+    if(k==='p'||k==='P'||k==='Escape'||k==='Enter'||k===' '){e.preventDefault();togglePause()}
+    else if(k==='r'||k==='R')startGame();
+    return;
+  }
+  if(state==='over'){
+    if(overLock>0)return;
+    if(k==='Enter'||k===' '||k==='r'||k==='R'){e.preventDefault();startGame()}
+  }
+});
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play')return;
+  e.preventDefault();ac();
+  if(e.clientY<wallY-er)return;
+  fire(Math.max(0,Math.min(3,Math.floor(e.clientX/(W/4)))));
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause()});
+addEventListener('blur',()=>{if(state==='play')togglePause()});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ================= bucle ================= */
+function update(dt){
+  time+=dt;
+  if(shakeT>0)shakeT-=dt;
+  if(hintT>0){hintT-=dt;if(hintT<=0&&!(target&&target.wrongs>=2))hintEl.classList.remove('on')}
+  for(const T of towers){if(T.jam>0)T.jam-=dt;if(T.cd>0)T.cd-=dt;if(T.recoil>0)T.recoil-=dt;if(T.flip>0)T.flip-=dt}
+  gclock-=dt;
+  {const gs=Math.ceil(gclock);if(gclock<10.05&&gs<gTick&&gs>0){gTick=gs;tone(900,.05,'square',.04)}}
+  if(gclock<=0){gclock=0;won=true;gameOver();return}
+  // la velocitat puja amb el temps i baixa amb sumes més llargues (més temps per pensar)
+  const v=H*(.032+.004*mins())*(1-.05*(level-1));
+  for(const e of enemies.slice()){
+    e.ph+=dt*6;
+    if(e.dying)continue;
+    e.y+=v*dt;
+    if(e.y>=wallY-er*.4){leak(e);if(state!=='play')return}
+  }
+  if(target&&hintEl.classList.contains('on')){const hh=hintEl.offsetHeight,thr=HUDH+6+hh+er*3.4;hintEl.style.top=(target.y<thr?Math.max(HUDH+6,wallY-hh-10):HUDH+6)+'px'}
+  spawnT-=dt;
+  if(spawnT<=0){
+    const free=!enemies.some(e=>e.y<HUDH+er*5.5);
+    if(enemies.length<6&&free){spawnEnemy();spawnT=Math.max(4,7.5-.7*mins())+.4*(level-1)}else spawnT=.3;
+  }
+  for(const p of proj.slice()){
+    p.t+=dt;
+    if(p.t>=.26){proj.splice(proj.indexOf(p),1);resolve(p);if(state!=='play')return}
+  }
+  for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=420*dt}
+  parts=parts.filter(q=>q.t<q.life);
+  for(const f of floaters)f.t+=dt;
+  floaters=floaters.filter(f=>f.t<1.4);
+}
+
+/* ================= dibujo ================= */
+function txt(s,x,y,size,col,al,wt){ctx.font=(wt||800)+' '+size+'px "Trebuchet MS","Segoe UI",system-ui,sans-serif';ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.textBaseline='middle';ctx.fillText(s,x,y)}
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function drawEnemy(e){
+  const wob=Math.sin(e.ph)*er*.06,x=e.x,y=e.y+wob,u=t('unit');
+  const fs=Math.max(15,er*.72),s=e.a+u+' + '+e.b+u;
+  ctx.font='900 '+fs+'px "Trebuchet MS","Segoe UI",system-ui,sans-serif';
+  const w=ctx.measureText(s).width+18,h=fs*1.45,by=y-er*1.15-h,isT=(e===target);
+  if(theme==='pir'){
+    ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.ellipse(x,y+er*1.0,er*1.6,er*.26,0,0,6.283);ctx.fill();
+    ctx.strokeStyle='#4a2c12';ctx.lineWidth=Math.max(3,er*.14);ctx.beginPath();ctx.moveTo(x,y+er*.3);ctx.lineTo(x,by-er*.45);ctx.stroke();
+    ctx.fillStyle='#14163a';ctx.beginPath();ctx.moveTo(x,by-er*.5);ctx.lineTo(x+er*.8,by-er*.3);ctx.lineTo(x,by-er*.1);ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.25)';rr(x-w/2+2,by+3,w,h,6);ctx.fill();
+    ctx.fillStyle=isT?'#fff3b0':'#fff6dc';rr(x-w/2,by,w,h,6);ctx.fill();
+    ctx.strokeStyle=isT?'#ffd84a':'rgba(74,44,18,.7)';ctx.lineWidth=isT?3:2;ctx.stroke();
+    txt(s,x,by+h/2+1,fs,'#14163a','center',900);
+    const hg=ctx.createLinearGradient(0,y,0,y+er);hg.addColorStop(0,'#9a6330');hg.addColorStop(1,'#5a3414');
+    ctx.fillStyle=hg;ctx.beginPath();ctx.moveTo(x-er*1.4,y+er*.15);ctx.lineTo(x+er*1.4,y+er*.15);ctx.lineTo(x+er*.95,y+er*.98);ctx.lineTo(x-er*.95,y+er*.98);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-er*1.2,y+er*.42);ctx.lineTo(x+er*1.2,y+er*.42);ctx.moveTo(x-er*1.05,y+er*.7);ctx.lineTo(x+er*1.05,y+er*.7);ctx.stroke();
+    ctx.fillStyle='#ffd84a';for(const k of [-.6,0,.6]){ctx.beginPath();ctx.arc(x+k*er,y+er*.3,er*.08,0,6.283);ctx.fill()}
+  }else{
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+er*1.05,er*.9,er*.25,0,0,6.283);ctx.fill();
+    const fo=Math.sin(e.ph)*er*.18;
+    ctx.fillStyle='hsl('+e.hue+',55%,38%)';
+    ctx.beginPath();ctx.ellipse(x-er*.45,y+er*.95+fo*.3,er*.3,er*.2,0,0,6.283);ctx.ellipse(x+er*.45,y+er*.95-fo*.3,er*.3,er*.2,0,0,6.283);ctx.fill();
+    const g=ctx.createRadialGradient(x-er*.3,y-er*.3,er*.1,x,y,er*1.1);
+    g.addColorStop(0,'hsl(28,80%,86%)');g.addColorStop(1,'hsl(22,60%,66%)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,er,0,6.283);ctx.fill();
+    ctx.fillStyle='hsl('+e.hue+',80%,55%)';ctx.beginPath();ctx.arc(x,y-er*.5,er*.88,Math.PI,0);ctx.fill();
+    rr(x-er*1.0,y-er*.58,er*2.0,er*.22,5);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-er*.34,y-er*.05,er*.24,0,6.283);ctx.arc(x+er*.34,y-er*.05,er*.24,0,6.283);ctx.fill();
+    ctx.fillStyle='#14163a';ctx.beginPath();ctx.arc(x-er*.3,y,er*.12,0,6.283);ctx.arc(x+er*.3,y,er*.12,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(255,90,120,.35)';ctx.beginPath();ctx.arc(x-er*.62,y+er*.3,er*.15,0,6.283);ctx.arc(x+er*.62,y+er*.3,er*.15,0,6.283);ctx.fill();
+    ctx.strokeStyle='#14163a';ctx.lineWidth=Math.max(2,er*.08);ctx.beginPath();ctx.arc(x,y+er*.35,er*.28,.15*Math.PI,.85*Math.PI);ctx.stroke();
+    ctx.fillStyle='rgba(0,0,0,.25)';rr(x-w/2+2,by+3,w,h,12);ctx.fill();
+    ctx.fillStyle=isT?'#fff7c2':'#fff';rr(x-w/2,by,w,h,12);ctx.fill();
+    ctx.beginPath();ctx.moveTo(x-er*.25,by+h-1);ctx.lineTo(x+er*.25,by+h-1);ctx.lineTo(x,by+h+er*.35);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=isT?'#ffd84a':'rgba(10,12,36,.5)';ctx.lineWidth=isT?3:2;rr(x-w/2,by,w,h,12);ctx.stroke();
+    txt(s,x,by+h/2+1,fs,'#14163a','center',900);
+  }
+  if(isT&&!e.dying){
+    const k=1+Math.sin(time*6)*.06,R=er*1.6*k;
+    ctx.strokeStyle='rgba(255,216,74,.95)';ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.arc(x,y,R,time,time+6.283);ctx.stroke();ctx.setLineDash([]);
+  }
+}
+function drawTower(i){
+  const T=towers[i],cx=tx(i),top=towerTop,hh=towerH,w=tw,jam=T.jam>0,u=t('unit');
+  const rec=T.recoil>0?T.recoil*10:0;
+  const sh=jam?Math.sin(time*50)*2.5:0;
+  ctx.save();ctx.translate(sh,rec);
+  if(T.glow){ctx.shadowColor='#ffd84a';ctx.shadowBlur=26}
+  if(theme==='pir'){
+    const g=ctx.createLinearGradient(0,top,0,top+hh);
+    g.addColorStop(0,jam?'#7a7f99':'#9a6330');g.addColorStop(1,jam?'#42465a':'#4a2c12');
+    ctx.fillStyle=g;rr(cx-w/2,top+hh*.14,w,hh*.86+8,10);ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.fillStyle=jam?'#555':'#23243a';rr(cx-w*.09,top-hh*.28,w*.18,hh*.46,6);ctx.fill();
+    ctx.fillStyle=jam?'#666':'#3b3d5c';rr(cx-w*.13,top-hh*.3,w*.26,hh*.09,4);ctx.fill();
+    ctx.fillStyle=jam?'#555':'#23243a';ctx.beginPath();ctx.arc(cx,top+hh*.14,w*.12,0,6.283);ctx.fill();
+  }else{
+    ctx.fillStyle=jam?'rgba(190,195,215,.4)':'rgba(255,255,255,.2)';rr(cx-w/2,top+hh*.12,w,hh*.88+8,16);ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.strokeStyle=jam?'rgba(200,200,215,.8)':'rgba(255,255,255,.7)';ctx.lineWidth=3;ctx.stroke();
+    for(let k=0;k<16;k++){
+      const px=cx-w*.4+((k*37+i*23)%80)/80*w*.8,py=top+hh*.22+((k*53+i*17)%70)/70*hh*.7;
+      ctx.fillStyle=jam?'#9a9db0':'hsl('+((k*47+i*70)%360)+',85%,62%)';ctx.beginPath();ctx.arc(px,py,Math.max(5,w*.07),0,6.283);ctx.fill();
+    }
+    ctx.fillStyle=jam?'#8a8d9e':'#ffd84a';rr(cx-w*.36,top-hh*.01,w*.72,hh*.15,6);ctx.fill();
+    ctx.fillStyle=jam?'#666':'#ff7aa8';ctx.beginPath();ctx.arc(cx,top-hh*.04,w*.07,0,6.283);ctx.fill();
+  }
+  const ph=hh*.5,py=top+hh*.3;
+  ctx.fillStyle=jam?'#c9ccd8':(T.glow?'#fff2a8':(theme==='shop'?'#fff0f6':'#fff3d6'));rr(cx-w*.42,py,w*.84,ph,10);ctx.fill();
+  ctx.strokeStyle=T.glow?'#ffd84a':'rgba(10,12,36,.55)';ctx.lineWidth=T.glow?4:2;ctx.stroke();
+  const flip=T.flip>0?Math.abs(Math.cos(T.flip/.35*Math.PI/2)):1;
+  const label=String(T.n)+u;
+  ctx.save();ctx.translate(cx,py+ph/2+1);ctx.scale(1,Math.max(.1,flip));
+  txt(label,0,0,Math.min(w*.36,ph*.78,w*.74/(label.length*.62)),jam?'#6b6f85':'#14163a','center',900);
+  ctx.restore();
+  if(jam)txt('✗',cx+w*.34,py+ph*.2,Math.max(16,w*.16),'#ff4d6a','center',900);
+  txt(String(i+1),cx,top+hh-hh*.1,Math.max(12,Math.min(18,w*.12)),'rgba(255,255,255,.85)','center',900);
+  ctx.restore();
+}
+function drawSky(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  if(theme==='pir'){g.addColorStop(0,'#0a2a4d');g.addColorStop(.6,'#0d5c89');g.addColorStop(1,'#117d9c')}
+  else{g.addColorStop(0,'#3b1b57');g.addColorStop(.6,'#8a2f86');g.addColorStop(1,'#d94a8f')}
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(theme==='pir'){
+    ctx.strokeStyle='rgba(255,255,255,.09)';ctx.lineWidth=2;
+    for(let k=0;k<7;k++){const y0=HUDH+(wallY-HUDH)*(k+.6)/7;ctx.beginPath();for(let x=0;x<=W;x+=14){const y=y0+Math.sin(x/38+time*1.3+k*1.7)*4;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+  }else{
+    ctx.fillStyle='rgba(255,255,255,.06)';
+    for(let r=0;r<12;r++)for(let c=0;c<20;c++){const x=c*70+(r%2)*35,y=HUDH+r*70;if(y<wallY)ctx.beginPath(),ctx.arc(x,y,9,0,6.283),ctx.fill()}
+  }
+}
+function drawFloor(){
+  if(theme==='pir'){
+    ctx.fillStyle='#6b4423';ctx.fillRect(0,wallY+10,W,H-wallY);
+    ctx.strokeStyle='rgba(30,16,6,.55)';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<W;x+=34){ctx.moveTo(x,wallY+10);ctx.lineTo(x,H)}ctx.stroke();
+    ctx.strokeStyle='rgba(255,220,130,.7)';
+  }else{
+    ctx.fillStyle='#f6dcaa';ctx.fillRect(0,wallY+10,W,H-wallY);
+    ctx.fillStyle='#e8bc7a';const sq=30;for(let y=wallY+10,r=0;y<H;y+=sq,r++)for(let x=(r%2)*sq,c=0;x<W;x+=sq*2)ctx.fillRect(x,y,sq,sq);
+    ctx.strokeStyle='rgba(255,255,255,.8)';
+  }
+  ctx.lineWidth=3;ctx.setLineDash([14,10]);ctx.beginPath();ctx.moveTo(0,wallY);ctx.lineTo(W,wallY);ctx.stroke();ctx.setLineDash([]);
+}
+function heartsRow(x,y,size){
+  const gap=size*1.15;
+  for(let i=0;i<5;i++)txt('♥',x+gap*i+gap/2,y,size,i<hearts?'#ff4d6a':'rgba(255,255,255,.18)','center',900);
+  return gap*5;
+}
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  drawSky();
+  const sh=shakeT>0?(Math.random()-.5)*8*Math.min(1,shakeT*3):0;
+  ctx.save();ctx.translate(sh,sh*.5);
+  // suelo y muralla
+  drawFloor();
+  const list=enemies.slice().sort((a,b)=>a.y-b.y);
+  for(const e of list)drawEnemy(e);
+  for(let i=0;i<4;i++)drawTower(i);
+  // proyectiles
+  for(const p of proj){
+    const k=p.t/.26,x=p.x0+(p.e.x-p.x0)*k,y=p.y0+(p.e.y-p.y0)*k;
+    const col=theme==='shop'?'hsl('+(p.i*80+20)+',90%,62%)':'#1b1d2e';
+    ctx.shadowColor=theme==='pir'?'#cfe8ff':col;ctx.shadowBlur=16;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,Math.max(6,er*.3),0,6.283);ctx.fill();ctx.shadowBlur=0;
+    ctx.globalAlpha=.4;ctx.beginPath();ctx.arc(p.x0+(x-p.x0)*.7,p.y0+(y-p.y0)*.7,Math.max(4,er*.22),0,6.283);ctx.fill();ctx.globalAlpha=1;
+  }
+  for(const q of parts){ctx.globalAlpha=Math.max(0,1-q.t/q.life);ctx.fillStyle=q.hue?'hsl('+q.hue+',90%,'+(q.hue===200?'75':'65')+'%)':'#9aa3d9';ctx.fillRect(q.x,q.y,q.s,q.s);ctx.globalAlpha=1}
+  ctx.restore();
+  // HUD
+  txt(String(score),12,24,26,'#fff','left',900);
+  ctx.font='900 26px "Trebuchet MS",sans-serif';const sw=ctx.measureText(String(score)).width;
+  if(mult()>1)txt(t('combo')+' ×'+mult(),12+sw+12,26,13,'#4dff9a','left');
+  const hw=heartsRow(12,48,18);
+  if(state!=='start'){
+    txt('⏱ '+fmtT(gclock),12+hw+10,49,15,gclock<15?'#ffd84a':'#8fd3ff','left',900);
+    txt(t('level')+' '+level,12+hw+84,49,12,'#ffd84a','left');
+  }
+  for(const f of floaters){
+    const k=f.t/1.4,a=k<.1?k/.1:1-Math.max(0,(k-.5)/.5);
+    ctx.globalAlpha=Math.max(0,a);
+    txt(f.s,Math.max(60,Math.min(W-60,f.x)),f.y-f.t*40,Math.round(Math.max(18,er*.85)),f.col,'center',900);
+    ctx.globalAlpha=1;
+  }
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  stateT+=dt;if(overLock>0)overLock-=dt;
+  if(state==='play')update(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+/* ================= arranque ================= */
+newTowers();resize();
+setMute(muted);
+setTheme(theme);renderHS($('#hsStart'));
+requestAnimationFrame(frame);
+
+/* gancho de pruebas */
+window.__g={
+  get st(){return{state,score,level,maxLv,hearts,streak,kills,errs,won,gclock:Math.round(gclock*10)/10,towers:towers.map(T=>({n:T.n,jam:T.jam>0,glow:T.glow})),target:target&&{a:target.a,b:target.b,r:target.r,w:target.wrongs,y:target.y},n:enemies.length}},
+  get enemies(){return enemies},get wallY(){return wallY},
+  fire,genSum,spawnEnemy,set(o){if('hearts'in o)hearts=o.hearts;if('level'in o)level=o.level;if('gclock'in o)gclock=o.gclock},hintHTML,
+  noSpawn(){spawnT=1e9}};
+})();
+</script>
+</body>
+</html>
