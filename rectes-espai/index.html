@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rectes en l&#x27;espai</title>
+<meta name="description" content="Rectes en l'espai per a 2n de Batxillerat, en 3D i pas a pas: punt i vector director, equacions de la recta (vectorial, paramètriques, contínua i implícites) i posició relativa de dues rectes amb determinant i rangs. Amb l'exemple de dos drons, un problema de la PAU, mode lliure i activitats per a raonar.">
+<meta name="author" content="Ilde">
+<link rel="canonical" href="https://ildemoralesmates.github.io/rectes-espai/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/rectes-espai/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/rectes-espai/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/rectes-espai/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ca_ES">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:site_name" content="Recursos de matemàtiques">
+<meta property="og:title" content="Rectes en l&#x27;espai">
+<meta property="og:description" content="Rectes en l'espai per a 2n de Batxillerat, en 3D i pas a pas: punt i vector director, equacions de la recta (vectorial, paramètriques, contínua i implícites) i posició relativa de dues rectes amb determinant i rangs. Amb l'exemple de dos drons, un problema de la PAU, mode lliure i activitats per a raonar.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/rectes-espai/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<style>
+:root{
+  --bg:#e9edf4; --panel:#ffffff; --stage:#f7f8fb; --ink:#121a2c; --muted:#59647a; --line:#d2d8e5;
+  --pa:#2350c8; --pb:#c0480f; --ok:#1d8a4e; --warn:#b9770e; --chip:#eef1f7;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a0e18; --panel:#121929; --stage:#070a12; --ink:#e4e9f4; --muted:#8a95ac; --line:#243049;
+  --pa:#76a2ff; --pb:#ff8d50; --ok:#4cd08a; --warn:#f0b24a; --chip:#1a2338; color-scheme:dark }}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.page{max-width:1280px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.05;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:46ch}
+.topr{display:grid;gap:8px;justify-items:end}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:16px;align-items:start}
+@media (max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar .sp{margin-left:auto}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--pa);border-color:var(--pa);color:var(--panel);font-weight:600;min-width:6.5em}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.stage{position:relative;background:var(--stage)}
+.stage canvas{display:block;width:100%;height:auto}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;display:grid;gap:4px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 4px;display:grid;gap:10px;min-width:0}
+fieldset:first-child{border-top:0}
+legend{padding:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;float:left;width:100%;margin-bottom:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px}
+.ctl label{font-size:13.5px}
+.ctl output{font-family:var(--f-num);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pa);margin:0}
+.ctl.off{opacity:.45}
+select{font:inherit;font-size:13.5px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--stage);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--pa)}
+.chip[aria-pressed=true]{border-color:var(--pa);background:var(--pa);color:var(--panel)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--pa)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;justify-self:start;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12.5px;border:0;background:var(--panel);color:var(--muted);padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--ink);font-weight:600}
+.langsw button{padding:4px 10px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15}
+.card h2 small{display:block;font-family:var(--f-body);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card p b{color:var(--ink);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+dd.hl{color:var(--pa);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;font-size:12px;color:var(--muted);text-align:right;padding:3px 0 5px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl td{padding:5px 0 5px 6px;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-family:var(--f-body)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.plot{position:relative}
+.plot canvas{display:block;width:100%;height:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer.cc{margin:1.5rem auto 0;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit}
+footer.cc a{color:inherit}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+
+:root{--mut:var(--muted);--acc:var(--pa);--acc2:var(--pb);--ko:var(--warn);--cv:var(--stage);--card:var(--panel)}
+[hidden]{display:none!important}
+h3{font-size:15px;margin:6px 0 2px}
+.card canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--stage)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gridS{display:grid;grid-template-columns:3fr 1.2fr;gap:14px;align-items:start}
+.gridW{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.grid2,.gridS,.gridW{grid-template-columns:1fr}}
+.ctrl{margin:4px 0 8px}
+.ctrl label{display:block;font-size:13.5px;margin-bottom:2px}
+input[type=range]{width:100%;accent-color:var(--pa)}
+.mut{color:var(--muted);font-size:13px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.stat .k{display:block;font-size:12px;color:var(--muted)}
+.stat .v{display:block;font-size:17px;font-weight:600;font-family:var(--f-num)}
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.mono{font-family:var(--f-num);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.quizc{padding-bottom:12px}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--stage)}
+.qcard.ok{border-color:var(--ok)}
+.qcard.ko{border-color:var(--warn)}
+.qtext{margin:0 0 8px;color:var(--ink)!important;font-size:15px!important}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(29,138,78,.16)}
+.opt.wrong{border-color:var(--warn);background:rgba(185,119,14,.18)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:14px;width:160px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.numrow input.bad{border-color:var(--warn)}
+.unit{color:var(--muted);font-size:13px}
+.fb{margin:8px 0 0;font-size:13.5px;color:var(--ink)!important}
+.ladder{display:grid;gap:4px}
+.ladder .lr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.ladder .bar2{height:12px;border-radius:4px;background:var(--pa);opacity:.4}
+.ladder .lr.on{color:var(--ink);font-weight:600}
+.ladder .lr.on .bar2{opacity:1;background:var(--pb)}
+
+/* ===== maquetació dibuix a l'esquerra + panell a la dreta, i secció «Raona-ho» ===== */
+.simgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(15rem,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.simcv{display:grid;gap:8px;min-width:0}
+.side{display:grid;gap:10px;align-content:start;background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.side .stats{grid-template-columns:1fr}
+.side .msg:empty,.side .ticket:empty{display:none}
+.tabs button{padding:7px 12px;font-size:13.5px}
+[hidden]{display:none!important}
+/* estils base que Raona-ho necessita encara que la pàgina no porte el test (mateixes regles que quiz.css) */
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.rzp{display:grid;gap:12px}
+.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stage);display:grid;gap:8px}
+.task.done{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.task p{margin:0}
+.task .q{color:var(--ink)!important;font-size:15px!important}
+.task .msg{min-height:0;font-size:14.5px}
+.task .msg.good{color:var(--ok);font-weight:600}
+.task .msg.bad{color:var(--warn);font-weight:600}
+.pairin{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pairin input,.task input[type=text]{font:inherit;font-size:15px;width:4.5em;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.sdm{display:flex;gap:6px;flex-wrap:wrap}
+.sdm .opt,.whobtn .opt{min-width:7em;text-align:center}
+.opt[aria-pressed=true]{border-color:var(--pa);border-width:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.who{grid-template-columns:1fr}}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--ink)}
+.bubble b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.whobtn,.whyopts{display:grid;gap:6px}
+.whobtn{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.task textarea{font:inherit;font-size:14.5px;width:100%;min-height:4.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical}
+.model{border-left:4px solid var(--ok);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink)}
+.more{font-size:14px;color:var(--ink);background:var(--chip);border-radius:8px;padding:8px 12px}
+.more::before{content:"🤔 ";}
+
+:root{--l3:#8a3bb4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--l3:#c78bf3}}
+.simcv canvas{display:block;width:100%;aspect-ratio:4/3;max-height:66vh;border-radius:8px;border:1px solid var(--line);background:var(--stage);touch-action:pan-y;cursor:grab}
+.simcv canvas:active{cursor:grabbing}
+.simcv canvas:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.cnt{font-family:var(--f-num);font-size:13px;color:var(--muted)}
+.side h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.15}
+.side p{margin:0;color:var(--ink);font-size:15px}
+.side p.note{font-size:13.5px;color:var(--muted)}
+.side .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.side .opts.o3{grid-template-columns:repeat(3,1fr)}
+.side .opts .opt{text-align:center;padding:8px 6px}
+.live{display:grid;gap:9px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto}
+.live p.good{color:var(--ok);font-weight:600}.live p.bad{color:var(--warn);font-weight:600}
+.live table{border-collapse:collapse;width:100%;font-size:14.5px}
+.live td{padding:5px 0;border-top:1px solid var(--line);vertical-align:middle}
+.live tr:first-child td{border-top:0}.live td:last-child{text-align:right;font-weight:700;padding-left:10px}
+.vt{border-collapse:collapse;font-size:14px;justify-self:start}
+.vt th{font-size:12px;color:var(--muted);font-weight:600;padding:0 4px 3px;text-align:center}
+.vt td{padding:2px 3px}.vt td:first-child{font-size:18px;padding-right:8px}
+.vt input{font:inherit;font-family:var(--f-num);font-size:14px;width:4.4em;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-align:right}
+/* matemàtiques */
+.m{font-family:Cambria,"Cambria Math","STIX Two Text",Georgia,"Times New Roman",serif;font-size:1.13em;font-variant-numeric:lining-nums tabular-nums;line-height:1.4}
+p .m,td .m,.opt .m{white-space:nowrap}
+.vv{position:relative;display:inline-block;font-weight:700;font-style:normal;line-height:1;padding-top:.34em;font-family:Cambria,"STIX Two Text",Georgia,serif;color:inherit}
+.vv::before{content:"";position:absolute;left:0;right:.04em;top:.17em;border-top:.08em solid}
+.vv::after{content:"";position:absolute;right:.02em;top:.07em;width:.2em;height:.2em;border:solid;border-width:.08em .08em 0 0;transform:rotate(45deg)}
+.f{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.25}
+.f>span:first-child{border-bottom:.07em solid;padding:0 .2em .08em}.f>span:last-child{padding:.04em .2em 0}
+.sys{display:inline-block;position:relative;vertical-align:middle;padding-left:.75em}
+.sys svg{position:absolute;left:0;top:0;width:.55em;height:100%;fill:none;stroke:currentColor;stroke-width:1.5}
+.sys>span{display:grid}
+.det{display:inline-grid;border:solid;border-width:0 .08em;padding:0 .35em;gap:0 .7em;text-align:center;vertical-align:middle}
+.side .cr,.live .cr{color:var(--pa)}.side .cs,.live .cs{color:var(--pb)}.side .co,.live .co{color:var(--l3)}.side .ct,.live .ct{color:var(--ok)}
+@media (max-width:820px){.simcv canvas{aspect-ratio:1/.86}.simcv .btn{padding:9px 13px}}
+.back{display:inline-block;font:600 .9rem var(--f-num);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+.back:focus-visible{outline:3px solid var(--pa);outline-offset:3px;border-radius:4px}
+</style>
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../">← Recursos de matemàtiques</a>
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Matemàtiques II · 2n Batxillerat · Geometria</p>
+      <h1 data-i18n="h1">Rectes en l'espai</h1>
+    </div>
+    <div class="topr">
+      <div class="seg langsw" role="group" aria-label="Idioma / Idioma"><button type="button" data-lang="ca" aria-pressed="true">Valencià</button><button type="button" data-lang="es" aria-pressed="false">Castellano</button></div>
+      <p class="lede" data-i18n="lede">Equacions i posició relativa en 3D, pas a pas, amb dos drons que es tallen però no xoquen i un problema de la PAU.</p>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:16px">
+<section class="card">
+<div class="seg tabs" id="nav" role="group" data-i18n-aria="aria.nav" aria-label="Apartats"><button type="button" data-c="0" aria-pressed="true" data-i18n="ch0">Punt i direcció</button><button type="button" data-c="1" aria-pressed="false" data-i18n="ch1">Equacions</button><button type="button" data-c="2" aria-pressed="false" data-i18n="ch2">Posició relativa</button><button type="button" data-c="3" aria-pressed="false" data-i18n="ch3">Exemple: dos drons</button><button type="button" data-c="4" aria-pressed="false" data-i18n="ch4">Exemple PAU</button><button type="button" data-c="5" aria-pressed="false" data-i18n="ch5">Prova-ho tu</button></div>
+<div class="simgrid">
+<div class="simcv">
+<canvas id="cv" tabindex="0" role="img" data-i18n-aria="aria.cv" aria-label="Escena en 3D amb els eixos i les rectes. Arrossega-la per a girar-la."></canvas>
+<div class="row"><button class="btn" id="prev" type="button" data-i18n="prev">← Arrere</button><button class="btn primary" id="play" type="button" data-i18n="play">▶ Reprodueix</button><button class="btn" id="next" type="button" data-i18n="next">Avant →</button><span class="cnt" id="cnt"></span><button class="btn" id="zo" type="button" data-i18n-aria="zo" aria-label="Allunya">−</button><button class="btn" id="zi" type="button" data-i18n-aria="zi" aria-label="Acosta">+</button><button class="btn" id="view" type="button" data-i18n="view">⌖ Vista inicial</button></div>
+</div>
+<div class="side">
+<h3 id="ttl" data-i18n="s0.t">Un dron passa per A</h3>
+<p id="txt" data-i18n-html="s0.x">Ix d'<span class="m"><i>A</i>(1, 2, 3)</span> amb velocitat <span class="m"><b class="vv cr">u</b> = (2, −1, 2)</span>, en metres per segon. Mou <span class="m"><i>λ</i></span>: cada valor dona un punt.</p>
+<div id="ctl"></div>
+<div class="live" id="live"></div>
+<p class="note" id="note" data-i18n-html="s0.n">El paràmetre λ fa de temps, en segons. Amb λ negatiu, el dron encara no ha arribat a A.</p>
+</div>
+</div>
+<div class="idea" data-i18n-html="idea"><b>La idea:</b> una recta queda determinada per un punt A i un vector director <b class="vv cr">u</b>. Les equacions vectorial, paramètriques, contínua i implícites són maneres diferents de dir el mateix. Per a saber la posició relativa de dues rectes n'hi ha prou amb dues preguntes. Primera: els vectors directors són proporcionals? Si ho són, les rectes són coincidents o paral·leles, segons si comparteixen un punt. Si no ho són, segona: det(<b class="vv cr">u</b>, <b class="vv cs">v</b>, <b class="vv co">AB</b>) = 0? Si val 0, són secants; si no, es creuen.</div>
+</section>
+
+<section class="card" id="reason"><h2><small data-i18n="rz_eyebrow">Raona-ho</small><span data-i18n="rz_title">Pensa abans de tocar</span></h2><p data-i18n="rz_intro">Quatre maneres d'exprimir el simulador: problemes al revés, afirmacions per a desmuntar, errors d'uns altres i decisions de la vida real. El simulador fa de jutge.</p><div class="seg tabs" id="rztabs" role="group" data-i18n-aria="aria.rz" aria-label="Tipus d&#x27;activitat"><button type="button" data-t="M" aria-pressed="true" data-i18n="rz_tM">🎯 Missions</button><button type="button" data-t="S" aria-pressed="false" data-i18n="rz_tS">Sempre, de vegades o mai?</button><button type="button" data-t="E" aria-pressed="false" data-i18n="rz_tE">Qui té raó?</button><button type="button" data-t="D" aria-pressed="false" data-i18n="rz_tD">Decideix</button></div><div id="rzM" class="rzp"></div><div id="rzS" class="rzp" hidden></div><div id="rzE" class="rzp" hidden></div><div id="rzD" class="rzp" hidden></div></section>
+  </main>
+  <footer data-cc style="margin:2.5rem auto 1.5rem;padding:0 16px;max-width:60rem;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit">© Ilde Morales · <a href="https://ildemoralesmates.github.io/" style="color:inherit">Recursos de matemàtiques</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" style="color:inherit">CC BY-NC-SA 4.0</a> · Les imatges i materials de tercers conserven la seua pròpia llicència.</footer>
+</div>
+
+<script>
+/* ajudes de notació (s'usen dins del diccionari) */
+const vv=(s,c)=>'<b class="vv'+(c?' '+c:'')+'">'+s+'</b>',mm=s=>'<span class="m">'+s+'</span>',it=s=>'<i>'+s+'</i>';
+const vU=vv('u','cr'),vV=vv('v','cs'),vAB=vv('AB','co'),la=it('λ'),mu=it('μ');
+const I18N={
+ca:{
+"title":"Rectes en l'espai",
+"eyebrow":"Matemàtiques II · 2n Batxillerat · Geometria",
+"h1":"Rectes en l'espai",
+"lede":"Equacions i posició relativa en 3D, pas a pas, amb dos drons que es tallen però no xoquen i un problema de la PAU.",
+"aria.nav":"Apartats","aria.cv":"Escena en 3D amb els eixos i les rectes. Arrossega-la per a girar-la.",
+"ch0":"Punt i direcció","ch1":"Equacions","ch2":"Posició relativa","ch3":"Exemple: dos drons","ch4":"Exemple PAU","ch5":"Prova-ho tu",
+"prev":"← Arrere","next":"Avant →","play":"▶ Reprodueix","pause":"⏸ Pausa","zo":"Allunya","zi":"Acosta","view":"⌖ Vista inicial","hint":"Arrossega per a girar",
+"idea":"<b>La idea:</b> una recta queda determinada per un punt A i un vector director "+vU+". Les equacions vectorial, paramètriques, contínua i implícites són maneres diferents de dir el mateix. Per a saber la posició relativa de dues rectes n'hi ha prou amb dues preguntes. Primera: els vectors directors són proporcionals? Si ho són, les rectes són coincidents o paral·leles, segons si comparteixen un punt. Si no ho són, segona: det("+vU+", "+vV+", "+vAB+") = 0? Si val 0, són secants; si no, es creuen.",
+"s0.t":"Un dron passa per A",
+"s0.x":"Ix d'"+mm(it('A')+"(1, 2, 3)")+" amb velocitat "+mm(vU+" = (2, −1, 2)")+", en metres per segon. Mou "+mm(la)+": cada valor dona un punt.",
+"s0.n":"El paràmetre λ fa de temps, en segons. Amb λ negatiu, el dron encara no ha arribat a A.",
+"s1.t":"Amb tots els λ, la recta sencera",
+"s1.x":"Un punt "+mm(it('A'))+" i un vector director "+mm(vU)+" determinen una única recta "+mm(it('r'))+".",
+"s1.n":"És l'MRU de Física: la mateixa equació, amb t en lloc de λ.",
+"s2.t":"Vectorial i paramètriques",
+"s2.x":"Són la mateixa igualtat. Si la mires coordenada a coordenada, ixen les paramètriques.",
+"s2.n":"Van bé per a traure punts i per a substituir en altres equacions.",
+"s3.t":"Contínua: el punt és de la recta?",
+"s3.x":"S'aïlla "+mm(la)+" en cada equació i s'iguala. Un punt és de la recta si les tres fraccions donen el mateix.",
+"s3.n":"Compte: x, y i z han d'anar soles i en positiu. En (3 − x)/2 el vector porta un −2.",
+"s3.ok":"P és de la recta, amb λ = 2.","s3.ko":"Q no és de la recta: la z falla per 1.",
+"s4.t":"Implícites: dos plans que es tallen",
+"s4.x":"Cada igualtat de la contínua, multiplicada en creu, és un pla. La recta és el que tenen en comú.",
+"s4.n":"Per a tornar al punt i al vector: resol el sistema o fes el producte vectorial dels dos normals, <span style=\"white-space:nowrap\">(1, 2, 0) × (0, 2, 1) = (2, −1, 2)</span>.",
+"s4.o0":"Pla 1","s4.o1":"Pla 2","s4.o2":"Els dos",
+"s5.t":"Dues preguntes, quatre casos",
+"s5.x":"Tria un cas i mira les dues rectes sobre les arestes de la caixa.",
+"s5.n":"En l'espai, «no es tallen» no vol dir «són paral·leles».",
+"cas0":"Coincidents","cas1":"Paral·leles","cas2":"Secants","cas3":"Es creuen",
+"cas0.d":"Tots els punts són comuns.","cas1.d":"Cap punt comú, en un mateix pla.","cas2.d":"Un únic punt comú.","cas3.d":"Cap punt comú i cap pla que les continga.",
+"q1":"Són "+mm(vU)+" i "+mm(vV)+" proporcionals?","q2a":"És "+mm(it('B'))+" un punt de "+mm(it('r'))+"?","q2b":"És "+mm("det("+vU+", "+vV+", "+vAB+") = 0")+"?","si":"Sí","no":"No","rang":"rang",
+"s6.t":"Per què el determinant decideix",
+"s6.x":mm("|det("+vU+", "+vV+", "+vAB+")|")+" és el volum de la caixa que formen els tres vectors. Puja la recta "+mm(it('s'))+" i mira què li passa.",
+"s6.n":"Només val quan les direccions són diferents. Si són proporcionals, el determinant sempre dona 0 i no distingeix res.",
+"s6.l":"Altura de s","vol":"Volum: ",
+"s6.ok":"La caixa s'ha aplanat: els tres vectors són coplanaris i les rectes es tallen.","s6.ko":"Hi ha volum: cap pla conté les dues rectes. Es creuen.",
+"s7.t":"A quina altura es tallen?",
+"s7.x":"El segon dron ix de "+mm(it('B')+"(1, −1, "+it('k')+")")+" amb velocitat "+mm(vV+" = (1, 1, −1)")+". Busca la "+mm(it('k'))+" que fa 0 el determinant.",
+"s7.n":mm(vU)+" i "+mm(vV)+" no són proporcionals: o es tallen o es creuen. "+mm(vAB+" = (0, −3, "+it('k')+" − 3)")+".",
+"s7.ok":"k = 7: les trajectòries es tallen.","s7.ko":"Es creuen. En la vertical de (3, 1) passen a {0} m.",
+"s8.t":"El punt de tall",
+"s8.x":"Amb "+mm(it('k')+" = 7")+" s'igualen les paramètriques. Cada recta porta el seu paràmetre: "+mm(la)+" i "+mm(mu)+".",
+"s8.n":"Dues equacions donen λ i μ; la tercera serveix de comprovació.",
+"s9.t":"I els drons, xoquen?",
+"s9.x":"Ara els dos drons ixen alhora. Mou el temps i mira qui passa per P i quan.",
+"s9.n":"No xoquen: un passa per P en el segon 1 i l'altre en el segon 2. El més prop que estan és 1,36 m. Per això no es pot usar el mateix paràmetre en les dues rectes.",
+"s9.l":"Temps","s9.s":"Separació",
+"s10.t":"PAU C. Valenciana, juliol 2024",
+"s10.x":"a) Comprova que r i s es tallen i calcula el punt P.<br>b) Troba la recta que passa per P i és perpendicular a les dues.",
+"s10.n":"Primer pas sempre igual: un punt i un vector de cada recta.",
+"s11.t":"a) Posició relativa",
+"s11.x":mm(vU)+" i "+mm(vV)+" no són proporcionals. Queda mirar si "+mm(vAB)+" està en el mateix pla.",
+"s11.n":"La tercera fila és l'oposada de la segona: no cal ni calcular.",
+"s11.ok":"Secants.",
+"s12.t":"a) El punt de tall",
+"s12.x":"S'igualen les paramètriques, amb un paràmetre per a cada recta.",
+"s12.n":"El punt de tall era el mateix punt A que llegíem en la contínua de r.",
+"s13.t":"b) La perpendicular a les dues",
+"s13.x":"El producte vectorial "+mm(vU+" × "+vV)+" és perpendicular a les dues direccions.",
+"s13.n":"Comprovació: <span style=\"white-space:nowrap\">(4, −6, 1)·(1, 1, 2) = 0</span> i <span style=\"white-space:nowrap\">(4, −6, 1)·(−2, −1, 2) = 0</span>.",
+"s14.t":"Prova-ho amb les teues rectes",
+"s14.x":"Escriu un punt i un vector de cada recta, o una recta i un punt.",
+"s14.n":"Canvia només una component i mira com passa d'un cas a un altre.",
+"s14.o0":"Dues rectes","s14.o1":"Recta i punt",
+"fr_zero":"Un vector director no pot ser el vector zero.","fr_cut":"Es tallen en {0}, amb λ = {1} i μ = {2}.",
+"fr_in":"P és de la recta, amb λ = {0}.","fr_out":"P no és de la recta: cap λ serveix per a les tres coordenades alhora.",
+"fr_each":"λ que demana cada coordenada","fr_any":"qualsevol","fr_none":"cap",
+"f_k":"k =","f_a":"a =","f_x":"x =","f_y":"y =","f_t":"t =",
+"m0.q":"Troba <b>k</b> perquè el punt P(7, −1, k) siga de la recta (x, y, z) = (1, 2, 3) + λ(2, −1, 2).",
+"m0_f":"Amb x = 7 ix λ = 3, i y = −1 també dona λ = 3. Quina z toca amb eixe λ? {0} no.",
+"m0_ok":"✔ Missió complida! 1 + 2λ = 7 dona λ = 3, i z = 3 + 2·3 = 9.",
+"m0.more":"Per a quins valors de m és (m, m, m) un punt de la recta? N'hi ha algun?",
+"m1.q":"Troba <b>a</b> perquè la recta (x − 1)/2 = y/a = (z + 1)/4 siga paral·lela a una altra amb vector director (−1, 3, −2).",
+"m1_f":"Amb a = {0}, els vectors (2, {0}, 4) i (−1, 3, −2) no són proporcionals.",
+"m1_ok":"✔ Missió complida! (2, −6, 4) = −2·(−1, 3, −2), per tant a = −6.",
+"m1.more":"N'hi ha prou amb això per a dir que són paral·leles, o podrien ser coincidents? Què falta comprovar?",
+"m2.q":"La recta r passa per A(1, 0, 2) amb vector (1, 1, 0) i la recta s passa per B(2, 3, k) amb vector (0, 1, 1). Troba <b>k</b> perquè <b>es tallen</b>.",
+"m2_f":"Amb k = {0}, el determinant val {1} ≠ 0: les rectes es creuen.",
+"m2_ok":"✔ Missió complida! El determinant és k − 4, per tant k = 4. Es tallen en (2, 1, 2).",
+"m2.more":"Què passa amb la resta de valors de k? Poden ser paral·leles per a algun k?",
+"m3.q":"De la recta donada pels plans x − y + z = 1 i 2x + y − z = 2, troba les coordenades <b>x</b> i <b>y</b> del punt que té <b>z = 3</b>.",
+"m3_f":"El punt ({0}, {1}, 3) no compleix les dues equacions.",
+"m3_ok":"✔ Missió complida! Si sumes les equacions, 3x = 3 i x = 1; després y = z = 3. El punt és (1, 3, 3).",
+"m3.more":"Fes ara z = λ: quin és el vector director de la recta? Comprova-ho amb el producte vectorial dels normals.",
+"rs0.q":"Si dues rectes de l'espai no es tallen, són paral·leles.",
+"rs0.h":"Pensa en dues arestes d'una caixa que no es toquen.",
+"rs0.e":"De vegades: també es poden creuar. En l'espai, dues rectes sense cap punt comú són paral·leles només si tenen la mateixa direcció.",
+"rs0.l0":"r és l'eix X i s té vector (0, 1, 0). Punt de s: B = (",
+"rs0_no":"Amb z = 0 la recta s està en el pla XY i talla l'eix X en ({0}, 0, 0). Busca un altre punt.",
+"rs0_cx":"✔ Amb z = {0} les rectes ni es tallen ni són paral·leles: es creuen.",
+"rs1.q":"Si det("+vU+", "+vV+", "+vAB+") = 0, les dues rectes es tallen en un únic punt.",
+"rs1.h":"Què val el determinant quan "+vU+" i "+vV+" són proporcionals?",
+"rs1.e":"De vegades: si els vectors directors són proporcionals, el determinant també val 0 i les rectes són paral·leles o coincidents. Per això la primera pregunta és la proporcionalitat.",
+"rs1.l0":"r és l'eix X i s passa per (0, 1, 0). Vector de s: v = (",
+"rs1_zero":"El vector director no pot ser el vector zero.",
+"rs1_det":"Amb este vector el determinant val {0}, no 0. Busca'n un altre.",
+"rs1_cut":"Amb este vector el determinant val 0, però les rectes sí que es tallen. Busca un cas on no.",
+"rs1_cx":"✔ El vector és proporcional a (1, 0, 0): el determinant val 0 i les rectes són paral·leles.",
+"rs2.q":"Una recta té una única equació vectorial.",
+"rs2.h":"Pots triar un altre punt de la mateixa recta?",
+"rs2.e":"Mai: pots canviar el punt per qualsevol altre de la recta i el vector per qualsevol de proporcional. Dues equacions ben diferents poden ser la mateixa recta.",
+"rs3.q":"Dues rectes paral·leles i diferents estan contingudes en un mateix pla.",
+"rs3.h":"Pensa en el pla que passa per A amb les direccions "+vU+" i "+vAB+".",
+"rs3.e":"Sempre: "+vU+" i "+vAB+" no són proporcionals i determinen un pla que passa per A i conté les dues rectes.",
+"e0.ctx":"Busquen un vector director de la recta (3 − x)/2 = (y + 1)/4 = z.",
+"e0.n0":"Carla","e0.n1":"Vicent",
+"e0.s0":"És (2, 4, 1): són els denominadors.","e0.s1":"És (−2, 4, 1).",
+"e0.w0":"La x apareix restant: (3 − x)/2 = (x − 3)/(−2). Abans de llegir els denominadors, la x ha d'anar en positiu.",
+"e0.w1":"Perquè el primer component d'un vector director sempre és negatiu.",
+"e0.w2":"Perquè quan el punt té x = 3 cal canviar el signe de tot el vector.",
+"e0.frame":"Carla, els denominadors no es poden llegir directament perquè…",
+"e0.model":"Carla, en l'equació contínua la x ha d'anar sola i en positiu. Si multipliques per −1 dalt i baix, (3 − x)/2 = (x − 3)/(−2). Ara sí: el vector és (−2, 4, 1) i el punt, (3, −1, 0).",
+"e1.ctx":"Estudien si es tallen r: (1, 2, 3) + λ(2, −1, 2) i s: (1, −1, 7) + λ(1, 1, −1).",
+"e1.n0":"Hugo","e1.n1":"Neus",
+"e1.s0":"Iguale: 1 + 2λ = 1 + λ dona λ = 0, però 2 − λ = −1 + λ no es compleix. No es tallen.",
+"e1.s1":"Amb λ en r i μ en s, ix λ = 1 i μ = 2: es tallen en (3, 1, 5).",
+"e1.w0":"Cada recta necessita el seu paràmetre. Amb el mateix λ en les dues, només busques si hi passen «al mateix temps».",
+"e1.w1":"Perquè el punt de tall sempre es calcula amb λ = 1 i μ = 2.",
+"e1.w2":"Perquè Hugo hauria d'haver igualat només les coordenades x i y.",
+"e1.frame":"Hugo, has d'usar dues lletres diferents perquè…",
+"e1.model":"Hugo, la λ de r i la de s no tenen res a veure. Si poses la mateixa, preguntes si dos mòbils coincidixen en el mateix instant, i això és un xoc, no un tall. Amb λ i μ el sistema té solució: λ = 1, μ = 2, i les rectes es tallen en (3, 1, 5).",
+"e2.ctx":"r passa per A(0, 0, 0) amb vector (1, 2, 1); s passa per B(1, 1, 1) amb vector (2, 4, 2).",
+"e2.n0":"Aina","e2.n1":"Pere",
+"e2.s0":"Els vectors són proporcionals i B no és de r: són paral·leles.","e2.s1":"El determinant de "+vU+", "+vV+" i "+vAB+" val 0: es tallen.",
+"e2.w0":"Amb "+vV+" = 2"+vU+" el determinant té dues files proporcionals i val 0 siga on siga B: no diu res del tall.",
+"e2.w1":"Perquè Pere ha calculat malament el determinant, que no val 0.",
+"e2.w2":"Perquè el determinant només es pot usar si una recta passa per l'origen.",
+"e2.frame":"Pere, el determinant val 0, però això no vol dir que es tallen perquè…",
+"e2.model":"Pere, el determinant està ben calculat, però abans calia mirar els vectors. Com que (2, 4, 2) = 2·(1, 2, 1), les dues files són proporcionals i el determinant seria 0 per a qualsevol B. Amb la mateixa direcció, la pregunta és si B és de r: (1, 1, 1) no ho és, així que són paral·leles.",
+"d1.q":"Una canonada va en línia recta des d'A(0, 0, 1) en la direcció (1, 0, 0). Un cable ha de passar per B(2, 1, h) en la direcció (0, 1, 0). Les mesures són en metres i el cable ha de quedar almenys a 0,3 m de la canonada. Tria l'altura <b>més baixa</b> que val i digues a quina <b>separació</b> queda.",
+"d1.lc":"h:","d1.l0":"separació =",
+"d1_cut":"Amb h = 1 el determinant val 0: el cable travessa la canonada en (2, 0, 1).","d1_low":"Amb h = 1,2 es creuen, però només a 0,2 m.","d1_s":"L'altura és bona. Revisa la separació: en la vertical de (2, 0), la canonada va a 1 m i el cable a 1,5 m.",
+"d1_ok":"✔ Ben decidit! Amb h = 1,5 es creuen a 0,5 m. Que es creuen és el que volem: no es toquen.",
+"d1.more":"Quina seria l'altura més baixa possible si es poguera triar qualsevol valor? I si el cable passara per davall?",
+"d2.q":"Dos drons ixen alhora. El primer, de (0, 0, 5) amb velocitat (2, 1, 0); el segon, de (10, 0, 5) amb velocitat (−3, 1, 0). Distàncies en metres i temps en segons. <b>Xoquen?</b> En quin segon passa el primer pel punt de tall?",
+"d2.lc":"Xoquen?","d2.l0":"t =","d2.c0":"No","d2.c1":"Sí",
+"d2_t":"Revisa el temps: iguala les x i les y i troba λ.","d2_p":"Mira els dos paràmetres: quant val λ i quant val μ en el punt de tall?",
+"d2_ok":"✔ Ben decidit! λ = μ = 2: els dos passen per (4, 2, 5) en el segon 2. Ací sí que hi ha xoc.",
+"d2.more":"Si el segon dron ix un segon més tard, continuen tallant-se les trajectòries? I xoquen?"
+},
+es:{
+"title":"Rectas en el espacio",
+"eyebrow":"Matemáticas II · 2.º Bachillerato · Geometría",
+"h1":"Rectas en el espacio",
+"lede":"Ecuaciones y posición relativa en 3D, paso a paso, con dos drones que se cortan pero no chocan y un problema de la PAU.",
+"aria.nav":"Apartados","aria.cv":"Escena en 3D con los ejes y las rectas. Arrástrala para girarla.",
+"ch0":"Punto y dirección","ch1":"Ecuaciones","ch2":"Posición relativa","ch3":"Ejemplo: dos drones","ch4":"Ejemplo PAU","ch5":"Pruébalo tú",
+"prev":"← Atrás","next":"Adelante →","play":"▶ Reproducir","pause":"⏸ Pausa","zo":"Alejar","zi":"Acercar","view":"⌖ Vista inicial","hint":"Arrastra para girar",
+"idea":"<b>La idea:</b> una recta queda determinada por un punto A y un vector director "+vU+". Las ecuaciones vectorial, paramétricas, continua e implícitas son maneras distintas de decir lo mismo. Para saber la posición relativa de dos rectas bastan dos preguntas. Primera: ¿los vectores directores son proporcionales? Si lo son, las rectas son coincidentes o paralelas, según si comparten un punto. Si no lo son, segunda: ¿det("+vU+", "+vV+", "+vAB+") = 0? Si vale 0, son secantes; si no, se cruzan.",
+"s0.t":"Un dron pasa por A",
+"s0.x":"Sale de "+mm(it('A')+"(1, 2, 3)")+" con velocidad "+mm(vU+" = (2, −1, 2)")+", en metros por segundo. Mueve "+mm(la)+": cada valor da un punto.",
+"s0.n":"El parámetro λ hace de tiempo, en segundos. Con λ negativo, el dron aún no ha llegado a A.",
+"s1.t":"Con todos los λ, la recta entera",
+"s1.x":"Un punto "+mm(it('A'))+" y un vector director "+mm(vU)+" determinan una única recta "+mm(it('r'))+".",
+"s1.n":"Es el MRU de Física: la misma ecuación, con t en lugar de λ.",
+"s2.t":"Vectorial y paramétricas",
+"s2.x":"Son la misma igualdad. Si la miras coordenada a coordenada, salen las paramétricas.",
+"s2.n":"Van bien para sacar puntos y para sustituir en otras ecuaciones.",
+"s3.t":"Continua: ¿está el punto en la recta?",
+"s3.x":"Se despeja "+mm(la)+" en cada ecuación y se iguala. Un punto está en la recta si las tres fracciones dan lo mismo.",
+"s3.n":"Cuidado: x, y y z deben ir solas y en positivo. En (3 − x)/2 el vector lleva un −2.",
+"s3.ok":"P está en la recta, con λ = 2.","s3.ko":"Q no está en la recta: la z falla por 1.",
+"s4.t":"Implícitas: dos planos que se cortan",
+"s4.x":"Cada igualdad de la continua, multiplicada en cruz, es un plano. La recta es lo que tienen en común.",
+"s4.n":"Para volver al punto y al vector: resuelve el sistema o haz el producto vectorial de los dos normales, <span style=\"white-space:nowrap\">(1, 2, 0) × (0, 2, 1) = (2, −1, 2)</span>.",
+"s4.o0":"Plano 1","s4.o1":"Plano 2","s4.o2":"Los dos",
+"s5.t":"Dos preguntas, cuatro casos",
+"s5.x":"Elige un caso y mira las dos rectas sobre las aristas de la caja.",
+"s5.n":"En el espacio, «no se cortan» no quiere decir «son paralelas».",
+"cas0":"Coincidentes","cas1":"Paralelas","cas2":"Secantes","cas3":"Se cruzan",
+"cas0.d":"Todos los puntos son comunes.","cas1.d":"Ningún punto común, en un mismo plano.","cas2.d":"Un único punto común.","cas3.d":"Ningún punto común y ningún plano que las contenga.",
+"q1":"¿Son "+mm(vU)+" y "+mm(vV)+" proporcionales?","q2a":"¿Es "+mm(it('B'))+" un punto de "+mm(it('r'))+"?","q2b":"¿Es "+mm("det("+vU+", "+vV+", "+vAB+") = 0")+"?","si":"Sí","no":"No","rang":"rango",
+"s6.t":"Por qué decide el determinante",
+"s6.x":mm("|det("+vU+", "+vV+", "+vAB+")|")+" es el volumen de la caja que forman los tres vectores. Sube la recta "+mm(it('s'))+" y mira qué le pasa.",
+"s6.n":"Solo vale cuando las direcciones son distintas. Si son proporcionales, el determinante siempre da 0 y no distingue nada.",
+"s6.l":"Altura de s","vol":"Volumen: ",
+"s6.ok":"La caja se ha aplanado: los tres vectores son coplanarios y las rectas se cortan.","s6.ko":"Hay volumen: ningún plano contiene las dos rectas. Se cruzan.",
+"s7.t":"¿A qué altura se cortan?",
+"s7.x":"El segundo dron sale de "+mm(it('B')+"(1, −1, "+it('k')+")")+" con velocidad "+mm(vV+" = (1, 1, −1)")+". Busca la "+mm(it('k'))+" que hace 0 el determinante.",
+"s7.n":mm(vU)+" y "+mm(vV)+" no son proporcionales: o se cortan o se cruzan. "+mm(vAB+" = (0, −3, "+it('k')+" − 3)")+".",
+"s7.ok":"k = 7: las trayectorias se cortan.","s7.ko":"Se cruzan. En la vertical de (3, 1) pasan a {0} m.",
+"s8.t":"El punto de corte",
+"s8.x":"Con "+mm(it('k')+" = 7")+" se igualan las paramétricas. Cada recta lleva su parámetro: "+mm(la)+" y "+mm(mu)+".",
+"s8.n":"Dos ecuaciones dan λ y μ; la tercera sirve de comprobación.",
+"s9.t":"Y los drones, ¿chocan?",
+"s9.x":"Ahora los dos drones salen a la vez. Mueve el tiempo y mira quién pasa por P y cuándo.",
+"s9.n":"No chocan: uno pasa por P en el segundo 1 y el otro en el segundo 2. Lo más cerca que están es 1,36 m. Por eso no se puede usar el mismo parámetro en las dos rectas.",
+"s9.l":"Tiempo","s9.s":"Separación",
+"s10.t":"PAU C. Valenciana, julio 2024",
+"s10.x":"a) Comprueba que r y s se cortan y calcula el punto P.<br>b) Halla la recta que pasa por P y es perpendicular a las dos.",
+"s10.n":"Primer paso siempre igual: un punto y un vector de cada recta.",
+"s11.t":"a) Posición relativa",
+"s11.x":mm(vU)+" y "+mm(vV)+" no son proporcionales. Queda mirar si "+mm(vAB)+" está en el mismo plano.",
+"s11.n":"La tercera fila es la opuesta de la segunda: no hace falta ni calcular.",
+"s11.ok":"Secantes.",
+"s12.t":"a) El punto de corte",
+"s12.x":"Se igualan las paramétricas, con un parámetro para cada recta.",
+"s12.n":"El punto de corte era el mismo punto A que leíamos en la continua de r.",
+"s13.t":"b) La perpendicular a las dos",
+"s13.x":"El producto vectorial "+mm(vU+" × "+vV)+" es perpendicular a las dos direcciones.",
+"s13.n":"Comprobación: <span style=\"white-space:nowrap\">(4, −6, 1)·(1, 1, 2) = 0</span> y <span style=\"white-space:nowrap\">(4, −6, 1)·(−2, −1, 2) = 0</span>.",
+"s14.t":"Pruébalo con tus rectas",
+"s14.x":"Escribe un punto y un vector de cada recta, o una recta y un punto.",
+"s14.n":"Cambia solo una componente y mira cómo pasa de un caso a otro.",
+"s14.o0":"Dos rectas","s14.o1":"Recta y punto",
+"fr_zero":"Un vector director no puede ser el vector cero.","fr_cut":"Se cortan en {0}, con λ = {1} y μ = {2}.",
+"fr_in":"P está en la recta, con λ = {0}.","fr_out":"P no está en la recta: ningún λ sirve para las tres coordenadas a la vez.",
+"fr_each":"λ que pide cada coordenada","fr_any":"cualquiera","fr_none":"ninguno",
+"f_k":"k =","f_a":"a =","f_x":"x =","f_y":"y =","f_t":"t =",
+"m0.q":"Halla <b>k</b> para que el punto P(7, −1, k) esté en la recta (x, y, z) = (1, 2, 3) + λ(2, −1, 2).",
+"m0_f":"Con x = 7 sale λ = 3, e y = −1 también da λ = 3. ¿Qué z toca con ese λ? {0} no.",
+"m0_ok":"✔ ¡Misión cumplida! 1 + 2λ = 7 da λ = 3, y z = 3 + 2·3 = 9.",
+"m0.more":"¿Para qué valores de m es (m, m, m) un punto de la recta? ¿Hay alguno?",
+"m1.q":"Halla <b>a</b> para que la recta (x − 1)/2 = y/a = (z + 1)/4 sea paralela a otra con vector director (−1, 3, −2).",
+"m1_f":"Con a = {0}, los vectores (2, {0}, 4) y (−1, 3, −2) no son proporcionales.",
+"m1_ok":"✔ ¡Misión cumplida! (2, −6, 4) = −2·(−1, 3, −2), por tanto a = −6.",
+"m1.more":"¿Basta con eso para decir que son paralelas, o podrían ser coincidentes? ¿Qué falta comprobar?",
+"m2.q":"La recta r pasa por A(1, 0, 2) con vector (1, 1, 0) y la recta s pasa por B(2, 3, k) con vector (0, 1, 1). Halla <b>k</b> para que <b>se corten</b>.",
+"m2_f":"Con k = {0}, el determinante vale {1} ≠ 0: las rectas se cruzan.",
+"m2_ok":"✔ ¡Misión cumplida! El determinante es k − 4, por tanto k = 4. Se cortan en (2, 1, 2).",
+"m2.more":"¿Qué pasa con los demás valores de k? ¿Pueden ser paralelas para algún k?",
+"m3.q":"De la recta dada por los planos x − y + z = 1 y 2x + y − z = 2, halla las coordenadas <b>x</b> e <b>y</b> del punto que tiene <b>z = 3</b>.",
+"m3_f":"El punto ({0}, {1}, 3) no cumple las dos ecuaciones.",
+"m3_ok":"✔ ¡Misión cumplida! Si sumas las ecuaciones, 3x = 3 y x = 1; después y = z = 3. El punto es (1, 3, 3).",
+"m3.more":"Haz ahora z = λ: ¿cuál es el vector director de la recta? Compruébalo con el producto vectorial de los normales.",
+"rs0.q":"Si dos rectas del espacio no se cortan, son paralelas.",
+"rs0.h":"Piensa en dos aristas de una caja que no se tocan.",
+"rs0.e":"A veces: también se pueden cruzar. En el espacio, dos rectas sin ningún punto común son paralelas solo si tienen la misma dirección.",
+"rs0.l0":"r es el eje X y s tiene vector (0, 1, 0). Punto de s: B = (",
+"rs0_no":"Con z = 0 la recta s está en el plano XY y corta el eje X en ({0}, 0, 0). Busca otro punto.",
+"rs0_cx":"✔ Con z = {0} las rectas ni se cortan ni son paralelas: se cruzan.",
+"rs1.q":"Si det("+vU+", "+vV+", "+vAB+") = 0, las dos rectas se cortan en un único punto.",
+"rs1.h":"¿Cuánto vale el determinante cuando "+vU+" y "+vV+" son proporcionales?",
+"rs1.e":"A veces: si los vectores directores son proporcionales, el determinante también vale 0 y las rectas son paralelas o coincidentes. Por eso la primera pregunta es la proporcionalidad.",
+"rs1.l0":"r es el eje X y s pasa por (0, 1, 0). Vector de s: v = (",
+"rs1_zero":"El vector director no puede ser el vector cero.",
+"rs1_det":"Con este vector el determinante vale {0}, no 0. Busca otro.",
+"rs1_cut":"Con este vector el determinante vale 0, pero las rectas sí se cortan. Busca un caso en el que no.",
+"rs1_cx":"✔ El vector es proporcional a (1, 0, 0): el determinante vale 0 y las rectas son paralelas.",
+"rs2.q":"Una recta tiene una única ecuación vectorial.",
+"rs2.h":"¿Puedes elegir otro punto de la misma recta?",
+"rs2.e":"Nunca: puedes cambiar el punto por cualquier otro de la recta y el vector por cualquiera proporcional. Dos ecuaciones muy distintas pueden ser la misma recta.",
+"rs3.q":"Dos rectas paralelas y distintas están contenidas en un mismo plano.",
+"rs3.h":"Piensa en el plano que pasa por A con las direcciones "+vU+" y "+vAB+".",
+"rs3.e":"Siempre: "+vU+" y "+vAB+" no son proporcionales y determinan un plano que pasa por A y contiene las dos rectas.",
+"e0.ctx":"Buscan un vector director de la recta (3 − x)/2 = (y + 1)/4 = z.",
+"e0.n0":"Carla","e0.n1":"Vicent",
+"e0.s0":"Es (2, 4, 1): son los denominadores.","e0.s1":"Es (−2, 4, 1).",
+"e0.w0":"La x aparece restando: (3 − x)/2 = (x − 3)/(−2). Antes de leer los denominadores, la x debe ir en positivo.",
+"e0.w1":"Porque la primera componente de un vector director siempre es negativa.",
+"e0.w2":"Porque cuando el punto tiene x = 3 hay que cambiar el signo de todo el vector.",
+"e0.frame":"Carla, los denominadores no se pueden leer directamente porque…",
+"e0.model":"Carla, en la ecuación continua la x debe ir sola y en positivo. Si multiplicas por −1 arriba y abajo, (3 − x)/2 = (x − 3)/(−2). Ahora sí: el vector es (−2, 4, 1) y el punto, (3, −1, 0).",
+"e1.ctx":"Estudian si se cortan r: (1, 2, 3) + λ(2, −1, 2) y s: (1, −1, 7) + λ(1, 1, −1).",
+"e1.n0":"Hugo","e1.n1":"Neus",
+"e1.s0":"Igualo: 1 + 2λ = 1 + λ da λ = 0, pero 2 − λ = −1 + λ no se cumple. No se cortan.",
+"e1.s1":"Con λ en r y μ en s, sale λ = 1 y μ = 2: se cortan en (3, 1, 5).",
+"e1.w0":"Cada recta necesita su parámetro. Con el mismo λ en las dos, solo buscas si pasan por allí «al mismo tiempo».",
+"e1.w1":"Porque el punto de corte siempre se calcula con λ = 1 y μ = 2.",
+"e1.w2":"Porque Hugo tendría que haber igualado solo las coordenadas x e y.",
+"e1.frame":"Hugo, tienes que usar dos letras distintas porque…",
+"e1.model":"Hugo, la λ de r y la de s no tienen nada que ver. Si pones la misma, preguntas si dos móviles coinciden en el mismo instante, y eso es un choque, no un corte. Con λ y μ el sistema tiene solución: λ = 1, μ = 2, y las rectas se cortan en (3, 1, 5).",
+"e2.ctx":"r pasa por A(0, 0, 0) con vector (1, 2, 1); s pasa por B(1, 1, 1) con vector (2, 4, 2).",
+"e2.n0":"Aina","e2.n1":"Pere",
+"e2.s0":"Los vectores son proporcionales y B no está en r: son paralelas.","e2.s1":"El determinante de "+vU+", "+vV+" y "+vAB+" vale 0: se cortan.",
+"e2.w0":"Con "+vV+" = 2"+vU+" el determinante tiene dos filas proporcionales y vale 0 esté donde esté B: no dice nada del corte.",
+"e2.w1":"Porque Pere ha calculado mal el determinante, que no vale 0.",
+"e2.w2":"Porque el determinante solo se puede usar si una recta pasa por el origen.",
+"e2.frame":"Pere, el determinante vale 0, pero eso no quiere decir que se corten porque…",
+"e2.model":"Pere, el determinante está bien calculado, pero antes había que mirar los vectores. Como (2, 4, 2) = 2·(1, 2, 1), las dos filas son proporcionales y el determinante sería 0 para cualquier B. Con la misma dirección, la pregunta es si B está en r: (1, 1, 1) no lo está, así que son paralelas.",
+"d1.q":"Una tubería va en línea recta desde A(0, 0, 1) en la dirección (1, 0, 0). Un cable debe pasar por B(2, 1, h) en la dirección (0, 1, 0). Las medidas son en metros y el cable debe quedar al menos a 0,3 m de la tubería. Elige la altura <b>más baja</b> que vale y di a qué <b>separación</b> queda.",
+"d1.lc":"h:","d1.l0":"separación =",
+"d1_cut":"Con h = 1 el determinante vale 0: el cable atraviesa la tubería en (2, 0, 1).","d1_low":"Con h = 1,2 se cruzan, pero solo a 0,2 m.","d1_s":"La altura es buena. Revisa la separación: en la vertical de (2, 0), la tubería va a 1 m y el cable a 1,5 m.",
+"d1_ok":"✔ ¡Bien decidido! Con h = 1,5 se cruzan a 0,5 m. Que se crucen es lo que queremos: no se tocan.",
+"d1.more":"¿Cuál sería la altura más baja posible si se pudiera elegir cualquier valor? ¿Y si el cable pasara por debajo?",
+"d2.q":"Dos drones salen a la vez. El primero, de (0, 0, 5) con velocidad (2, 1, 0); el segundo, de (10, 0, 5) con velocidad (−3, 1, 0). Distancias en metros y tiempo en segundos. <b>¿Chocan?</b> ¿En qué segundo pasa el primero por el punto de corte?",
+"d2.lc":"¿Chocan?","d2.l0":"t =","d2.c0":"No","d2.c1":"Sí",
+"d2_t":"Revisa el tiempo: iguala las x y las y, y halla λ.","d2_p":"Mira los dos parámetros: ¿cuánto vale λ y cuánto vale μ en el punto de corte?",
+"d2_ok":"✔ ¡Bien decidido! λ = μ = 2: los dos pasan por (4, 2, 5) en el segundo 2. Aquí sí hay choque.",
+"d2.more":"Si el segundo dron sale un segundo más tarde, ¿siguen cortándose las trayectorias? ¿Y chocan?"
+}};
+/* ===== utilitats comunes (idioma, canvas, colors) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LANG='ca';
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'—';
+function t(k,p){
+  let s=I18N[LANG]&&I18N[LANG][k]; if(s===undefined) s=I18N.ca[k]; if(s===undefined) return k;
+  return p?s.replace(/\{(\w+)\}/g,(m,n)=>p[n]!==undefined?p[n]:m):s;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  $$('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
+  $$('[data-i18n-aria]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.i18nAria));});
+  document.title=t('title');
+  $$('.langsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  document.dispatchEvent(new Event('langchange'));
+}
+function initLang(){
+  $$('.langsw button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.lang!==LANG) location.href=b.dataset.lang==='es'?'../es/rectes-espai/':'./';
+  }));
+}
+/* colors del tema (llegits del CSS, es refresquen si canvia el mode clar/fosc) */
+let _C=null;
+function C(){
+  if(_C) return _C;
+  const s=getComputedStyle(document.documentElement), g=n=>s.getPropertyValue(n).trim();
+  return _C={bg:g('--bg'),panel:g('--panel'),stage:g('--stage'),ink:g('--ink'),muted:g('--muted'),line:g('--line'),
+    pa:g('--pa'),pb:g('--pb'),ok:g('--ok'),warn:g('--warn'),chip:g('--chip'),
+    dark:matchMedia('(prefers-color-scheme: dark)').matches};
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{_C=null;document.dispatchEvent(new Event('themechange'));});
+/* canvas amb coordenades lògiques W×H i nitidesa en pantalles de molta densitat */
+function makeCanvas(cv,W,H,onResize){
+  cv.style.aspectRatio=W+'/'+H;
+  const o={cv,W,H,ctx:cv.getContext('2d'),s:1};
+  function fit(){
+    const r=cv.getBoundingClientRect(); if(!r.width) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.width*dpr*H/W);
+    o.s=cv.width/W; o.ctx.setTransform(o.s,0,0,o.s,0,0);
+    if(onResize) onResize();
+  }
+  new ResizeObserver(fit).observe(cv); fit();
+  o.pt=ev=>{const r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};};
+  return o;
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* nombres aleatoris amb llavor opcional i gaussians */
+function randn(){let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);}
+/* controls: crea un lliscador amb etiqueta i valor */
+function slider(host,{id,key,min,max,step,val,fmtv,on}){
+  const d=document.createElement('div');d.className='ctl';
+  d.innerHTML='<label for="'+id+'" data-i18n="'+key+'">'+key+'</label><output id="'+id+'-o"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+  host.appendChild(d);
+  const inp=d.querySelector('input'),out=d.querySelector('output');
+  const upd=()=>{out.textContent=fmtv?fmtv(+inp.value):inp.value;};
+  inp.addEventListener('input',()=>{upd();on&&on(+inp.value);});
+  upd();
+  return {el:d,inp,out,set(v){inp.value=v;upd();},get:()=>+inp.value,refresh:upd,disable(f){d.classList.toggle('off',f);inp.disabled=f;}};
+}
+
+/* ===== nivell Bàsic/Avançat, test autocorregit i utilitats (només recursos amb test) ===== */
+const QI18N={
+ca:{lvl_basic:"Bàsic",lvl_adv:"Avançat","aria.lvl":"Nivell de la pàgina","aria.quiz":"Test d'autoavaluació",
+quiz_eyebrow:"Autoavaluació",quiz_title:"Posa't a prova",check:"Comprova",reset_quiz:"Torna a començar el test",
+score:"Puntuació",answered:"respostes",correct:"Correcte.",wrong:"No exactament.",expected:"Resposta esperada:",ans_ph:"Escriu un número"},
+es:{lvl_basic:"Básico",lvl_adv:"Avanzado","aria.lvl":"Nivel de la página","aria.quiz":"Test de autoevaluación",
+quiz_eyebrow:"Autoevaluación",quiz_title:"Ponte a prueba",check:"Comprobar",reset_quiz:"Reiniciar el test",
+score:"Puntuación",answered:"respuestas",correct:"Correcto.",wrong:"No exactamente.",expected:"Respuesta esperada:",ans_ph:"Escribe un número"}};
+Object.assign(I18N.ca,QI18N.ca);Object.assign(I18N.es,QI18N.es);
+
+const App={level:'basic',hooks:[],answers:{}};
+try{const s=sessionStorage.getItem('ilde-level');if(s==='basic'||s==='adv')App.level=s;}catch(e){}
+const nf=(x,d=2)=>Number(x).toLocaleString(LANG==='es'?'es-ES':'ca-ES',{maximumFractionDigits:d});
+function fmtN(x){if(x===0)return'0';const a=Math.abs(x);if(a>=1e5||a<1e-2){const e=Math.floor(Math.log10(a));return nf(x/Math.pow(10,e),2)+'·10<sup>'+e+'</sup>';}return nf(x,a<10?2:a<1000?1:0);}
+const tt=(k,...a)=>t(k,Object.assign({},a));
+function fitCanvas(c,w,h){const d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x;}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function L(o){return typeof o==='string'?o:(o[LANG]||o.va||o.ca);}
+const parseNum=s=>Number(String(s).trim().replace(/\s/g,'').replace(',','.'));
+
+let QS=[];
+function renderQuiz(){
+  const box=$('#quiz');if(!box)return;
+  const qs=QS.filter(q=>q.lvl==='all'||q.lvl===App.level);
+  box.innerHTML='';let done=0,ok=0;
+  qs.forEach((q,i)=>{
+    const st=App.answers[q.id];
+    const card=document.createElement('div');card.className='qcard'+(st?(st.ok?' ok':' ko'):'');
+    const h=document.createElement('p');h.className='qtext';h.innerHTML='<b>'+(i+1)+'.</b> '+t(q.id+'.q');card.appendChild(h);
+    if(q.type==='mc'){
+      const o=document.createElement('div');o.className='opts';
+      for(let j=0;j<q.n;j++){
+        const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=t(q.id+'.o'+j);
+        if(st){b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===st.val)b.classList.add('wrong');}
+        b.onclick=()=>{App.answers[q.id]={val:j,ok:j===q.ans};renderQuiz();};
+        o.appendChild(b);
+      }
+      card.appendChild(o);
+    }else{
+      const row=document.createElement('div');row.className='numrow';
+      const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder=t('ans_ph');inp.setAttribute('aria-label',t('ans_ph'));
+      const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=t('check');
+      if(st){inp.value=st.raw;inp.disabled=true;b.disabled=true;}
+      const go=()=>{const v=parseNum(inp.value);if(!isFinite(v)||inp.value.trim()===''){inp.classList.add('bad');return;}
+        const okk=Math.abs(v-q.num)<=Math.abs(q.num)*(q.tol!==undefined?q.tol:0.03)+1e-12;
+        App.answers[q.id]={val:v,raw:inp.value,ok:okk};renderQuiz();};
+      b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+      row.append(inp);
+      if(q.u){const u=document.createElement('span');u.className='unit';u.textContent=t(q.id+'.u');row.append(u);}
+      row.append(b);card.appendChild(row);
+    }
+    if(st){
+      const f=document.createElement('p');f.className='fb';
+      const exp=q.type==='num'&&!st.ok?t('expected')+' <b>'+(q.sci?q.num.toExponential(2).replace('e+','·10^'):nf(q.num,Math.abs(q.num)>=100?0:3))+'</b>. ':'';
+      f.innerHTML=(st.ok?'<b>✔ '+t('correct')+'</b> ':'<b>✘ '+t('wrong')+'</b> ')+exp+t(q.id+'.e');
+      card.appendChild(f);done++;if(st.ok)ok++;
+    }
+    box.appendChild(card);
+  });
+  const sc=$('#score');if(sc)sc.innerHTML=t('score')+': <b>'+ok+' / '+qs.length+'</b> ('+done+' '+t('answered')+')';
+}
+function applyLevel(){
+  $$('[data-lvl]').forEach(e=>{e.hidden=!(e.dataset.lvl==='all'||e.dataset.lvl===App.level);});
+  $$('#lvlsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===App.level)));
+  renderQuiz();
+  App.hooks.forEach(f=>f());
+}
+function initQuiz(qs){
+  QS=qs;
+  $$('#lvlsw button').forEach(b=>b.addEventListener('click',()=>{App.level=b.dataset.level;try{sessionStorage.setItem('ilde-level',App.level);}catch(e){}applyLevel();}));
+  const r=$('#resetQuiz');if(r)r.addEventListener('click',()=>{App.answers={};renderQuiz();});
+  document.addEventListener('langchange',applyLevel);
+}
+
+/* ===== Raona-ho: motor compartit (missions, sempre/de vegades/mai, qui té raó, decideix) =====
+   Cada animació crida RZ.init({F, M, S, E, D, sim}) amb el seu contingut; el text específic va al seu diccionari I18N.
+   Claus per tarea <id>: .q (enunciat), .more (pregunta final), .h/.e (pista/explicació de S),
+   .ctx .n0 .n1 .s0 .s1 .w0 .w1 .w2 .frame .model (E; w0 és sempre la raó correcta), .l0.. (etiquetes de camps de D). */
+const RZC={
+ca:{rz_eyebrow:"Raona-ho",rz_title:"Pensa abans de tocar",
+rz_intro:"Quatre maneres d'exprimir el simulador: problemes al revés, afirmacions per a desmuntar, errors d'uns altres i decisions de la vida real. El simulador fa de jutge.",
+"aria.rz":"Tipus d'activitat",rz_tM:"🎯 Missions",rz_tS:"Sempre, de vegades o mai?",rz_tE:"Qui té raó?",rz_tD:"Decideix",
+mission:"Missió",to_sim:"Mostra-ho al simulador",rz_bad:"Escriu nombres vàlids als requadres.",rz_pick:"Tria una opció.",
+rz_done:"✔ Missió complida!",rz_cx_ok:"✔ Contraexemple trobat.",rz_dec_ok:"✔ Ben decidit!",
+m_count:"Missions complides: {0} de {1}",
+s_S:"Sempre",s_D:"De vegades",s_M:"Mai",s_ok:"✔ Correcte.",s_wrong:"✘ Torna-ho a pensar. {0}",
+s_cx_ask:"Ara demostra-ho: troba un cas on <b>no</b> es complisca.",s_count:"Afirmacions resoltes: {0} de {1}",
+e_who:"Qui té raó?",e_both:"Tots dos",e_none:"Cap dels dos",e_why:"Per què?",e_ok:"✔ Exacte.",e_ko:"✘ No ho és. Torna a llegir el que diu cadascú.",
+e_ko2:"✘ Aquesta raó no explica l'error. Prova una altra.",e_write:"Ara explica-li-ho a qui s'ha equivocat, amb les teues paraules:",
+e_model_btn:"Compara amb una resposta model",e_model:"Una resposta possible:"},
+es:{rz_eyebrow:"Razónalo",rz_title:"Piensa antes de tocar",
+rz_intro:"Cuatro maneras de exprimir el simulador: problemas al revés, afirmaciones para desmontar, errores ajenos y decisiones de la vida real. El simulador hace de juez.",
+"aria.rz":"Tipo de actividad",rz_tM:"🎯 Misiones",rz_tS:"¿Siempre, a veces o nunca?",rz_tE:"¿Quién tiene razón?",rz_tD:"Decide",
+mission:"Misión",to_sim:"Muéstralo en el simulador",rz_bad:"Escribe números válidos en los recuadros.",rz_pick:"Elige una opción.",
+rz_done:"✔ ¡Misión cumplida!",rz_cx_ok:"✔ Contraejemplo encontrado.",rz_dec_ok:"✔ ¡Bien decidido!",
+m_count:"Misiones cumplidas: {0} de {1}",
+s_S:"Siempre",s_D:"A veces",s_M:"Nunca",s_ok:"✔ Correcto.",s_wrong:"✘ Vuelve a pensarlo. {0}",
+s_cx_ask:"Ahora demuéstralo: encuentra un caso en el que <b>no</b> se cumpla.",s_count:"Afirmaciones resueltas: {0} de {1}",
+e_who:"¿Quién tiene razón?",e_both:"Los dos",e_none:"Ninguno",e_why:"¿Por qué?",e_ok:"✔ Exacto.",e_ko:"✘ No es así. Vuelve a leer lo que dice cada uno.",
+e_ko2:"✘ Esa razón no explica el error. Prueba otra.",e_write:"Ahora explícaselo a quien se ha equivocado, con tus palabras:",
+e_model_btn:"Compara con una respuesta modelo",e_model:"Una respuesta posible:"}};
+Object.assign(I18N.ca,RZC.ca);Object.assign(I18N.es,RZC.es);
+
+const RZ=(()=>{
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const s=String(v==null?'':v).trim();if(!s)return null;const x=parseNum(s);return Number.isFinite(x)?x:null;};
+const Mt=m=>m?tt(m.k,...(typeof m.p==='function'?m.p():(m.p||[]))):'';
+const has=k=>t(k)!==k;
+let cfg={},F={},sh=false;
+const KINDS=['M','S','E','D'];
+function fdef(f){return typeof f==='string'?(F[f]||{l:f}):f;}
+function mkst(task){task.st=Object.assign({v:(task.f||[]).map(()=>''),ok:false,msg:null,pick:null,choice:null,cxOk:false,cxMsg:null,who:null,why:null,txt:'',model:false},{});return task;}
+function fieldsHTML(task){return (task.f||[]).map((f,i)=>{const d=fdef(f);
+  return '<label class="pairin">'+(d.l?t(d.l)+' ':'')+'<input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+esc(task.st.v[i])+'">'+(d.u?'<span>'+d.u+'</span>':'')+'</label>';}).join(' ');}
+function bind(el,task,go){$$('input[data-i]',el).forEach(i=>{i.oninput=()=>{task.st.v[+i.dataset.i]=i.value;};i.onkeydown=e=>{if(e.key==='Enter'&&go)go();};});}
+function vals(task){const v=task.st.v.map(num);return v.some(x=>x===null)?null:v;}
+function simBtn(task){return (task.sim!==null&&(task.sim||cfg.sim))?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'';}
+function goSim(task,v){const f=task.sim||cfg.sim;if(f)f(v,task);}
+function show(el){el.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});}
+
+function renderM(){
+  const box=$('#rzM'),L=cfg.M||[];if(!box)return;const done=L.filter(m=>m.st.ok).length;
+  box.innerHTML='<p class="score">'+tt('m_count',done,L.length)+'</p>'+L.map((m,i)=>
+    '<div class="task'+(m.st.ok?' done':'')+'" data-id="'+m.id+'"><p class="q"><b>'+t('mission')+' '+(i+1)+'.</b> '+t(m.id+'.q')+'</p>'+
+    '<div class="row">'+fieldsHTML(m)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(m)+'</div>'+
+    '<p class="msg '+(m.st.msg?(m.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(m.st.msg)+'</p>'+
+    (m.st.ok&&has(m.id+'.more')?'<p class="more">'+t(m.id+'.more')+'</p>':'')+'</div>').join('');
+  L.forEach(m=>{const el=$('.task[data-id="'+m.id+'"]',box);
+    const go=()=>{const v=vals(m);if(!v){m.st.msg={k:'rz_bad'};m.st.ok=false;renderM();return;}
+      const f=m.chk(v,m.st.v);m.st.ok=!f;m.st.msg=f||(m.ok?m.ok(v,m.st.v):{k:'rz_done'});renderM();};
+    bind(el,m,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=vals(m);if(v)goSim(m,v);else{m.st.msg={k:'rz_bad'};renderM();}};});
+}
+
+function renderS(){
+  const box=$('#rzS'),L=cfg.S||[];if(!box)return;
+  const fin=s=>s.st.ok&&(s.ans!=='D'||s.st.cxOk),done=L.filter(fin).length;
+  box.innerHTML='<p class="score">'+tt('s_count',done,L.length)+'</p>'+L.map(s=>{
+    const st=s.st;
+    let h='<div class="task'+(fin(s)?' done':'')+'" data-id="'+s.id+'"><p class="q">'+t(s.id+'.q')+'</p><div class="sdm">'+
+      ['S','D','M'].map(c=>'<button class="opt" type="button" data-c="'+c+'" aria-pressed="'+(st.choice===c)+'"'+(st.ok?' disabled':'')+'>'+t('s_'+c)+'</button>').join('')+'</div>';
+    if(typeof s.sim==='function')h+='<div class="row"><button class="btn" type="button" data-act="ssim">'+t('to_sim')+'</button></div>';
+    if(st.choice&&!st.ok)h+='<p class="msg bad">'+tt('s_wrong',t(s.id+'.h'))+'</p>';
+    if(st.ok){h+='<p class="msg good">'+t('s_ok')+'</p>';
+      if(s.ans==='D'&&!st.cxOk){h+='<p>'+t('s_cx_ask')+'</p><div class="row">'+fieldsHTML(s)+'<button class="btn primary" type="button" data-act="cx">'+t('check')+'</button></div>';
+        if(st.cxMsg)h+='<p class="msg bad">'+Mt(st.cxMsg)+'</p>';}
+      if(st.cxOk)h+='<p class="msg good">'+Mt(st.cxMsg)+'</p>';
+      if(fin(s))h+='<p class="idea">'+t(s.id+'.e')+'</p>';}
+    return h+'</div>';}).join('');
+  L.forEach(s=>{const el=$('.task[data-id="'+s.id+'"]',box);
+    $$('.sdm .opt',el).forEach(b=>b.onclick=()=>{s.st.choice=b.dataset.c;s.st.ok=b.dataset.c===s.ans;renderS();});
+    const ss=$('[data-act=ssim]',el);if(ss)ss.onclick=()=>s.sim([],s);
+    const cb=$('[data-act=cx]',el);if(cb){
+      const go=()=>{const v=vals(s);if(!v){s.st.cxMsg={k:'rz_bad'};renderS();return;}
+        const f=s.cx(v,s.st.v);s.st.cxOk=!f;s.st.cxMsg=f||(s.cxok?s.cxok(v,s.st.v):{k:'rz_cx_ok'});renderS();if(!f){const g=s.cxsim===undefined?cfg.sim:s.cxsim;if(g)g(v,s);}};
+      bind(el,s,go);cb.onclick=go;}
+  });
+}
+
+function renderE(){
+  const box=$('#rzE'),L=cfg.E||[];if(!box)return;
+  box.innerHTML=L.map(e=>{const st=e.st,whoOk=st.who===e.who,whyOk=whoOk&&st.why===0;
+    const names=[t(e.id+'.n0'),t(e.id+'.n1'),t('e_both'),t('e_none')];
+    let h='<div class="task'+(whyOk?' done':'')+'" data-id="'+e.id+'"><p class="q">'+t(e.id+'.ctx')+'</p>'+
+      '<div class="who"><div class="bubble"><b>'+names[0]+'</b>'+t(e.id+'.s0')+'</div><div class="bubble"><b>'+names[1]+'</b>'+t(e.id+'.s1')+'</div></div>'+
+      '<p class="q"><b>1.</b> '+t('e_who')+'</p><div class="whobtn">'+names.map((n,i)=>'<button class="opt" type="button" data-who="'+i+'" aria-pressed="'+(st.who===i)+'"'+(whoOk?' disabled':'')+'>'+n+'</button>').join('')+'</div>';
+    if(st.who!==null)h+='<p class="msg '+(whoOk?'good':'bad')+'">'+t(whoOk?'e_ok':'e_ko')+'</p>';
+    if(whoOk){h+='<p class="q"><b>2.</b> '+t('e_why')+'</p><div class="whyopts">'+e.order.map(i=>'<button class="opt" type="button" data-why="'+i+'" aria-pressed="'+(st.why===i)+'"'+(whyOk?' disabled':'')+'>'+t(e.id+'.w'+i)+'</button>').join('')+'</div>';
+      if(st.why!==null)h+='<p class="msg '+(whyOk?'good':'bad')+'">'+t(whyOk?'e_ok':'e_ko2')+'</p>';}
+    if(whyOk){h+='<p class="q"><b>3.</b> '+t('e_write')+'</p><textarea placeholder="'+esc(t(e.id+'.frame'))+'" aria-label="'+esc(t('e_write'))+'">'+esc(st.txt)+'</textarea>'+
+      '<div class="row"><button class="btn" type="button" data-act="model">'+t('e_model_btn')+'</button>'+((e.sim||cfg.sim)&&e.sim!==null?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'')+'</div>';
+      if(st.model)h+='<div class="model"><b>'+t('e_model')+'</b> '+t(e.id+'.model')+'</div>';}
+    return h+'</div>';}).join('');
+  L.forEach(e=>{const el=$('.task[data-id="'+e.id+'"]',box);
+    $$('[data-who]',el).forEach(b=>b.onclick=()=>{e.st.who=+b.dataset.who;e.st.why=null;renderE();});
+    $$('[data-why]',el).forEach(b=>b.onclick=()=>{e.st.why=+b.dataset.why;renderE();});
+    const ta=$('textarea',el);if(ta)ta.oninput=()=>{e.st.txt=ta.value;};
+    const mb=$('[data-act=model]',el);if(mb)mb.onclick=()=>{e.st.model=true;renderE();};
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>goSim(e,e.args||[]);});
+}
+
+function renderD(){
+  const box=$('#rzD'),L=cfg.D||[];if(!box)return;
+  box.innerHTML=L.map(d=>{
+    let h='<div class="task'+(d.st.ok?' done':'')+'" data-id="'+d.id+'"><p class="q">'+t(d.id+'.q')+'</p><div class="row">';
+    if(d.chips)h+='<span class="pairin">'+t(d.id+'.lc')+'</span><div class="chips">'+d.chips.vals.map(x=>'<button class="chip" type="button" data-pick="'+x+'" aria-pressed="'+(d.st.pick===x)+'">'+(d.chips.fmt?d.chips.fmt(x):String(x).replace('.',','))+(d.chips.u?' '+t(d.chips.u):'')+'</button>').join('')+'</div>';
+    h+=fieldsHTML(d)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(d)+'</div>';
+    h+='<p class="msg '+(d.st.msg?(d.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(d.st.msg)+'</p>';
+    if(d.st.ok&&has(d.id+'.more'))h+='<p class="more">'+t(d.id+'.more')+'</p>';
+    return h+'</div>';}).join('');
+  L.forEach(d=>{const el=$('.task[data-id="'+d.id+'"]',box);
+    $$('[data-pick]',el).forEach(b=>b.onclick=()=>{d.st.pick=+b.dataset.pick;renderD();});
+    const args=()=>{const v=vals(d);if(!v)return null;return d.chips?[d.st.pick].concat(v):v;};
+    const go=()=>{if(d.chips&&d.st.pick===null){d.st.msg={k:'rz_pick'};d.st.ok=false;renderD();return;}
+      const v=args();if(!v){d.st.msg={k:'rz_bad'};d.st.ok=false;renderD();return;}
+      const f=d.chk(v,d.st.v);d.st.ok=!f;d.st.msg=f||(d.ok?d.ok(v,d.st.v):{k:'rz_dec_ok'});renderD();};
+    bind(el,d,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=args();goSim(d,v||[]);};});
+}
+function render(){renderM();renderS();renderE();renderD();}
+function init(c){
+  cfg=c;F=c.F||{};
+  KINDS.forEach(k=>(cfg[k]||[]).forEach(mkst));
+  (cfg.E||[]).forEach(e=>{e.order=[0,1,2].sort(()=>Math.random()-.5);});
+  const first=KINDS.find(k=>(cfg[k]||[]).length)||'M';let tab=first;
+  $$('#rztabs button').forEach(b=>{const k=b.dataset.t;if(!(cfg[k]||[]).length){b.hidden=true;return;}
+    b.setAttribute('aria-pressed',String(k===tab));
+    b.onclick=()=>{tab=k;$$('#rztabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});};});
+  KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});
+  App.hooks.push(render);
+}
+return {init,show,render};
+})();
+
+(function(){
+/* ---- notació ---- */
+const n=x=>{const y=Math.round(x*100)/100;return String(Object.is(y,-0)?0:y).replace('.',',').replace('-','−');};
+const pt=a=>'('+a.map(n).join(a.some(x=>Math.abs(x-Math.round(x))>.004)?'; ':', ')+')';
+const FR=(a,b)=>'<span class="f"><span>'+a+'</span><span>'+b+'</span></span>';
+const SYS=r=>'<span class="sys"><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M9 1C4 1 5 8 5 20V38C5 46 4 50 1 50C4 50 5 54 5 62V80C5 92 4 99 9 99"/></svg><span>'+r.map(x=>'<span>'+x+'</span>').join('')+'</span></span>';
+const DET=r=>'<span class="det" style="grid-template-columns:repeat('+r[0].length+',auto)">'+r.flat().map(x=>'<span>'+(typeof x==='number'?n(x):x)+'</span>').join('')+'</span>';
+const EQ=(...h)=>'<div class="m">'+h.join(' ')+'</div>',par=k=>k<0?'('+n(k)+')':n(k);
+const x=it('x'),y=it('y'),z=it('z'),good=s=>'<p class="good">'+s+'</p>',bad=s=>'<p class="bad">'+s+'</p>';
+/* ---- àlgebra ---- */
+const add=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]),sub=(a,b)=>add(a,b,-1),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(a,k)=>a.map(v=>v*k),len=a=>Math.hypot(...a);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],det=(a,b,c)=>dot(a,cross(b,c)),isZ=a=>len(a)<1e-9;
+/* ---- dades dels exemples ---- */
+const A=[1,2,3],u=[2,-1,2],R=k=>add(A,u,k),v2=[1,1,-1],Bk=k=>[1,-1,k];
+const pA=[1,2,1],pu=[1,1,2],pB=[3,3,-1],pv=[-2,-1,2],pw=[4,-6,1],CA=[1,0,4],cu=[2,0,0];
+const CASES=[{B:[3,0,4],v:[2,0,0]},{B:[2.5,0,0],v:[2,0,0]},{B:[4,0,1],v:[0,0,2]},{B:[4,1,0],v:[0,2,0]}];
+const P={lam:0,pq:0,pl:2,cas:3,h:0,k:5,t:0,one:0};
+const Fr={A:[1,2,3],u:[2,-1,2],B:[1,-1,7],v:[1,1,-1],P:[5,0,7]};
+/* ---- objectes d'escena ---- */
+const line=(p,d,a,b,c,l,o={})=>({T:'line',a:add(p,d,a),b:add(p,d,b),c,l,w:4,al:1,...o});
+const vec=(a,b,c,l,o={})=>({T:'vec',a,b,c,l,al:1,...o}),dt=(p,c,l,o={})=>({T:'dot',a:p,c,l,al:1,...o});
+const seg=(a,b,c,l,o={})=>({T:'seg',a,b,c,l,al:1,...o}),dron=(p,c)=>({T:'dron',a:p,c,al:1});
+const quad=(m,e,f)=>[add(add(m,e),f),add(sub(m,e),f),sub(sub(m,e),f),sub(add(m,e),f)];
+const vD={c:[2.5,1,3.15],r:5.4,az:-58,el:18},vC={c:[2,1.6,2],r:4.3,az:-62,el:22},vE={c:[1.7,1.8,1],r:4.7,az:-35,el:20};
+const GD={x:[-2,6],y:[-2,4],ax:[6.4,4.4,7.1],st:1},GE={...GD,ax:[6.4,4.4,4]};
+const cubE=[];for(const a of[0,4])for(const b of[0,4])cubE.push([[0,a,b],[4,a,b]],[[a,0,b],[a,4,b]],[[a,b,0],[a,b,4]]);
+const cub=()=>Object.fromEntries(cubE.map((e,i)=>['q'+i,seg(e[0],e[1],'axis','',{solid:1,al:.45})]));
+const baseR=()=>({r:line(A,u,-1.35,2.3,'r','r'),A:dt(A,'r','A')});
+/* ---- casos lliures ---- */
+function cls(){const{A:a,u:d,B:b,v:e}=Fr;if(isZ(d)||isZ(e))return{c:-1};const w=cross(d,e),AB=sub(b,a);
+  if(isZ(w))return{c:isZ(cross(AB,d))?0:1,D:0};const D=dot(w,AB);if(Math.abs(D)>1e-9)return{c:3,D};
+  const l=det(AB,e,w)/dot(w,w),m=det(AB,d,w)/dot(w,w);return{c:2,D:0,l,m,X:add(a,d,l)};}
+function fit(){const K=cls(),ps=P.one?[Fr.A,add(Fr.A,Fr.u),Fr.P]:[Fr.A,add(Fr.A,Fr.u),Fr.B,add(Fr.B,Fr.v)];if(!P.one&&K.X&&len(K.X)<40)ps.push(K.X);
+  const all=ps.concat([[0,0,0]]),lo=[0,1,2].map(i=>Math.min(...all.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(p=>p[i])));
+  const r=Math.max(3.6,len(sub(hi,lo))/2*1.32),st=Math.max(1,Math.ceil(2*r/12));
+  const g=(i)=>[Math.floor((lo[i]-1)/st)*st,Math.ceil((hi[i]+1)/st)*st];
+  return{K,view:{c:mul(add(lo,hi),.5),r,az:-58,el:20},G:{x:g(0),y:g(1),ax:hi.map(h=>Math.max(1.5,h+1)),st},L:r*.95};}
+const through=(p,d,c,L,c0)=>{const k=1/len(d),m=dot(sub(c0,p),d)*k*k;return[m-L*k,m+L*k];};
+/* ---- passos ---- */
+const yn=b=>t(b?'si':'no');
+const tblCas=(c,r1,r2)=>'<table><tr><td>'+t('q1')+'</td><td>'+yn(c<2)+'</td></tr><tr><td>'+t(c<2?'q2a':'q2b')+'</td><td>'+yn(c===0||c===2)+'</td></tr><tr><td>'+mm(t('rang')+'('+vU+', '+vV+')')+'</td><td>'+r1+'</td></tr><tr><td>'+mm(t('rang')+'('+vU+', '+vV+', '+vAB+')')+'</td><td>'+r2+'</td></tr></table><p><b>'+t('cas'+c)+'.</b> '+t('cas'+c+'.d')+'</p>';
+const STEPS=[
+{ch:0,view:vD,sl:['lam',-1.2,2.2,.1,'λ'],auto:['lam',0,2,4200],
+ live:()=>EQ(it('X'),'= (1, 2, 3) +','<b>'+par(P.lam)+'</b>','· (2, −1, 2)')+EQ(it('X'),'=','<b class="cr">'+pt(R(P.lam))+'</b>'),
+ sc:()=>({r:line(A,u,Math.min(0,P.lam),Math.max(P.lam,.001),'r',''),A:dt(A,'r','A'),u:vec(A,add(A,u),'r','u'),d:dron(R(P.lam),'r')})},
+{ch:0,view:vD,sl:['lam',-1.2,2.2,.1,'λ'],auto:['lam',0,1.8,3200],
+ live:()=>EQ(vv('OX','co'),'=',vv('OA'),'+',la,vU)+EQ(pt(R(P.lam)),'= (1, 2, 3) +',par(P.lam),'· (2, −1, 2)'),
+ sc:()=>({...baseR(),oa:vec([0,0,0],A,'axis',''),ox:vec([0,0,0],R(P.lam),'o',''),u:vec(A,add(A,u),'r','u'),X:dt(R(P.lam),'o','X')})},
+{ch:1,view:vD,sl:['lam',-1.2,2.2,.1,'λ'],auto:['lam',-1,2,4200],
+ live:()=>EQ('('+x+', '+y+', '+z+') = (1, 2, 3) + '+la+'(2, −1, 2)')+EQ(SYS([x+' = 1 + 2'+la+' = <b>'+n(1+2*P.lam)+'</b>',y+' = 2 − '+la+' = <b>'+n(2-P.lam)+'</b>',z+' = 3 + 2'+la+' = <b>'+n(3+2*P.lam)+'</b>'])),
+ sc:()=>{const X=R(P.lam),fl=[X[0],X[1],0];return{...baseR(),X:dt(X,'o','X'),c1:seg([0,0,0],[X[0],0,0],'o','',{solid:1}),c2:seg([X[0],0,0],fl,'o','',{solid:1}),c3:seg(fl,X,'o','',{solid:1})};}},
+{ch:1,view:vD,seg:['pq',()=>[mm(it('P')+'(5, 0, 7)'),mm(it('Q')+'(3, 1, 4)')]],cyc:[0,1],ini:0,
+ live:()=>{const q=P.pq?[3,1,4]:[5,0,7],g=sub(q,A).map((k,i)=>k/u[i]);return EQ(FR(x+' − 1','2'),'=',FR(y+' − 2','−1'),'=',FR(z+' − 3','2'))+EQ(FR(q[0]+' − 1','2'),'= <b>'+n(g[0])+'</b>,&ensp;',FR(q[1]+' − 2','−1'),'= <b>'+n(g[1])+'</b>,&ensp;',FR(q[2]+' − 3','2'),'= <b>'+n(g[2])+'</b>')+(P.pq?bad(t('s3.ko')):good(t('s3.ok')));},
+ sc:()=>({...baseR(),P:dt([5,0,7],P.pq?'axis':'ok','P'),Q:dt([3,1,4],P.pq?'no':'axis','Q'),g:seg([3,1,4],[3,1,5],'no','',{al:P.pq?1:0})})},
+{ch:1,view:vD,seg:['pl',()=>[t('s4.o0'),t('s4.o1'),t('s4.o2')]],cyc:[0,1,2],ini:2,
+ live:()=>EQ(it('r')+':',SYS(['<span class="cr" style="opacity:'+(P.pl===1?.35:1)+'">'+x+' + 2'+y+' − 5 = 0</span>','<span class="ct" style="opacity:'+(P.pl===0?.35:1)+'">2'+y+' + '+z+' − 7 = 0</span>'])),
+ sc:()=>({...baseR(),p1:{T:'plane',n:[1,2,0],d:5,q:quad([2,1.5,4],[2.9,-1.45,0],[0,0,3.6]),c:'r',al:P.pl===1?0:1},p2:{T:'plane',n:[0,2,1],d:7,q:quad([2,1.5,4],[3.1,0,0],[0,1.6,-3.2]),c:'t',al:P.pl===0?0:1}})},
+{ch:2,view:vC,cube:1,seg:['cas',()=>[0,1,2,3].map(c=>t('cas'+c))],cyc:[0,1,2,3],ini:3,
+ live:()=>tblCas(P.cas,P.cas<2?1:2,[1,2,2,3][P.cas]),
+ sc:()=>{const c=CASES[P.cas];return{...cub(),r:line([0,0,4],[1,0,0],-1,5,'r','r',{w:P.cas?4:9}),s:{T:'line',a:c.B.map((k,i)=>c.v[i]?-1:k),b:c.B.map((k,i)=>c.v[i]?5:k),c:'s',l:P.cas?'s':'',w:4,al:1},u:vec(CA,add(CA,cu),'r','u',{al:P.cas?1:0}),v:vec(c.B,add(c.B,c.v),'s','v',{al:P.cas?1:0}),ab:vec(CA,c.B,'o','AB'),A:dt(CA,'r','A'),B:dt(c.B,'s','B'),X:dt([4,0,4],'ink','P',{al:P.cas===2?1:0})};}},
+{ch:2,view:vC,cube:1,sl:['h',0,5,.1,'s6.l'],auto:['h',0,4,5200],
+ live:()=>{const D=4*(P.h-4),o=Math.abs(D)<1e-6;return EQ('det =',DET([[2,0,0],[0,2,0],[3,0,P.h-4]]),'= <b>'+n(D)+'</b>')+'<p>'+t('vol')+'<b>'+n(Math.abs(D))+'</b></p>'+(o?good(t('s6.ok')):bad(t('s6.ko')));},
+ sc:()=>{const B=[4,0,P.h],w=[0,2,0];return{...cub(),r:line([0,0,4],[1,0,0],-1,5,'r','r'),s:line([4,0,P.h],[0,1,0],-1,5,'s','s'),bx:{T:'box',a:CA,e:cu,f:w,g:sub(B,CA),c:'o',al:1},u:vec(CA,add(CA,cu),'r','u'),v:vec(B,add(B,w),'s','v'),ab:vec(CA,B,'o','AB'),A:dt(CA,'r','A'),B:dt(B,'s','B'),X:dt([4,0,4],'ink','',{al:Math.abs(P.h-4)<.01?1:0})};}},
+{ch:3,view:vD,sl:['k',4,9,.5,'k'],auto:['k',4,7,4800],
+ live:()=>{const D=3*P.k-21;return EQ(DET([[2,-1,2],[1,1,-1],[0,-3,it('k')+' − 3']]),'= 3'+it('k')+' − 21 = <b>'+n(D)+'</b>')+(D===0?good(t('s7.ok')):bad(tt('s7.ko',n(Math.abs(P.k-7)))));},
+ sc:()=>({r:line(A,u,-1.3,2.1,'r','r'),s:line(Bk(P.k),v2,-.4,4,'s','s'),A:dt(A,'r','A'),B:dt(Bk(P.k),'s','B'),g:seg([3,1,5],[3,1,P.k-2],'o',P.k===7?'':n(Math.abs(P.k-7))+' m',{solid:1}),X:dt([3,1,5],'ink','',{al:P.k===7?1:0})})},
+{ch:3,view:{...vD,az:-48},
+ live:()=>EQ(SYS(['1 + 2'+la+' = 1 + '+mu,'2 − '+la+' = −1 + '+mu,'3 + 2'+la+' = 7 − '+mu]))+EQ('⇒ <b>'+la+' = 1, '+mu+' = 2</b>')+EQ('⇒ <b>'+it('P')+'(3, 1, 5)</b>'),
+ sc:()=>({r:line(A,u,-1.3,2.1,'r','r'),s:line(Bk(7),v2,-.4,4,'s','s'),A:dt(A,'r','A'),B:dt(Bk(7),'s','B'),u:vec(A,add(A,u),'r','u'),v:vec(Bk(7),add(Bk(7),v2,2),'s','2v'),X:dt([3,1,5],'ink','P')})},
+{ch:3,view:{...vD,az:-48},sl:['t',0,2.5,.05,'s9.l',' s'],auto:['t',0,2.5,8000],
+ live:()=>{const a=R(P.t),b=add(Bk(7),v2,P.t);return '<table><tr><td class="cr">Dron 1</td><td class="m">'+pt(a)+'</td></tr><tr><td class="cs">Dron 2</td><td class="m">'+pt(b)+'</td></tr><tr><td>'+t('s9.s')+'</td><td class="m">'+n(len(sub(a,b)))+' m</td></tr></table>';},
+ sc:()=>({r:line(A,u,-.3,2.5,'r','r',{w:2.5}),s:line(Bk(7),v2,-.4,4,'s','s',{w:2.5}),g:seg(R(P.t),add(Bk(7),v2,P.t),'o',''),X:dt([3,1,5],'ink','P'),d1:dron(R(P.t),'r'),d2:dron(add(Bk(7),v2,P.t),'s')})},
+{ch:4,view:vE,G:GE,
+ live:()=>EQ('<span class="cr">'+it('r')+':</span>',x+' − 1 = '+y+' − 2 =',FR(z+' − 1','2'))+EQ('<span class="cs">'+it('s')+':</span>',FR(x+' − 3','−2'),'=',FR(y+' − 3','−1'),'=',FR(z+' + 1','2')),
+ sc:()=>({r:line(pA,pu,-1.5,1.5,'r','r'),s:line(pB,pv,-.7,2.2,'s','s')})},
+{ch:4,view:vE,G:GE,
+ live:()=>EQ(it('A')+'(1, 2, 1),',vU,'= (1, 1, 2)')+EQ(it('B')+'(3, 3, −1),',vV,'= (−2, −1, 2)')+EQ(vAB,'= (2, 1, −2)')+EQ(DET([[1,1,2],[-2,-1,2],[2,1,-2]]),'= <b>0</b>')+good(t('s11.ok')),
+ sc:()=>({r:line(pA,pu,-1.5,1.5,'r','r'),s:line(pB,pv,-.7,2.2,'s','s'),pl:{T:'plane',n:pw,d:dot(pw,pA),q:quad([1.7,2.1,.3],[1.5,1.15,.9],[-1.25,-.55,1.7]),c:'o',al:.8},u:vec(pA,add(pA,pu),'r','u'),v:vec(pB,add(pB,pv,.5),'s','½v'),A:dt(pA,'r','A'),B:dt(pB,'s','B')})},
+{ch:4,view:vE,G:GE,
+ live:()=>EQ(SYS(['1 + '+la+' = 3 − 2'+mu,'2 + '+la+' = 3 − '+mu,'1 + 2'+la+' = −1 + 2'+mu]))+EQ('⇒ <b>'+la+' = 0, '+mu+' = 1</b>')+EQ('⇒ <b>'+it('P')+'(1, 2, 1)</b>'),
+ sc:()=>({r:line(pA,pu,-1.5,1.5,'r','r'),s:line(pB,pv,-.7,2.2,'s','s'),B:dt(pB,'s','B'),v:vec(pB,add(pB,pv),'s','v'),X:dt(pA,'ink','P')})},
+{ch:4,view:{c:[1.4,1.8,1],r:5.4,az:8,el:16},G:GE,
+ live:()=>EQ(vU,'×',vV,'=',DET([[vv('i'),vv('j'),vv('k')],[1,1,2],[-2,-1,2]]),'= <b>(4, −6, 1)</b>')+EQ('<span class="ct">'+it('t')+':</span>',FR(x+' − 1','4'),'=',FR(y+' − 2','−6'),'=',FR(z+' − 1','1')),
+ sc:()=>({r:line(pA,pu,-1.5,1.5,'r','r'),s:line(pB,pv,-.7,2.2,'s','s'),t:line(pA,pw,-.5,.55,'t','t'),o1:{T:'right',a:pA,e:mul(pw,1/len(pw)),f:mul(pu,1/len(pu)),al:1},o2:{T:'right',a:pA,e:mul(pw,-1/len(pw)),f:mul(pv,1/len(pv)),al:1},X:dt(pA,'ink','P')})},
+{ch:5,free:1,get view(){return fit().view;},get G(){return fit().G;},seg:['one',()=>[t('s14.o0'),t('s14.o1')]],
+ live:()=>{const K=cls();if(P.one){if(isZ(Fr.u))return bad(t('fr_zero'));const ls=Fr.P.map((p,i)=>Fr.u[i]?(p-Fr.A[i])/Fr.u[i]:Math.abs(p-Fr.A[i])<1e-9?'*':null),nu=ls.filter(q=>typeof q==='number'),ok=!ls.includes(null)&&nu.every(q=>Math.abs(q-nu[0])<1e-9);
+   return '<p>'+t('fr_each')+'</p><table>'+['x','y','z'].map((c,i)=>'<tr><td>'+mm(it(c))+'</td><td class="m">'+(ls[i]==='*'?t('fr_any'):ls[i]===null?t('fr_none'):n(ls[i]))+'</td></tr>').join('')+'</table>'+(ok?good(tt('fr_in',n(nu[0]))):bad(t('fr_out')));}
+  if(K.c<0)return bad(t('fr_zero'));const r=K.c===0?[1,1]:K.c===1?[1,2]:K.c===2?[2,2]:[2,3];
+  return (K.c>1?EQ('det(',vU+',',vV+',',vAB,') = <b>'+n(K.D)+'</b>'):'')+tblCas(K.c,r[0],r[1])+(K.X?good(tt('fr_cut',pt(K.X),n(K.l),n(K.m))):'');},
+ sc:()=>{const f=fit(),o={};if(!isZ(Fr.u)){const[a,b]=through(Fr.A,Fr.u,0,f.L,f.view.c);o.r=line(Fr.A,Fr.u,a,b,'r','r',{w:!P.one&&f.K.c===0?9:4});o.u=vec(Fr.A,add(Fr.A,Fr.u),'r','u');}o.A=dt(Fr.A,'r','A');
+  if(P.one){o.P=dt(Fr.P,'o','P');return o;}
+  if(!isZ(Fr.v)){const[a,b]=through(Fr.B,Fr.v,0,f.L,f.view.c);o.s=line(Fr.B,Fr.v,a,b,'s',f.K.c===0?'':'s');o.v=vec(Fr.B,add(Fr.B,Fr.v),'s','v');}o.B=dt(Fr.B,'s','B');if(!isZ(sub(Fr.B,Fr.A)))o.ab=vec(Fr.A,Fr.B,'o','AB',{thin:1});if(f.K.X)o.X=dt(f.K.X,'ink','');return o;}}
+];
+const FREE=STEPS.length-1,LAST=FREE-1;
+/* ---- motor 3D ---- */
+const cv=$('#cv'),g=cv.getContext('2d');let Wd=0,Ht=0,css={};
+let i=0,playing=false,snap={},last={},t0=-1e9,autoOn=null,doneAt=0,cycN=0,vFrom=null,vNow={...STEPS[0].view},da=0,de=0,zoom=1,touched=false,vis=true;
+const readCss=()=>{_C=null;const c=C(),l3=getComputedStyle(document.documentElement).getPropertyValue('--l3').trim();css={stage:c.stage,grid:c.line,axis:c.muted,r:c.pa,s:c.pb,o:l3,t:c.ok,ink:c.ink,ok:c.ok,no:c.warn,mut:c.muted};};
+const size=()=>{const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);Wd=cv.clientWidth;Ht=cv.clientHeight;cv.width=Math.max(1,Wd*d);cv.height=Math.max(1,Ht*d);g.setTransform(d,0,0,d,0,0);};
+let cam={};
+const setCam=now=>{const sw=touched||REDUCE?0:7*Math.sin(now/2600),az=(vNow.az+da+sw)*Math.PI/180,el=clamp(vNow.el+de,-5,85)*Math.PI/180;
+ cam={e:[-Math.sin(az),Math.cos(az),0],f:[-Math.sin(el)*Math.cos(az),-Math.sin(el)*Math.sin(az),Math.cos(el)],n:[Math.cos(el)*Math.cos(az),Math.cos(el)*Math.sin(az),Math.sin(el)],s:Math.min(Wd,Ht*1.1)/(2*vNow.r)*zoom,D:vNow.r*5,c:vNow.c};};
+const pr=p=>{const q=sub(p,cam.c),d=dot(q,cam.n),k=cam.s*cam.D/Math.max(cam.D*.2,cam.D-d);return[Wd/2+dot(q,cam.e)*k,Ht/2-dot(q,cam.f)*k,d];};
+const path=(ps,close)=>{g.beginPath();ps.forEach((p,j)=>{const q=pr(p);j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);});if(close)g.closePath();};
+const serif='Cambria,"STIX Two Text",Georgia,"Times New Roman",serif';let boxes=[];
+const label=(s,X,Y,c,isV)=>{if(!s)return;const fs=clamp(Wd/34,16,23);g.font=(isV?'bold ':'italic ')+fs+'px '+serif;const w=g.measureText(s).width;
+ for(const[dx,dy]of[[0,0],[0,-24],[22,0],[-24,0],[0,26],[26,-22],[-28,-22]]){const b=[X+dx-w/2-3,Y+dy-fs*.75,w+6,fs*1.35];if(dx===-28||!boxes.some(o=>b[0]<o[0]+o[2]&&o[0]<b[0]+b[2]&&b[1]<o[1]+o[3]&&o[1]<b[1]+b[3])){X+=dx;Y+=dy;boxes.push(b);break;}}
+ g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=5;g.strokeStyle=css.stage;g.strokeText(s,X,Y);g.fillStyle=c;g.fillText(s,X,Y);
+ if(isV){const a=s==='AB'?w:w/s.length+3,x1=X+w/2+1,x0=x1-a,yy=Y-fs*.52;g.lineWidth=1.8;g.strokeStyle=c;g.beginPath();g.moveTo(x0,yy);g.lineTo(x1,yy);g.moveTo(x1-4,yy-3);g.lineTo(x1,yy);g.lineTo(x1-4,yy+3);g.stroke();}};
+const clip=(q,nn,d,s)=>{const o=[];q.forEach((a,j)=>{const b=q[(j+1)%q.length],fa=s*(dot(nn,a)-d),fb=s*(dot(nn,b)-d);if(fa>=0)o.push(a);if(fa*fb<0)o.push(add(a,sub(b,a),fa/(fa-fb)));});return o;};
+const face=(ps,c,al)=>{if(ps.length<3)return;path(ps,1);g.globalAlpha=al;g.fillStyle=css[c];g.fill();g.globalAlpha=Math.min(1,al*2.2);g.strokeStyle=css[c];g.lineWidth=1.2;g.stroke();g.globalAlpha=1;};
+const mid=ps=>mul(ps.reduce((a,b)=>add(a,b),[0,0,0]),1/ps.length);
+const tip=(a,b,h)=>{const an=Math.atan2(b[1]-a[1],b[0]-a[0]);g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-h*Math.cos(an-.43),b[1]-h*Math.sin(an-.43));g.lineTo(b[0]-h*Math.cos(an+.43),b[1]-h*Math.sin(an+.43));g.fill();return an;};
+function render(O,S){
+ g.fillStyle=css.stage;g.fillRect(0,0,Wd,Ht);boxes=[];
+ if(!S.cube){const G=S.G||GD;g.lineWidth=1;g.strokeStyle=css.grid;for(let k=G.x[0];k<=G.x[1]+1e-9;k+=G.st){path([[k,G.y[0],0],[k,G.y[1],0]]);g.stroke();}for(let k=G.y[0];k<=G.y[1]+1e-9;k+=G.st){path([[G.x[0],k,0],[G.x[1],k,0]]);g.stroke();}
+  [[[G.ax[0],0,0],'x'],[[0,G.ax[1],0],'y'],[[0,0,G.ax[2]],'z']].forEach(([e,s])=>{const a=pr([0,0,0]),b=pr(e);g.strokeStyle=g.fillStyle=css.axis;g.lineWidth=1.6;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();const an=tip(a,b,9);label(s,b[0]+13*Math.cos(an),b[1]+13*Math.sin(an),css.axis);});}
+ const L=Object.values(O).filter(o=>o.al>.01),by=T=>L.filter(o=>o.T===T);
+ /* plans i caixa: cares ordenades per profunditat; cada pla es parteix per l'altre */
+ const fs=[],pls=by('plane');pls.forEach(p=>{const o=pls.find(q=>q!==p);(o?[1,-1].map(s=>clip(p.q,o.n,o.d,s)):[p.q]).forEach(q=>q.length>2&&fs.push([q,p.c,p.al*.28]));});
+ by('box').forEach(b=>{const{a,e,f,g:h}=b;for(const[p,q,w]of[[e,f,h],[e,h,f],[f,h,e]])for(const s of[0,1]){const o=add(a,w,s);fs.push([[o,add(o,p),add(add(o,p),q),add(o,q)],b.c,b.al*.15]);}});
+ fs.sort((a,b)=>pr(mid(a[0]))[2]-pr(mid(b[0]))[2]).forEach(f=>face(...f));
+ by('seg').forEach(o=>{const a=pr(o.a),b=pr(o.b);g.globalAlpha=o.al;g.strokeStyle=css[o.c];g.lineWidth=2;g.setLineDash(o.solid?[]:[6,5]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.setLineDash([]);g.globalAlpha=1;});
+ /* rectes a trossos ordenats per profunditat, amb vora: es veu quina passa per davant */
+ const ps=[];by('line').forEach(o=>{const N=48;for(let k=0;k<N;k++){const a=pr(add(o.a,sub(o.b,o.a),k/N)),b=pr(add(o.a,sub(o.b,o.a),(k+1)/N));ps.push([(a[2]+b[2])/2-(o.w>6?.05:0),a,b,o]);}});
+ ps.sort((a,b)=>a[0]-b[0]).forEach(([,a,b,o])=>{const s=()=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();};if(!pls.length){g.globalAlpha=o.al;g.lineCap='butt';g.lineWidth=o.w+7;g.strokeStyle=css.stage;s();}g.globalAlpha=o.al;g.lineCap='round';g.lineWidth=o.w;g.strokeStyle=css[o.c];s();});g.lineCap='butt';g.globalAlpha=1;
+ by('right').forEach(o=>{const k=.42;path([add(o.a,o.e,k),add(add(o.a,o.e,k),o.f,k),add(o.a,o.f,k)]);g.globalAlpha=o.al;g.strokeStyle=css.ink;g.lineWidth=2;g.stroke();g.globalAlpha=1;});
+ by('vec').forEach(o=>{const a=pr(o.a),b=pr(o.b),an=Math.atan2(b[1]-a[1],b[0]-a[0]),d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<4)return;const h=Math.min(16,d*.5);g.globalAlpha=o.al;g.strokeStyle=g.fillStyle=css[o.c];g.lineWidth=o.l&&!o.thin?5.5:3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]-h*.8*Math.cos(an),b[1]-h*.8*Math.sin(an));g.stroke();tip(a,b,h);g.globalAlpha=1;});
+ by('dron').forEach(o=>{const c=o.a,f=[c[0],c[1],0],q=pr(f),p=pr(c);g.strokeStyle=css.mut;g.globalAlpha=o.al*.6;g.lineWidth=1.3;g.setLineDash([3,5]);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(p[0],p[1]);g.stroke();g.setLineDash([]);
+  const ring=(m,r)=>Array.from({length:20},(_,k)=>[m[0]+r*Math.cos(k*Math.PI/10),m[1]+r*Math.sin(k*Math.PI/10),m[2]]);path(ring(f,.22),1);g.globalAlpha=o.al*.25;g.fillStyle=css.ink;g.fill();g.globalAlpha=o.al;
+  for(const s of[[1,1],[1,-1],[-1,1],[-1,-1]]){const m=[c[0]+.34*s[0],c[1]+.34*s[1],c[2]+.1];path([c,m]);g.strokeStyle=css.ink;g.lineWidth=3.5;g.stroke();path(ring(m,.23),1);g.globalAlpha=o.al*.45;g.fillStyle=css[o.c];g.fill();g.globalAlpha=o.al;g.lineWidth=1.8;g.strokeStyle=css[o.c];g.stroke();}
+  g.beginPath();g.arc(p[0],p[1],Math.max(6,cam.s*.13),0,7);g.fillStyle=css[o.c];g.fill();g.lineWidth=2;g.strokeStyle=css.stage;g.stroke();g.globalAlpha=1;});
+ by('dot').forEach(o=>{const p=pr(o.a);g.globalAlpha=o.al;g.beginPath();g.arc(p[0],p[1],7,0,7);g.fillStyle=css[o.c];g.fill();g.lineWidth=2.5;g.strokeStyle=css.stage;g.stroke();g.globalAlpha=1;boxes.push([p[0]-7,p[1]-7,14,14]);});
+ const off=(a,b,k)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d;if(ny>0){nx=-nx;ny=-ny;}return[nx*k,ny*k];};
+ L.forEach(o=>{if(!o.l||o.al<.4)return;g.globalAlpha=o.al;const a=pr(o.a);if(o.T==='dot')label(o.l,a[0]-15,a[1]-19,css[o.c]);else{const b=pr(o.b);if(o.T==='line'){const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;label(o.l,clamp(b[0]+18*(b[0]-a[0])/d,14,Wd-14),clamp(b[1]+18*(b[1]-a[1])/d,18,Ht-18),css[o.c]);}else{const f=off(a,b,21);label(o.l,(a[0]+b[0])/2+f[0],(a[1]+b[1])/2+f[1],css[o.c],o.T==='vec');}}g.globalAlpha=1;});
+ if(!touched){g.font='13px system-ui,"Segoe UI",sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=css.mut;g.fillText(t('hint'),12,Ht-12);}}
+/* ---- transicions ---- */
+const mix=(a,b,e)=>Array.isArray(b)?b.map((k,j)=>mix(a&&a[j]!==undefined?a[j]:k,k,e)):typeof b==='number'?a+(b-a)*e:b;
+const ease=e=>e<0?0:e>1?1:e*e*(3-2*e);
+function scene(now){const S=STEPS[i],T=S.sc(),V=S.view,e=REDUCE?1:ease((now-t0)/750),O={};
+ if(e>=1){vNow={...V};return last=T;}
+ for(const k in T){const a=snap[k];O[k]=a&&a.T===T[k].T?Object.fromEntries(Object.entries(T[k]).map(([p,w])=>[p,p in a&&p!=='T'?mix(a[p],w,e):w])):{...T[k],al:T[k].al*e};}
+ for(const k in snap)if(!(k in T)&&snap[k].al)O[k]={...snap[k],al:snap[k].al*(1-e)};
+ if(vFrom)vNow=Object.fromEntries(Object.keys(V).map(k=>[k,mix(vFrom[k],V[k],e)]));return last=O;}
+const morph=()=>{snap=last;vFrom={...vNow};t0=performance.now();};
+/* ---- panell ---- */
+let liveStr=null;
+function live(){const s=STEPS[i],h=s.live();if(h!==liveStr){liveStr=h;$('#live').innerHTML=h;}
+ const r=$('#rg');if(s.sl&&r){r.value=P[s.sl[0]];$('#out').textContent=n(P[s.sl[0]])+(s.sl[5]||'');}
+ if(s.seg)$$('#ctl .opt').forEach((b,j)=>b.setAttribute('aria-pressed',String(P[s.seg[0]]===j)));}
+function inputs(){const rows=P.one?[['A','A','cr'],['u',vU,''],['P','P','co']]:[['A','A','cr'],['u',vU,''],['B','B','cs'],['v',vV,'']];
+ return '<table class="vt"><thead><tr><th></th><th>x</th><th>y</th><th>z</th></tr></thead><tbody>'+rows.map(([k,l,c])=>'<tr><td class="m '+c+'">'+(l.length===1?it(l):l)+'</td>'+[0,1,2].map(j=>'<td><input type="number" step="1" min="-20" max="20" data-k="'+k+'" data-j="'+j+'" value="'+Fr[k][j]+'" aria-label="'+k+' '+'xyz'[j]+'"></td>').join('')+'</tr>').join('')+'</tbody></table>';}
+function panel(){const s=STEPS[i],c=$('#ctl');
+ $('#ttl').textContent=t('s'+i+'.t');$('#txt').innerHTML=t('s'+i+'.x');$('#note').innerHTML=t('s'+i+'.n');
+ $('#play').textContent=t(playing?'pause':'play');$('#prev').disabled=i===0;$('#next').disabled=i>=LAST;$('#cnt').textContent=s.free?'':(i+1)+' / '+(LAST+1);
+ $$('#nav button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===s.ch)));
+ c.hidden=!s.sl&&!s.seg;
+ if(s.sl){const[k,lo,hi,st,lb]=s.sl;c.innerHTML='<div class="ctl"><label for="rg">'+(lb.length===1?mm(it(lb)):t(lb))+'</label><output id="out" for="rg"></output><input type="range" id="rg" min="'+lo+'" max="'+hi+'" step="'+st+'" value="'+P[k]+'"></div>';$('#rg').oninput=e=>{stop();P[k]=+e.target.value;live();};}
+ else if(s.seg){const[k,op]=s.seg,o=op();c.innerHTML='<div class="opts'+(o.length===3?' o3':'')+'">'+o.map((q,j)=>'<button type="button" class="opt" data-v="'+j+'">'+q+'</button>').join('')+'</div>'+(s.free?inputs():'');
+  $$('.opt',c).forEach(b=>b.onclick=()=>{stop();morph();P[k]=+b.dataset.v;if(s.free)panel();else live();});
+  $$('input',c).forEach(q=>q.oninput=()=>{const w=parseNum(q.value);if(q.value===''||!Number.isFinite(w))return;morph();Fr[q.dataset.k][+q.dataset.j]=clamp(w,-20,20);live();});}
+ else c.innerHTML='';
+ liveStr=null;live();}
+const stop=()=>{autoOn=null;if(playing){playing=false;$('#play').textContent=t('play');}};
+function go(j){if(j<0||j>=STEPS.length)return;morph();i=j;const s=STEPS[i];da=de=0;touched=false;cycN=0;doneAt=0;autoOn=null;
+ if(s.auto){const[k,a,b]=s.auto;if(REDUCE)P[k]=b;else{P[k]=a;autoOn=performance.now()+700;}}
+ if(s.cyc)P[s.seg[0]]=playing?s.cyc[0]:s.ini;panel();}
+const DWELL=6500;
+function tick(now){const s=STEPS[i];
+ if(autoOn!==null&&now>autoOn){const[k,a,b,d]=s.auto,e=Math.min(1,(now-autoOn)/d),st=s.sl[3];P[k]=Math.round(Math.round((a+(b-a)*e)/st)*st*1000)/1000;live();if(e>=1){autoOn=null;doneAt=now;}}
+ if(playing&&autoOn===null){if(!doneAt)doneAt=now;const more=s.cyc&&cycN<s.cyc.length-1;if(now-doneAt>(more?4200:DWELL)){if(more){cycN++;morph();P[s.seg[0]]=s.cyc[cycN];live();doneAt=now;}else if(i<LAST)go(i+1);else stop();}}
+ if(vis&&Wd){const O=scene(now);setCam(now);render(O,s);}requestAnimationFrame(tick);}
+$$('#nav button').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(c===5)stop();go(STEPS.findIndex(s=>s.ch===c));});
+$('#prev').onclick=()=>{if(STEPS[i].free)stop();go(i-1);};$('#next').onclick=()=>go(i+1);
+$('#play').onclick=()=>{if(playing)stop();else{playing=true;go(i>=LAST?0:i);}};
+$('#zi').onclick=()=>{zoom=Math.min(2.5,zoom*1.2);};$('#zo').onclick=()=>{zoom=Math.max(.4,zoom/1.2);};$('#view').onclick=()=>{da=de=0;zoom=1;touched=false;};
+const grab=()=>{if(!touched){da+=REDUCE?0:7*Math.sin(performance.now()/2600);touched=true;}};
+let dr=null;cv.addEventListener('pointerdown',e=>{grab();dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!dr)return;da-=(e.clientX-dr[0])*.4;de=clamp(de+(e.clientY-dr[1])*.3,-5-vNow.el,85-vNow.el);dr=[e.clientX,e.clientY];});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{dr=null;}));
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[5,0],ArrowRight:[-5,0],ArrowUp:[0,4],ArrowDown:[0,-4]}[e.key];if(!k)return;e.preventDefault();grab();da+=k[0];de=clamp(de+k[1],-5-vNow.el,85-vNow.el);});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='PageDown'&&i<LAST){e.preventDefault();go(i+1);}else if(e.key==='PageUp'&&i>0){e.preventDefault();go(i-1);}});
+new ResizeObserver(size).observe(cv);new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;}).observe(cv);
+document.addEventListener('themechange',readCss);readCss();size();
+App.hooks.push(panel);
+/* ---- Raona-ho ---- */
+function ld(o){stop();Object.assign(Fr,{A:[0,0,0],u:[1,0,0],B:[0,1,0],v:[0,1,0],P:[0,0,0]},o);['A','u','B','v','P'].forEach(k=>{Fr[k]=Fr[k].map(q=>clamp(+q||0,-20,20));});P.one=o.P?1:0;zoom=1;go(FREE);RZ.show(cv);}
+const near=(a,b,e=.011)=>Math.abs(a-b)<=e;
+RZ.init({
+ M:[
+  {id:'m0',f:[{l:'f_k'}],sim:([k])=>ld({A:[1,2,3],u:[2,-1,2],P:[7,-1,k]}),ok:()=>({k:'m0_ok'}),chk:([k])=>near(k,9)?null:{k:'m0_f',p:[n(k)]}},
+  {id:'m1',f:[{l:'f_a'}],sim:([a])=>ld({A:[1,0,-1],u:[2,a,4],B:[0,3,0],v:[-1,3,-2]}),ok:()=>({k:'m1_ok'}),chk:([a])=>near(a,-6)?null:{k:'m1_f',p:[n(a)]}},
+  {id:'m2',f:[{l:'f_k'}],sim:([k])=>ld({A:[1,0,2],u:[1,1,0],B:[2,3,k],v:[0,1,1]}),ok:()=>({k:'m2_ok'}),chk:([k])=>near(k,4)?null:{k:'m2_f',p:[n(k),n(k-4)]}},
+  {id:'m3',f:[{l:'f_x'},{l:'f_y'}],sim:([a,b])=>ld({A:[1,0,0],u:[0,1,1],P:[a,b,3]}),ok:()=>({k:'m3_ok'}),chk:([a,b])=>near(a,1)&&near(b,3)?null:{k:'m3_f',p:[n(a),n(b)]}}
+ ],
+ S:[
+  {id:'rs0',ans:'D',f:[{l:'rs0.l0',u:','},{u:','},{u:')'}],cxsim:b=>ld({B:b}),cxok:b=>({k:'rs0_cx',p:[n(b[2])]}),cx:b=>Math.abs(b[2])<1e-9?{k:'rs0_no',p:[n(b[0])]}:null},
+  {id:'rs1',ans:'D',f:[{l:'rs1.l0',u:','},{u:','},{u:')'}],cxsim:v=>ld({B:[0,1,0],v}),cxok:()=>({k:'rs1_cx'}),cx:v=>isZ(v)?{k:'rs1_zero'}:Math.abs(v[2])>1e-9?{k:'rs1_det',p:[n(-v[2])]}:Math.abs(v[1])>1e-9?{k:'rs1_cut'}:null},
+  {id:'rs2',ans:'M',sim:()=>ld({A:[1,2,3],u:[2,-1,2],B:[5,0,7],v:[-4,2,-4]})},
+  {id:'rs3',ans:'S',sim:()=>ld({A:[1,2,3],u:[2,-1,2],B:[3,1,1],v:[2,-1,2]})}
+ ],
+ E:[
+  {id:'e0',who:1,sim:()=>ld({A:[3,-1,0],u:[-2,4,1],P:[1,3,1]})},
+  {id:'e1',who:1,sim:()=>ld({A:[1,2,3],u:[2,-1,2],B:[1,-1,7],v:[1,1,-1]})},
+  {id:'e2',who:0,sim:()=>ld({A:[0,0,0],u:[1,2,1],B:[1,1,1],v:[2,4,2]})}
+ ],
+ D:[
+  {id:'d1',chips:{vals:[1,1.2,1.5],fmt:q=>n(q)+' m'},f:[{l:'d1.l0',u:'m'}],sim:a=>ld({A:[0,0,1],u:[1,0,0],B:[2,1,Number.isFinite(a[0])?a[0]:1.5],v:[0,1,0]}),ok:()=>({k:'d1_ok'}),
+   chk:([h,s])=>h===1?{k:'d1_cut'}:h===1.2?{k:'d1_low'}:near(s,.5)?null:{k:'d1_s'}},
+  {id:'d2',chips:{vals:[1,0],fmt:q=>t('d2.c'+q)},f:[{l:'d2.l0',u:'s'}],sim:()=>ld({A:[0,0,5],u:[2,1,0],B:[10,0,5],v:[-3,1,0]}),ok:()=>({k:'d2_ok'}),
+   chk:([c,s])=>!near(s,2)?{k:'d2_t'}:c!==1?{k:'d2_p'}:null}
+ ]
+});
+initQuiz([]);
+go(0);
+initLang();applyLang();
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

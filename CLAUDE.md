@@ -122,3 +122,9 @@
 - Font: `tools/simuladors/src/enunciats.src.html` (amb «Raona-ho»); es genera amb `python3 tools/simuladors/genera.py enunciats`. No s'editen les pàgines generades.
 - Quatre modes: «Tradueix» (plantilles `TR`), «Planteja» i «Caça l'error» (plantilles de problemes `TP`, compartides: incògnita, traduccions `fr`, equacions `eq` i errors típics `er` de cada pas) i «Al revés» (famílies `RV`). Les respostes es comproven per equivalència numèrica (expressions iguals en diversos punts; equacions proporcionals), no per text. `loadP(id, base)` i `loadT(id, p)` carreguen un cas des de les activitats.
 - La targeta (icona `wordeq`) i les 2 URLs del sitemap es mantenen a mà (ja hi són).
+
+# Rectes en l'espai (`rectes-espai`, matèria `mates`)
+
+- Font: `tools/simuladors/src/rectes3d.src.html` (amb «Raona-ho»); es genera amb `python3 tools/simuladors/genera.py rectes3d`. No s'editen les pàgines generades.
+- 14 passos (`STEPS`, textos `s0`…`s13` de l'`I18N`) amb reproducció automàtica, més el mode lliure (`s14`, objecte `Fr`). Motor 3D propi en canvas: cada pas torna un diccionari d'objectes (`line`, `vec`, `plane`, `box`, `dron`…) i el canvi de pas els interpola. Els vectors van en negreta amb fletxa (`vv()`). `ld(...)` carrega dues rectes, o una recta i un punt, des de les activitats.
+- La targeta (icona `skew`) i les 2 URLs del sitemap es mantenen a mà (ja hi són).
