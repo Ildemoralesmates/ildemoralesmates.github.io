@@ -128,3 +128,10 @@
 - Font: `tools/simuladors/src/rectes3d.src.html` (amb «Raona-ho»); es genera amb `python3 tools/simuladors/genera.py rectes3d`. No s'editen les pàgines generades.
 - 14 passos (`STEPS`, textos `s0`…`s13` de l'`I18N`) amb reproducció automàtica, més el mode lliure (`s14`, objecte `Fr`). Motor 3D propi en canvas: cada pas torna un diccionari d'objectes (`line`, `vec`, `plane`, `box`, `dron`…) i el canvi de pas els interpola. Els vectors van en negreta amb fletxa (`vv()`). `ld(...)` carrega dues rectes, o una recta i un punt, des de les activitats.
 - La targeta (icona `skew`) i les 2 URLs del sitemap es mantenen a mà (ja hi són).
+
+# Enllaç químic i Lewis/TRPECV (`enllac-quimic`, `lewis-trpecv`, matèria `quimica`)
+
+- Fonts `tools/simuladors/src/enllac.src.html` + `enllac.sim.js` i `lewis.src.html` + `lewis.sim.js` (textos a l'`.src.html`, codi al `.sim.js`), amb el motor de passos, «Raona-ho» i test. Comparteixen `quim3d.js` (dades dels elements, esferes, electrons, núvol electrònic, projecció 3D i `dyn()` per a textos que depenen del cas). Es generen amb `python3 tools/simuladors/genera.py enllac lewis`. No s'editen les pàgines generades.
+- `enllac`: pestanyes Covalent (H₂ amb potencial de Morse, compartir electrons, molècula o xarxa), Iònic, Metàl·lic i Quin enllaç? (triangle de van Arkel–Ketelaar). Els exemples són als objectes `MOL`, `ION`, `MET` i `PAIRS`.
+- `lewis`: cada espècie és una línia de `MOL` (central `c`, àtoms `t`, càrrega `q`, ordres `o`, parells solitaris del central `E`, angle i moment dipolar); la resta (electrons, càrregues formals, dominis, polaritat, preguntes) es calcula. Una molècula nova necessita també `f_<id>` (frase) en els dos idiomes i el lloc a `GROUPS`. El SO₂ va amb octet i càrregues formals; el constructor també accepta O=S=O.
+- Les targetes (icones `bond` i `molecule`) i les 4 URLs del sitemap es mantenen a mà (ja hi són).

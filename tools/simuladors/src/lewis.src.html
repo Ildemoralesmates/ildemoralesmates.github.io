@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estructures de Lewis i TRPECV: la forma de les molècules</title>
+<meta name="description" content="Estructures de Lewis pas a pas i geometria molecular en 3D (TRPECV) per a 4t d'ESO i Batxillerat: 22 molècules i ions, càrrega formal, ressonància, excepcions a l'octet, angles d'enllaç i polaritat. Construeix tu l'estructura i comprova-la. Amb predicció, activitats per a raonar i test.">
+<meta name="author" content="Ilde">
+<style>
+/*@COMMON_CSS@*/
+/*@QUIZ_CSS@*/
+/*@RAONA_CSS@*/
+/*@STEPS_CSS@*/
+#cv{display:block;width:100%;max-width:calc(min(54vh,440px)*1.4);margin-inline:auto;touch-action:pan-y}
+#cv.grab{cursor:grab}
+#cv.click{cursor:pointer}
+.stage-card .idea{margin:10px 12px 12px}
+.sidep .stats{grid-template-columns:1fr}
+.sidep .stat{padding:6px 10px}
+.sidep .stat .v{font-size:14px}
+.ctrlbar[hidden],.sidep>[hidden],.sidep [hidden]{display:none!important}
+.pick{display:inline-flex;gap:8px;align-items:center;font-size:13.5px}
+.subp{display:grid;gap:8px;align-content:start}
+.msg.good{color:var(--ok);font-weight:600}.msg.bad{color:var(--warn);font-weight:600}
+#tmsg{margin:0;font-size:14.5px;min-height:1.4em}
+</style>
+<!--@GC@-->
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow"></p>
+      <h1 data-i18n="h1"></h1>
+    </div>
+    <div class="topr">
+      <!--@LANGSW@-->
+      <p class="lede" data-i18n="lede"></p>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:16px">
+<div class="app">
+<section class="stage-card">
+<div class="bar">
+<div class="seg" id="tabsw" role="group" data-i18n-aria="aria.tab" aria-label="">
+<button type="button" data-tab="lew" aria-pressed="true" data-i18n="tab_lew"></button>
+<button type="button" data-tab="v3" aria-pressed="false" data-i18n="tab_v3"></button>
+<button type="button" data-tab="try" aria-pressed="false" data-i18n="tab_try"></button>
+<button type="button" data-tab="gal" aria-pressed="false" data-i18n="tab_gal"></button>
+</div>
+<label class="pick"><span data-i18n="l_mol"></span><select id="mol"></select></label>
+</div>
+<div class="stage"><canvas id="cv" role="img" data-i18n-aria="aria.cv" aria-label=""></canvas></div>
+<div class="ctrlbar" id="ctrl"><button type="button" class="btn" id="resb" data-i18n="b_res"></button><button type="button" class="btn" id="to3" data-i18n="b_to3"></button><button type="button" class="btn" id="tol" data-i18n="b_tol"></button><label class="check"><input type="checkbox" id="auto" checked><span data-i18n="c_auto"></span></label></div>
+<div class="idea" id="fact"></div>
+</section>
+<aside class="panel sidep" data-i18n-aria="aria.steps" aria-label="">
+<div class="subp" id="stepbox">
+<div class="stepper" id="stepper"></div>
+<div class="stepnav"><button type="button" class="btn" id="prev" data-i18n="st_prev"></button><button type="button" class="btn primary" id="next" data-i18n="st_next"></button></div>
+<p class="stepno" id="stepno"></p>
+<h2 id="stitle" data-i18n="l0.title"></h2>
+<div class="stext" id="stext" data-i18n-html="l0.text"></div>
+<div class="stats" id="sstats" hidden></div>
+<div id="sask" hidden></div>
+<div id="sthink" hidden></div>
+<div class="rowlinks"><button type="button" class="linkb" id="restart" data-i18n="st_restart"></button></div>
+</div>
+<div class="subp" id="trybox" hidden>
+<h2 data-i18n="t_title"></h2>
+<div class="stext" data-i18n-html="t_text"></div>
+<div class="stats" id="tstats"></div>
+<div class="row"><button type="button" class="btn primary" id="tchk" data-i18n="check"></button><button type="button" class="btn" id="tclr" data-i18n="t_clr"></button><button type="button" class="btn" id="trnd" data-i18n="t_rnd"></button></div>
+<p id="tmsg" class="msg" aria-live="polite"></p>
+<button type="button" class="linkb" id="tsol" data-i18n="t_sol"></button>
+</div>
+<div class="subp" id="galbox" hidden>
+<h2 data-i18n="q_title"></h2>
+<div class="stext" data-i18n-html="q_text"></div>
+</div>
+</aside>
+</div>
+
+<!--@RAONA@-->
+
+<!--@QUIZ@-->
+
+  </main>
+  <!--@FOOTER@-->
+</div>
+
+<script>
+const I18N={
+ca:{
+"title":"Estructures de Lewis i TRPECV: la forma de les molècules",
+"eyebrow":"Química · 4t ESO · Batxillerat",
+"h1":"Lewis i TRPECV",
+"lede":"Primer comptem i col·loquem electrons; després deixem que es repel·lisquen i la molècula troba la seua forma. Tria una molècula i gira-la.",
+"aria.tab":"Apartats","aria.cv":"Dibuix de l'estructura de Lewis o de la molècula en 3D",
+"tab_lew":"Lewis pas a pas","tab_v3":"Forma 3D (TRPECV)","tab_try":"✏️ Fes-la tu","tab_gal":"▦ Totes les formes",
+"l_mol":"Molècula:","gr_oct":"Enllaços simples, octet complet","gr_mul":"Enllaços múltiples i ions","gr_exc":"Excepcions a l'octet",
+"b_res":"↻ Una altra forma ressonant","b_to3":"Veure-la en 3D →","b_tol":"← Veure el Lewis","c_auto":"Gira sola",
+"w_pool":"Electrons per col·locar:","w_none":"tots col·locats","w_hint3":"⟲ Arrossega per a girar","w_hintt":"☝ Pulsa àtoms i enllaços","w_E":"parell solitari","w_dom":"domini electrònic","w_res":"resultant","w_dip":"dipol de cada enllaç","w_zero":"els dipols es compensen","w_lp":"parells solitaris",
+"k_val":"Electrons de valència","k_ch":"Càrrega","k_tot":"Total","k_used":"En enllaços","k_left":"Queden","k_put":"Posats als àtoms de fora","k_cen":"Al voltant de l'àtom central","k_note":"Què fem?","k_fc":"Càrregues formals","k_res":"Formes ressonants",
+"k_dom":"Dominis de l'àtom central","k_axe":"Notació","k_ge":"Geometria electrònica","k_gm":"Geometria molecular","k_ang":"Angle d'enllaç","k_mu":"Moment dipolar","k_pol":"Polaritat",
+"v_el":"electrons","v_pairs":"parells","v_at":"àtoms","v_lone":"solitaris","v_lone1":"solitari","v_zero":"totes són 0",
+"nt_ok":"Ja té 8 electrons: no cal tocar res.","nt_mul":"Li'n faltaven: {k} {p} dels àtoms de fora passa a l'enllaç.","nt_muls":"Li'n faltaven: {k} {p} dels àtoms de fora passen a l'enllaç.",
+"nt_def":"Es queda amb {n}: el {e} és una excepció per defecte.","nt_exp":"En té {n}, més de 8: el {e} (3r període o més avall) pot superar l'octet.",
+"pol_y":"Polar","pol_n":"Apolar","pol_i":"És un ió: té càrrega neta; els dipols dels enllaços sumen zero",
+"g_lin":"lineal","g_tri":"triangular plana","g_ang":"angular","g_tet":"tetraèdrica","g_pir":"piramidal trigonal","g_btr":"bipiramidal trigonal","g_bal":"de balancí","g_te":"en forma de T","g_oct":"octaèdrica","g_pq":"piramidal quadrada","g_qp":"quadrada plana",
+"l0.title":"Compta els electrons de valència",
+"l0.text":"<p>Suma els electrons de la <b>capa externa</b> de tots els àtoms. Si és un ió, <b>suma'n</b> un per cada càrrega negativa i <b>resta'n</b> un per cada càrrega positiva.</p>",
+"l0.Q":"Quants electrons de valència hi ha en total en {f}?",
+"l0.W":"{s} = {v}: són {p} parells per a repartir. Ni un més, ni un menys.",
+"l1.title":"Esquelet i enllaços simples",
+"l1.text":"<p>L'àtom <b>central</b> sol ser el <b>menys electronegatiu</b> (mai l'hidrogen, que només fa un enllaç). Unim els altres amb <b>un parell</b> d'electrons cadascun.</p>",
+"l1.tq":"Per què l'hidrogen no pot ser mai l'àtom central?",
+"l1.th":"Perquè la seua capa s'omple amb 2 electrons: un sol enllaç. Un àtom central en necessita almenys dos.",
+"l2.title":"Completa els àtoms de fora",
+"l2.text":"<p>Amb els electrons que queden, completem primer l'<b>octet dels àtoms de fora</b> amb parells solitaris. L'hidrogen ja en té prou amb els 2 de l'enllaç.</p>",
+"l3.title":"El que sobra, a l'àtom central",
+"l3.text":"<p>Si encara queden electrons, van a l'<b>àtom central</b> com a parells solitaris. Ara comptem quants en té al voltant.</p>",
+"l3.Q":"L'àtom central ({e}) té ara {n} electrons al voltant. Què cal fer?",
+"l3.o0":"Res: ja en té 8 o més","l3.o1":"Fer enllaços dobles o triples","l3.o2":"Deixar-lo així, encara que no arribe a 8",
+"l3.W0":"No li falta cap electró.","l3.W1":"En falten {m} per a l'octet: els àtoms de fora hi poden compartir algun parell solitari.","l3.W2":"El {e} és poc electronegatiu i pot quedar estable amb menys de 8. Si fera un enllaç doble, l'àtom de fora (molt més electronegatiu) quedaria amb càrrega formal positiva: mal negoci.",
+"l4.title":"Enllaços múltiples, si en falten",
+"l4.text":"<p>Si l'àtom central no arriba a l'octet, un parell solitari d'un àtom de fora <b>passa a ser compartit</b>: enllaç doble. I si encara no n'hi ha prou, triple.</p>",
+"l4.tq":"En fer un enllaç doble, l'àtom de fora perd electrons?",
+"l4.th":"No: el parell que era només seu ara és de tots dos, i continua comptant per al seu octet. Ningú no hi perd.",
+"l5.title":"Càrrega formal i revisió",
+"l5.text":"<p><b>CF = electrons de valència − electrons solitaris − nombre d'enllaços</b>. Han de sumar la càrrega de l'espècie, i la millor estructura és la que les té més a prop de zero.</p>",
+"l5.tq":"L'estructura de Lewis ens diu quina forma té la molècula a l'espai?",
+"l5.th":"No! Només diu qui està unit amb qui i on són els parells. Per a la forma cal la TRPECV: passa a la pestanya «Forma 3D».",
+"v0.title":"Compta els dominis electrònics",
+"v0.text":"<p>Un <b>domini</b> és una regió d'electrons al voltant de l'àtom central: cada <b>enllaç</b> (simple, doble o triple) compta com a <b>un</b>, i cada <b>parell solitari</b>, com a un altre.</p>",
+"v0.Q":"Quants dominis electrònics té l'àtom central de {f}?",
+"v0.W":"{n} {a} units + {m} {l} = {d} dominis. Un enllaç múltiple compta com un sol domini.",
+"v1.title":"Es repel·leixen i se separen",
+"v1.text":"<p>Tots són electrons, així que els dominis <b>es repel·leixen</b> i s'allunyen tant com poden, com globus nugats pel mateix punt. Ix la <b>geometria electrònica</b>.</p>",
+"v1.Q":"Si ara mirem només els àtoms (no els parells solitaris), quina forma té {f}?",
+"v1.W0":"No hi ha parells solitaris a l'àtom central: la forma de la molècula coincideix amb la dels dominis.","v1.W1":"Els parells solitaris ocupen espai, però no es veuen com a àtoms. La forma es diu mirant només on queden els nuclis.",
+"v2.title":"La forma de la molècula",
+"v2.text":"<p>La <b>geometria molecular</b> és la que dibuixen els <b>àtoms</b>. Els parells solitaris ocupen més espai que els d'enllaç i <b>tanquen una mica</b> els angles.</p>",
+"v2.Q":"Es compensen els dipols dels enllaços de {f}?",
+"v2.o0":"Sí, sumen zero","v2.o1":"No, queda un dipol resultant",
+"v2.W0":"Els enllaços poden ser polars, però la molècula és simètrica i els vectors sumen zero.","v2.W1":"La distribució no és simètrica i la suma vectorial no és zero.",
+"v3.title":"Polaritat: suma de vectors",
+"v3.text":"<p>Cada enllaç polar és un vector cap a l'àtom més electronegatiu. La <b>suma</b> diu si la molècula és polar. <small>(Conveni habitual en Química; en Física el moment dipolar apunta de − a +, al revés. Sí, encara estem així.)</small></p>",
+"v3.tq":"Per què l'aigua dissol la sal i l'oli no?",
+"v3.th":"L'aigua és polar: el costat δ− envolta els Na⁺ i el costat δ+, els Cl⁻. L'oli és pràcticament apolar i no pot compensar l'atracció entre ions.",
+"t_title":"Fes-la tu","t_text":"<p>Construeix l'estructura de <b>Lewis</b>: pulsa un <b>àtom</b> per a afegir-li parells solitaris (quan arriba al màxim torna a zero) i pulsa un <b>enllaç</b> per a fer-lo doble o triple.</p>",
+"t_clr":"Esborra","t_rnd":"🎲 Una altra","t_sol":"Mostra la solució pas a pas","k_tuse":"Electrons usats","k_tcen":"Al voltant del central",
+"t_less":"Has usat {0} electrons i n'hi ha {1}: encara te'n queden per col·locar.","t_more":"Has usat {0} electrons i només n'hi ha {1}. Els electrons no es fabriquen.",
+"t_h":"L'hidrogen només pot tindre 2 electrons: un enllaç simple i cap parell solitari.","t_oct":"El total és correcte, però algun àtom de fora ({0}) no té 8 electrons al voltant.",
+"t_cen":"El total és correcte, però l'àtom central ({0}) té {1} electrons. Prova amb un enllaç múltiple.","t_fc":"Els electrons quadren, però hi ha una estructura amb càrregues formals més properes a zero.",
+"t_ok":"✔ Perfecte! És l'estructura de Lewis de {0}.","t_alt":"✔ També és vàlida: amb octet ampliat, totes les càrregues formals són 0. La forma que prediu la TRPECV és la mateixa.",
+"q_title":"La taula de les formes","q_text":"<p>Cada <b>columna</b> té el mateix nombre de dominis electrònics (2, 3, 4, 5 o 6). Cada <b>fila</b> que baixes, un àtom es canvia per un <b>parell solitari</b>.</p><p>En la notació <b>AX<sub>n</sub>E<sub>m</sub></b>, A és l'àtom central, X els àtoms units i E els parells solitaris.</p><p>Pulsa una molècula per a obrir-la en 3D.</p>",
+"w_d":"dominis",
+"f_h2o":"<b>Aigua.</b> Si fora lineal seria apolar: ni dissoldria la sal ni seria líquida a temperatura ambient. Els dos parells solitaris han fet molta feina.",
+"f_nh3":"<b>Amoníac.</b> Base per a fabricar adobs. El parell solitari del nitrogen és el que captura un H⁺ per a formar l'ió amoni.",
+"f_ch4":"<b>Metà.</b> El component principal del gas natural. És el tetraedre de manual: quatre enllaços iguals a 109,5°.",
+"f_ch3cl":"<b>Clorometà.</b> Canvia un sol H del metà per un Cl i la simetria s'acaba: passa a ser polar.",
+"f_ccl4":"<b>Tetraclorometà.</b> Quatre enllaços ben polars i, tot i això, molècula apolar. Va ser dissolvent de tintoreria; ara està molt restringit perquè és tòxic i danya la capa d'ozó.",
+"f_pcl3":"<b>Triclorur de fòsfor.</b> La mateixa forma que l'amoníac, amb l'angle més tancat.",
+"f_co2":"<b>Diòxid de carboni.</b> Dos enllaços dobles polars que es compensen perquè la molècula és lineal.",
+"f_hcn":"<b>Cianur d'hidrogen.</b> Un enllaç triple i un de simple: lineal, però molt polar, perquè els dos extrems són diferents. I molt tòxic.",
+"f_ch2o":"<b>Metanal (formaldehid).</b> En dissolució és el formol. El doble enllaç ocupa un poc més d'espai i l'angle H–C–H baixa a 116,5°.",
+"f_so2":"<b>Diòxid de sofre.</b> Un dels responsables de la pluja àcida. També el trobaràs dibuixat O=S=O, amb octet ampliat: la forma, angular, és la mateixa.",
+"f_nh4":"<b>Ió amoni.</b> L'amoníac més un H⁺. Ja no hi ha parell solitari i l'angle s'obri fins a 109,5°.",
+"f_co3":"<b>Ió carbonat.</b> El del marbre, les petxines i les closques d'ou. Els tres enllaços C–O són iguals: l'espècie real és la mitjana de tres formes ressonants.",
+"f_no3":"<b>Ió nitrat.</b> Present en adobs i en la pólvora. Té els mateixos electrons i la mateixa forma que el carbonat.",
+"f_becl2":"<b>Clorur de beril·li (gas).</b> El beril·li es queda amb només 4 electrons al voltant. En sòlid forma cadenes; ací mirem la molècula aïllada.",
+"f_bf3":"<b>Trifluorur de bor.</b> Només 6 electrons al voltant del bor: per això accepta un parell d'altres molècules amb tant d'entusiasme (és un àcid de Lewis).",
+"f_pcl5":"<b>Pentaclorur de fòsfor (gas).</b> Cinc dominis: tres a l'equador a 120° i dos als pols a 90°. No totes les posicions són equivalents.",
+"f_sf4":"<b>Tetrafluorur de sofre.</b> El parell solitari se situa a l'equador, on té més espai, i la molècula queda com un balancí.",
+"f_clf3":"<b>Trifluorur de clor.</b> Té forma de T i un caràcter terrible: és tan oxidant que pot encendre materials com l'amiant.",
+"f_xef2":"<b>Difluorur de xenó.</b> Un gas noble fent enllaços: fins a 1962 es pensava que era impossible. Tres parells solitaris a l'equador i molècula lineal.",
+"f_sf6":"<b>Hexafluorur de sofre.</b> Octaedre perfecte i molt inert. S'usa com a aïllant elèctric, però és un gas d'efecte d'hivernacle potentíssim.",
+"f_brf5":"<b>Pentafluorur de brom.</b> Una piràmide de base quadrada: l'octaedre menys un àtom, que ha deixat lloc al parell solitari.",
+"f_xef4":"<b>Tetrafluorur de xenó.</b> Quadrat i pla. Els dos parells solitaris es posen l'un enfront de l'altre, tan lluny com poden, i la molècula és apolar.",
+"rng":"Escriu nombres enters (zero o positius).",
+"m1.q":"Quants <b>electrons de valència</b> cal repartir en l'ió <b>carbonat, CO₃²⁻</b>?",
+"m1.l0":"Electrons","m1_n":"22 és el total dels àtoms neutres (4 + 3 · 6). Què aporta la càrrega 2−?","m1_s":"Has restat la càrrega. Negatiu vol dir que li sobren electrons: cal sumar-los.","m1_f":"{0} no és. Suma 4 (C) + 3 · 6 (O) i afegeix-hi els electrons de la càrrega.",
+"m1_ok":"✔ Missió complida! 4 + 18 + 2 = 24 electrons: 12 parells.","m1.more":"Quin altre ió de la llista té també 24 electrons i la mateixa estructura? Les espècies així es diuen isoelectròniques.",
+"m2.q":"Un àtom central amb <b>5 dominis</b> electrònics forma una molècula <b>lineal</b>. Quants <b>àtoms</b> units i quants <b>parells solitaris</b> té?",
+"m2.l0":"Àtoms","m2.l1":"Parells solitaris","m2_d":"{0} + {1} no fan 5 dominis.","m2_f":"Amb {0} àtoms i {1} parells solitaris la molècula no seria lineal. On es col·loquen els parells solitaris quan hi ha 5 dominis?",
+"m2_ok":"✔ Missió complida! 2 àtoms als pols i 3 parells a l'equador, com en el XeF₂.","m2.more":"Amb 6 dominis, quants parells solitaris caldrien perquè la molècula fora lineal?",
+"m3.q":"En l'estructura O=S–O del <b>SO₂</b> (el sofre té un parell solitari), calcula la <b>càrrega formal</b> del sofre i la de l'oxigen de l'enllaç <b>simple</b>.",
+"m3.l0":"S","m3.l1":"O (simple)","m3_s":"Sofre: 6 − 2 (solitaris) − 3 (enllaços). No és {0}.","m3_o":"Oxigen de l'enllaç simple: 6 − 6 (solitaris) − 1 (enllaç). No és {0}.",
+"m3_ok":"✔ Missió complida! +1 i −1. Sumen 0, com ha de ser en una molècula neutra.","m3.more":"Quines càrregues formals eixirien amb dos enllaços dobles, O=S=O?",
+"m4.q":"Busca al simulador una molècula amb <b>4 dominis</b> i angle d'enllaç <b>menor que 105°</b>, i escriu el seu angle.",
+"m4.l0":"Angle","m4_f":"{0}° no correspon a cap molècula de la llista que complisca les dues condicions (± 0,5°).","m4_ok":"✔ Missió complida! H₂O (104,5°) i PCl₃ (100,3°) ho compleixen.","m4.more":"L'angle del PCl₃ és més tancat que el de l'NH₃ (107°), amb la mateixa notació AX₃E. Què hi pot influir?",
+"s1.q":"«Si els enllaços són polars, la molècula és polar.»","s1.h":"Pensa en el CO₂.",
+"s1.e":"De vegades: depén de la geometria. Si la disposició és simètrica (CO₂, CCl₄, BF₃, SF₆…), els dipols sumen zero.",
+"s1.l0":"Escriu un cas AX","s1.l1":"E","s1_f":"AX{0}E{1} amb tots els X iguals no és simètrica: els dipols no es compensen.","s1_n":"AX{0}E{1} no és cap de les formes de la taula.","s1_cx":"✔ Contraexemple trobat: AX{0}E{1} amb tots els X iguals és apolar.",
+"s2.q":"«Si l'àtom central té parells solitaris, la molècula és polar.»","s2.h":"Mira les molècules del xenó.",
+"s2.e":"De vegades: el XeF₂ (AX₂E₃) i el XeF₄ (AX₄E₂) tenen parells solitaris, però col·locats simètricament, i són apolars.",
+"s2.l0":"Escriu un cas AX","s2.l1":"E","s2_z":"En AX{0}E0 no hi ha parells solitaris: no serveix de contraexemple.",
+"s3.q":"«Un enllaç doble compta com dos dominis electrònics.»","s3.h":"Compara el CO₂ amb l'aigua: quina forma té cadascuna?",
+"s3.e":"Mai: els dos parells apunten cap al mateix àtom, així que són una sola regió. Si el CO₂ tinguera 4 dominis, no seria lineal.",
+"s4.q":"«En una estructura de Lewis, l'hidrogen fa un sol enllaç.»","s4.h":"Quants electrons caben a la primera capa?",
+"s4.e":"Sempre: la capa n = 1 només admet 2 electrons, un enllaç simple.",
+"s5.q":"«Una molècula amb tres àtoms units al central i cap parell solitari és triangular plana.»","s5.h":"Quants dominis electrònics té? Quina disposició els separa al màxim?",
+"s5.e":"Sempre: 3 dominis, a 120° i en el mateix pla. Compte amb la fórmula: NH₃ i ClF₃ també tenen tres àtoms units, però amb parells solitaris (AX₃E i AX₃E₂), i la forma canvia. Primer el Lewis, després la forma.",
+"e1.ctx":"Discuteixen la forma de l'aigua.","e1.n0":"Nil","e1.n1":"Aitana",
+"e1.s0":"L'O té dos àtoms units, com el C del CO₂: també és lineal.","e1.s1":"L'O té quatre dominis: dos enllaços i dos parells solitaris. És angular.",
+"e1.w0":"Els parells solitaris també ocupen espai: amb 4 dominis, la base és un tetraedre i els dos H queden formant un angle de 104,5°.",
+"e1.w1":"Perquè l'hidrogen és més lleuger que l'oxigen i es doblega.","e1.w2":"Perquè l'oxigen sempre forma angles rectes.",
+"e1.frame":"Nil, l'aigua no és lineal perquè…",
+"e1.model":"Nil, en el CO₂ el carboni no té parells solitaris: només 2 dominis, i queden a 180°. En l'aigua, l'oxigen té 6 electrons de valència, en gasta 2 en els enllaços i li'n queden 4: dos parells solitaris. Són 4 dominis en forma de tetraedre, i els dos àtoms d'H no queden oposats.",
+"e2.ctx":"Compten els electrons de valència de l'ió amoni, NH₄⁺.","e2.n0":"Carla","e2.n1":"Martí",
+"e2.s0":"5 + 4 = 9, i com té un +, 10.","e2.s1":"5 + 4 = 9, i com té un +, 8.",
+"e2.w0":"Càrrega + vol dir que ha perdut un electró: 9 − 1 = 8, quatre parells, just els quatre enllaços.",
+"e2.w1":"Perquè sempre han d'eixir 8 electrons, siga quina siga la molècula.","e2.w2":"Perquè el nitrogen té 4 electrons de valència.",
+"e2.frame":"Carla, amb càrrega positiva cal restar perquè…",
+"e2.model":"Carla, el signe de la càrrega enganya: l'electró és negatiu, així que tindre càrrega + és tindre un electró de menys. 5 (N) + 4 (H) − 1 = 8. A més, amb 10 electrons en sobrarien dos que no cabrien enlloc.",
+"e3.ctx":"Parlen de si el CCl₄ és polar (ΔEN de C–Cl = 0,61).","e3.n0":"Júlia","e3.n1":"Dani",
+"e3.s0":"Els enllaços C–Cl són polars, així que la molècula és polar.","e3.s1":"Els enllaços són polars, però la molècula no.",
+"e3.w0":"Els quatre dipols apunten als vèrtexs d'un tetraedre regular i la seua suma vectorial és zero.",
+"e3.w1":"Perquè una ΔEN de 0,61 és massa xicoteta per a comptar.","e3.w2":"Perquè el clor i el carboni tenen la mateixa electronegativitat.",
+"e3.frame":"Júlia, encara que els enllaços siguen polars…",
+"e3.model":"Júlia, la polaritat d'una molècula és una suma de vectors. En el CCl₄ hi ha quatre vectors iguals cap als vèrtexs d'un tetraedre: tres d'ells sumen exactament l'oposat del quart. El resultat és zero. Si canvies un Cl per un H, la simetria es trenca i ja és polar.",
+"d1.q":"El microones fa oscil·lar les molècules <b>polars</b>. Tria quina d'aquestes hi respondria i digues <b>quants parells solitaris</b> té el seu àtom central.",
+"d1.lc":"Molècula:","d1.l0":"Parells solitaris","d1_p":"{0} és apolar: el camp elèctric no té per on fer-la girar.","d1_n":"La molècula és la bona. Compta els electrons de l'oxigen que no estan en enllaços.",
+"d1_ok":"✔ Ben decidit! L'aigua és polar i l'oxigen té 2 parells solitaris. Per això es calfa el menjar i no el plat (si està sec).","d1.more":"Per què el gel es calfa molt pitjor que l'aigua líquida al microones?",
+"d2.q":"L'NH₃ atrapa un H⁺ i es converteix en NH₄⁺. Quants <b>parells solitaris</b> li queden al nitrogen i quin és el nou <b>angle</b> H–N–H?",
+"d2.l0":"Parells solitaris","d2.l1":"Angle","d2_e":"El parell solitari és justament el que forma l'enllaç nou: no en queda cap.","d2_a":"Quatre dominis iguals i cap parell solitari: quin angle té un tetraedre regular?",
+"d2_ok":"✔ Ben decidit! 0 parells i 109,5°: un tetraedre regular.","d2.more":"L'angle del tetraedre regular compleix cos θ = −1/3. Saps demostrar-ho amb vectors? (Posa els vèrtexs en un cub.)",
+"d3.q":"Vols dissoldre una taca de greix (molècules apolars). Tria el dissolvent més adequat per la seua polaritat i digues <b>quants dominis</b> té l'àtom central.",
+"d3.lc":"Dissolvent:","d3.l0":"Dominis","d3_p":"{0} és polar, i el greix no: semblant dissol semblant.","d3_n":"La tria és bona. Compta els àtoms units i els parells solitaris del carboni.",
+"d3_ok":"✔ Ben decidit! El CCl₄ és apolar, amb 4 dominis. Per polaritat funciona; per toxicitat, millor que es quede en el paper.","d3.more":"Com aconsegueix el sabó que l'aigua s'emporte el greix?",
+"r1.q":"Quants electrons de valència té la molècula d'NH₃?","r1.u":"electrons","r1.e":"5 + 3 · 1 = 8.",
+"r2.q":"Quina molècula té un enllaç triple?","r2.o0":"CO₂","r2.o1":"HCN","r2.o2":"H₂O","r2.e":"H–C≡N: el carboni necessita compartir tres parells amb el nitrogen per a completar l'octet.",
+"r3.q":"L'àtom central té 3 dominis i un d'ells és un parell solitari. La molècula és…","r3.o0":"angular","r3.o1":"lineal","r3.o2":"triangular plana","r3.e":"AX₂E: els dominis fan un triangle, però els àtoms només en dibuixen dos vèrtexs. És el cas del SO₂.",
+"r4.q":"Ordena l'angle d'enllaç de major a menor.","r4.o0":"H₂O > NH₃ > CH₄","r4.o1":"CH₄ > NH₃ > H₂O","r4.o2":"tots són 109,5°","r4.e":"109,5° > 107° > 104,5°: cada parell solitari tanca un poc més l'angle.",
+"r5.q":"Quina d'aquestes molècules és apolar?","r5.o0":"NH₃","r5.o1":"CH₃Cl","r5.o2":"BF₃","r5.e":"BF₃ és triangular plana i simètrica: els tres dipols sumen zero.",
+"r6.q":"Quina és una excepció a la regla de l'octet?","r6.o0":"SF₆","r6.o1":"CH₄","r6.o2":"CO₂","r6.e":"El sofre té 12 electrons al voltant en el SF₆."
+},
+es:{
+"title":"Estructuras de Lewis y TRPECV: la forma de las moléculas",
+"eyebrow":"Química · 4.º ESO · Bachillerato",
+"h1":"Lewis y TRPECV",
+"lede":"Primero contamos y colocamos electrones; después dejamos que se repelan y la molécula encuentra su forma. Elige una molécula y gírala.",
+"aria.tab":"Apartados","aria.cv":"Dibujo de la estructura de Lewis o de la molécula en 3D",
+"tab_lew":"Lewis paso a paso","tab_v3":"Forma 3D (TRPECV)","tab_try":"✏️ Hazla tú","tab_gal":"▦ Todas las formas",
+"l_mol":"Molécula:","gr_oct":"Enlaces simples, octeto completo","gr_mul":"Enlaces múltiples e iones","gr_exc":"Excepciones al octeto",
+"b_res":"↻ Otra forma resonante","b_to3":"Verla en 3D →","b_tol":"← Ver el Lewis","c_auto":"Gira sola",
+"w_pool":"Electrones por colocar:","w_none":"todos colocados","w_hint3":"⟲ Arrastra para girar","w_hintt":"☝ Pulsa átomos y enlaces","w_E":"par solitario","w_dom":"dominio electrónico","w_res":"resultante","w_dip":"dipolo de cada enlace","w_zero":"los dipolos se compensan","w_lp":"pares solitarios",
+"k_val":"Electrones de valencia","k_ch":"Carga","k_tot":"Total","k_used":"En enlaces","k_left":"Quedan","k_put":"Puestos en los átomos de fuera","k_cen":"Alrededor del átomo central","k_note":"¿Qué hacemos?","k_fc":"Cargas formales","k_res":"Formas resonantes",
+"k_dom":"Dominios del átomo central","k_axe":"Notación","k_ge":"Geometría electrónica","k_gm":"Geometría molecular","k_ang":"Ángulo de enlace","k_mu":"Momento dipolar","k_pol":"Polaridad",
+"v_el":"electrones","v_pairs":"pares","v_at":"átomos","v_lone":"solitarios","v_lone1":"solitario","v_zero":"todas son 0",
+"nt_ok":"Ya tiene 8 electrones: no hay que tocar nada.","nt_mul":"Le faltaban: {k} {p} de los átomos de fuera pasa al enlace.","nt_muls":"Le faltaban: {k} {p} de los átomos de fuera pasan al enlace.",
+"nt_def":"Se queda con {n}: el {e} es una excepción por defecto.","nt_exp":"Tiene {n}, más de 8: el {e} (3.er periodo o más abajo) puede superar el octeto.",
+"pol_y":"Polar","pol_n":"Apolar","pol_i":"Es un ion: tiene carga neta; los dipolos de los enlaces suman cero",
+"g_lin":"lineal","g_tri":"triangular plana","g_ang":"angular","g_tet":"tetraédrica","g_pir":"piramidal trigonal","g_btr":"bipiramidal trigonal","g_bal":"de balancín","g_te":"en forma de T","g_oct":"octaédrica","g_pq":"piramidal cuadrada","g_qp":"cuadrada plana",
+"l0.title":"Cuenta los electrones de valencia",
+"l0.text":"<p>Suma los electrones de la <b>capa externa</b> de todos los átomos. Si es un ion, <b>suma</b> uno por cada carga negativa y <b>resta</b> uno por cada carga positiva.</p>",
+"l0.Q":"¿Cuántos electrones de valencia hay en total en {f}?",
+"l0.W":"{s} = {v}: son {p} pares para repartir. Ni uno más, ni uno menos.",
+"l1.title":"Esqueleto y enlaces simples",
+"l1.text":"<p>El átomo <b>central</b> suele ser el <b>menos electronegativo</b> (nunca el hidrógeno, que solo forma un enlace). Unimos los demás con <b>un par</b> de electrones cada uno.</p>",
+"l1.tq":"¿Por qué el hidrógeno no puede ser nunca el átomo central?",
+"l1.th":"Porque su capa se llena con 2 electrones: un solo enlace. Un átomo central necesita al menos dos.",
+"l2.title":"Completa los átomos de fuera",
+"l2.text":"<p>Con los electrones que quedan, completamos primero el <b>octeto de los átomos de fuera</b> con pares solitarios. Al hidrógeno ya le basta con los 2 del enlace.</p>",
+"l3.title":"Lo que sobra, al átomo central",
+"l3.text":"<p>Si aún quedan electrones, van al <b>átomo central</b> como pares solitarios. Ahora contamos cuántos tiene alrededor.</p>",
+"l3.Q":"El átomo central ({e}) tiene ahora {n} electrones alrededor. ¿Qué hay que hacer?",
+"l3.o0":"Nada: ya tiene 8 o más","l3.o1":"Formar enlaces dobles o triples","l3.o2":"Dejarlo así, aunque no llegue a 8",
+"l3.W0":"No le falta ningún electrón.","l3.W1":"Faltan {m} para el octeto: los átomos de fuera pueden compartir algún par solitario.","l3.W2":"El {e} es poco electronegativo y puede quedar estable con menos de 8. Si formara un enlace doble, el átomo de fuera (mucho más electronegativo) quedaría con carga formal positiva: mal negocio.",
+"l4.title":"Enlaces múltiples, si faltan",
+"l4.text":"<p>Si el átomo central no llega al octeto, un par solitario de un átomo de fuera <b>pasa a ser compartido</b>: enlace doble. Y si aún no basta, triple.</p>",
+"l4.tq":"Al formar un enlace doble, ¿el átomo de fuera pierde electrones?",
+"l4.th":"No: el par que era solo suyo ahora es de los dos, y sigue contando para su octeto. Nadie sale perdiendo.",
+"l5.title":"Carga formal y revisión",
+"l5.text":"<p><b>CF = electrones de valencia − electrones solitarios − número de enlaces</b>. Tienen que sumar la carga de la especie, y la mejor estructura es la que las tiene más cerca de cero.</p>",
+"l5.tq":"¿La estructura de Lewis nos dice qué forma tiene la molécula en el espacio?",
+"l5.th":"¡No! Solo dice quién está unido con quién y dónde están los pares. Para la forma hace falta la TRPECV: pasa a la pestaña «Forma 3D».",
+"v0.title":"Cuenta los dominios electrónicos",
+"v0.text":"<p>Un <b>dominio</b> es una región de electrones alrededor del átomo central: cada <b>enlace</b> (simple, doble o triple) cuenta como <b>uno</b>, y cada <b>par solitario</b>, como otro.</p>",
+"v0.Q":"¿Cuántos dominios electrónicos tiene el átomo central de {f}?",
+"v0.W":"{n} {a} unidos + {m} {l} = {d} dominios. Un enlace múltiple cuenta como un solo dominio.",
+"v1.title":"Se repelen y se separan",
+"v1.text":"<p>Todos son electrones, así que los dominios <b>se repelen</b> y se alejan tanto como pueden, como globos atados por el mismo punto. Sale la <b>geometría electrónica</b>.</p>",
+"v1.Q":"Si ahora miramos solo los átomos (no los pares solitarios), ¿qué forma tiene {f}?",
+"v1.W0":"No hay pares solitarios en el átomo central: la forma de la molécula coincide con la de los dominios.","v1.W1":"Los pares solitarios ocupan espacio, pero no se ven como átomos. La forma se nombra mirando solo dónde quedan los núcleos.",
+"v2.title":"La forma de la molécula",
+"v2.text":"<p>La <b>geometría molecular</b> es la que dibujan los <b>átomos</b>. Los pares solitarios ocupan más espacio que los de enlace y <b>cierran un poco</b> los ángulos.</p>",
+"v2.Q":"¿Se compensan los dipolos de los enlaces de {f}?",
+"v2.o0":"Sí, suman cero","v2.o1":"No, queda un dipolo resultante",
+"v2.W0":"Los enlaces pueden ser polares, pero la molécula es simétrica y los vectores suman cero.","v2.W1":"La distribución no es simétrica y la suma vectorial no es cero.",
+"v3.title":"Polaridad: suma de vectores",
+"v3.text":"<p>Cada enlace polar es un vector hacia el átomo más electronegativo. La <b>suma</b> dice si la molécula es polar. <small>(Convenio habitual en Química; en Física el momento dipolar apunta de − a +, al revés. Sí, todavía estamos así.)</small></p>",
+"v3.tq":"¿Por qué el agua disuelve la sal y el aceite no?",
+"v3.th":"El agua es polar: el lado δ− rodea los Na⁺ y el lado δ+, los Cl⁻. El aceite es prácticamente apolar y no puede compensar la atracción entre iones.",
+"t_title":"Hazla tú","t_text":"<p>Construye la estructura de <b>Lewis</b>: pulsa un <b>átomo</b> para añadirle pares solitarios (cuando llega al máximo vuelve a cero) y pulsa un <b>enlace</b> para hacerlo doble o triple.</p>",
+"t_clr":"Borra","t_rnd":"🎲 Otra","t_sol":"Muestra la solución paso a paso","k_tuse":"Electrones usados","k_tcen":"Alrededor del central",
+"t_less":"Has usado {0} electrones y hay {1}: aún te quedan por colocar.","t_more":"Has usado {0} electrones y solo hay {1}. Los electrones no se fabrican.",
+"t_h":"El hidrógeno solo puede tener 2 electrones: un enlace simple y ningún par solitario.","t_oct":"El total es correcto, pero algún átomo de fuera ({0}) no tiene 8 electrones alrededor.",
+"t_cen":"El total es correcto, pero el átomo central ({0}) tiene {1} electrones. Prueba con un enlace múltiple.","t_fc":"Los electrones cuadran, pero hay una estructura con cargas formales más cercanas a cero.",
+"t_ok":"✔ ¡Perfecto! Es la estructura de Lewis de {0}.","t_alt":"✔ También es válida: con octeto ampliado, todas las cargas formales son 0. La forma que predice la TRPECV es la misma.",
+"q_title":"La tabla de las formas","q_text":"<p>Cada <b>columna</b> tiene el mismo número de dominios electrónicos (2, 3, 4, 5 o 6). En cada <b>fila</b> que bajas, un átomo se cambia por un <b>par solitario</b>.</p><p>En la notación <b>AX<sub>n</sub>E<sub>m</sub></b>, A es el átomo central, X los átomos unidos y E los pares solitarios.</p><p>Pulsa una molécula para abrirla en 3D.</p>",
+"w_d":"dominios",
+"f_h2o":"<b>Agua.</b> Si fuera lineal sería apolar: ni disolvería la sal ni sería líquida a temperatura ambiente. Los dos pares solitarios han hecho mucho trabajo.",
+"f_nh3":"<b>Amoniaco.</b> Base para fabricar abonos. El par solitario del nitrógeno es el que captura un H⁺ para formar el ion amonio.",
+"f_ch4":"<b>Metano.</b> El componente principal del gas natural. Es el tetraedro de manual: cuatro enlaces iguales a 109,5°.",
+"f_ch3cl":"<b>Clorometano.</b> Cambia un solo H del metano por un Cl y se acaba la simetría: pasa a ser polar.",
+"f_ccl4":"<b>Tetraclorometano.</b> Cuatro enlaces bien polares y, aun así, molécula apolar. Fue disolvente de tintorería; ahora está muy restringido porque es tóxico y daña la capa de ozono.",
+"f_pcl3":"<b>Tricloruro de fósforo.</b> La misma forma que el amoniaco, con el ángulo más cerrado.",
+"f_co2":"<b>Dióxido de carbono.</b> Dos enlaces dobles polares que se compensan porque la molécula es lineal.",
+"f_hcn":"<b>Cianuro de hidrógeno.</b> Un enlace triple y uno simple: lineal, pero muy polar, porque los dos extremos son distintos. Y muy tóxico.",
+"f_ch2o":"<b>Metanal (formaldehído).</b> En disolución es el formol. El doble enlace ocupa un poco más de espacio y el ángulo H–C–H baja a 116,5°.",
+"f_so2":"<b>Dióxido de azufre.</b> Uno de los responsables de la lluvia ácida. También lo encontrarás dibujado O=S=O, con octeto ampliado: la forma, angular, es la misma.",
+"f_nh4":"<b>Ion amonio.</b> El amoniaco más un H⁺. Ya no hay par solitario y el ángulo se abre hasta 109,5°.",
+"f_co3":"<b>Ion carbonato.</b> El del mármol, las conchas y las cáscaras de huevo. Los tres enlaces C–O son iguales: la especie real es la media de tres formas resonantes.",
+"f_no3":"<b>Ion nitrato.</b> Presente en abonos y en la pólvora. Tiene los mismos electrones y la misma forma que el carbonato.",
+"f_becl2":"<b>Cloruro de berilio (gas).</b> El berilio se queda con solo 4 electrones alrededor. En sólido forma cadenas; aquí miramos la molécula aislada.",
+"f_bf3":"<b>Trifluoruro de boro.</b> Solo 6 electrones alrededor del boro: por eso acepta un par de otras moléculas con tanto entusiasmo (es un ácido de Lewis).",
+"f_pcl5":"<b>Pentacloruro de fósforo (gas).</b> Cinco dominios: tres en el ecuador a 120° y dos en los polos a 90°. No todas las posiciones son equivalentes.",
+"f_sf4":"<b>Tetrafluoruro de azufre.</b> El par solitario se sitúa en el ecuador, donde tiene más espacio, y la molécula queda como un balancín.",
+"f_clf3":"<b>Trifluoruro de cloro.</b> Tiene forma de T y un carácter terrible: es tan oxidante que puede incendiar materiales como el amianto.",
+"f_xef2":"<b>Difluoruro de xenón.</b> Un gas noble formando enlaces: hasta 1962 se pensaba que era imposible. Tres pares solitarios en el ecuador y molécula lineal.",
+"f_sf6":"<b>Hexafluoruro de azufre.</b> Octaedro perfecto y muy inerte. Se usa como aislante eléctrico, pero es un gas de efecto invernadero potentísimo.",
+"f_brf5":"<b>Pentafluoruro de bromo.</b> Una pirámide de base cuadrada: el octaedro menos un átomo, que ha dejado sitio al par solitario.",
+"f_xef4":"<b>Tetrafluoruro de xenón.</b> Cuadrado y plano. Los dos pares solitarios se ponen uno enfrente del otro, tan lejos como pueden, y la molécula es apolar.",
+"rng":"Escribe números enteros (cero o positivos).",
+"m1.q":"¿Cuántos <b>electrones de valencia</b> hay que repartir en el ion <b>carbonato, CO₃²⁻</b>?",
+"m1.l0":"Electrones","m1_n":"22 es el total de los átomos neutros (4 + 3 · 6). ¿Qué aporta la carga 2−?","m1_s":"Has restado la carga. Negativo quiere decir que le sobran electrones: hay que sumarlos.","m1_f":"{0} no es. Suma 4 (C) + 3 · 6 (O) y añade los electrones de la carga.",
+"m1_ok":"✔ ¡Misión cumplida! 4 + 18 + 2 = 24 electrones: 12 pares.","m1.more":"¿Qué otro ion de la lista tiene también 24 electrones y la misma estructura? Las especies así se llaman isoelectrónicas.",
+"m2.q":"Un átomo central con <b>5 dominios</b> electrónicos forma una molécula <b>lineal</b>. ¿Cuántos <b>átomos</b> unidos y cuántos <b>pares solitarios</b> tiene?",
+"m2.l0":"Átomos","m2.l1":"Pares solitarios","m2_d":"{0} + {1} no hacen 5 dominios.","m2_f":"Con {0} átomos y {1} pares solitarios la molécula no sería lineal. ¿Dónde se colocan los pares solitarios cuando hay 5 dominios?",
+"m2_ok":"✔ ¡Misión cumplida! 2 átomos en los polos y 3 pares en el ecuador, como en el XeF₂.","m2.more":"Con 6 dominios, ¿cuántos pares solitarios harían falta para que la molécula fuera lineal?",
+"m3.q":"En la estructura O=S–O del <b>SO₂</b> (el azufre tiene un par solitario), calcula la <b>carga formal</b> del azufre y la del oxígeno del enlace <b>simple</b>.",
+"m3.l0":"S","m3.l1":"O (simple)","m3_s":"Azufre: 6 − 2 (solitarios) − 3 (enlaces). No es {0}.","m3_o":"Oxígeno del enlace simple: 6 − 6 (solitarios) − 1 (enlace). No es {0}.",
+"m3_ok":"✔ ¡Misión cumplida! +1 y −1. Suman 0, como debe ser en una molécula neutra.","m3.more":"¿Qué cargas formales saldrían con dos enlaces dobles, O=S=O?",
+"m4.q":"Busca en el simulador una molécula con <b>4 dominios</b> y ángulo de enlace <b>menor que 105°</b>, y escribe su ángulo.",
+"m4.l0":"Ángulo","m4_f":"{0}° no corresponde a ninguna molécula de la lista que cumpla las dos condiciones (± 0,5°).","m4_ok":"✔ ¡Misión cumplida! H₂O (104,5°) y PCl₃ (100,3°) lo cumplen.","m4.more":"El ángulo del PCl₃ es más cerrado que el del NH₃ (107°), con la misma notación AX₃E. ¿Qué puede influir?",
+"s1.q":"«Si los enlaces son polares, la molécula es polar.»","s1.h":"Piensa en el CO₂.",
+"s1.e":"A veces: depende de la geometría. Si la disposición es simétrica (CO₂, CCl₄, BF₃, SF₆…), los dipolos suman cero.",
+"s1.l0":"Escribe un caso AX","s1.l1":"E","s1_f":"AX{0}E{1} con todos los X iguales no es simétrica: los dipolos no se compensan.","s1_n":"AX{0}E{1} no es ninguna de las formas de la tabla.","s1_cx":"✔ Contraejemplo encontrado: AX{0}E{1} con todos los X iguales es apolar.",
+"s2.q":"«Si el átomo central tiene pares solitarios, la molécula es polar.»","s2.h":"Mira las moléculas del xenón.",
+"s2.e":"A veces: el XeF₂ (AX₂E₃) y el XeF₄ (AX₄E₂) tienen pares solitarios, pero colocados simétricamente, y son apolares.",
+"s2.l0":"Escribe un caso AX","s2.l1":"E","s2_z":"En AX{0}E0 no hay pares solitarios: no sirve de contraejemplo.",
+"s3.q":"«Un enlace doble cuenta como dos dominios electrónicos.»","s3.h":"Compara el CO₂ con el agua: ¿qué forma tiene cada una?",
+"s3.e":"Nunca: los dos pares apuntan hacia el mismo átomo, así que son una sola región. Si el CO₂ tuviera 4 dominios, no sería lineal.",
+"s4.q":"«En una estructura de Lewis, el hidrógeno forma un solo enlace.»","s4.h":"¿Cuántos electrones caben en la primera capa?",
+"s4.e":"Siempre: la capa n = 1 solo admite 2 electrones, un enlace simple.",
+"s5.q":"«Una molécula con tres átomos unidos al central y ningún par solitario es triangular plana.»","s5.h":"¿Cuántos dominios electrónicos tiene? ¿Qué disposición los separa al máximo?",
+"s5.e":"Siempre: 3 dominios, a 120° y en el mismo plano. Cuidado con la fórmula: NH₃ y ClF₃ también tienen tres átomos unidos, pero con pares solitarios (AX₃E y AX₃E₂), y la forma cambia. Primero el Lewis, después la forma.",
+"e1.ctx":"Discuten la forma del agua.","e1.n0":"Nil","e1.n1":"Aitana",
+"e1.s0":"El O tiene dos átomos unidos, como el C del CO₂: también es lineal.","e1.s1":"El O tiene cuatro dominios: dos enlaces y dos pares solitarios. Es angular.",
+"e1.w0":"Los pares solitarios también ocupan espacio: con 4 dominios, la base es un tetraedro y los dos H quedan formando un ángulo de 104,5°.",
+"e1.w1":"Porque el hidrógeno es más ligero que el oxígeno y se dobla.","e1.w2":"Porque el oxígeno siempre forma ángulos rectos.",
+"e1.frame":"Nil, el agua no es lineal porque…",
+"e1.model":"Nil, en el CO₂ el carbono no tiene pares solitarios: solo 2 dominios, y quedan a 180°. En el agua, el oxígeno tiene 6 electrones de valencia, gasta 2 en los enlaces y le quedan 4: dos pares solitarios. Son 4 dominios en forma de tetraedro, y los dos átomos de H no quedan opuestos.",
+"e2.ctx":"Cuentan los electrones de valencia del ion amonio, NH₄⁺.","e2.n0":"Carla","e2.n1":"Martí",
+"e2.s0":"5 + 4 = 9, y como tiene un +, 10.","e2.s1":"5 + 4 = 9, y como tiene un +, 8.",
+"e2.w0":"Carga + quiere decir que ha perdido un electrón: 9 − 1 = 8, cuatro pares, justo los cuatro enlaces.",
+"e2.w1":"Porque siempre tienen que salir 8 electrones, sea cual sea la molécula.","e2.w2":"Porque el nitrógeno tiene 4 electrones de valencia.",
+"e2.frame":"Carla, con carga positiva hay que restar porque…",
+"e2.model":"Carla, el signo de la carga engaña: el electrón es negativo, así que tener carga + es tener un electrón de menos. 5 (N) + 4 (H) − 1 = 8. Además, con 10 electrones sobrarían dos que no cabrían en ningún sitio.",
+"e3.ctx":"Hablan de si el CCl₄ es polar (ΔEN de C–Cl = 0,61).","e3.n0":"Júlia","e3.n1":"Dani",
+"e3.s0":"Los enlaces C–Cl son polares, así que la molécula es polar.","e3.s1":"Los enlaces son polares, pero la molécula no.",
+"e3.w0":"Los cuatro dipolos apuntan a los vértices de un tetraedro regular y su suma vectorial es cero.",
+"e3.w1":"Porque una ΔEN de 0,61 es demasiado pequeña para contar.","e3.w2":"Porque el cloro y el carbono tienen la misma electronegatividad.",
+"e3.frame":"Júlia, aunque los enlaces sean polares…",
+"e3.model":"Júlia, la polaridad de una molécula es una suma de vectores. En el CCl₄ hay cuatro vectores iguales hacia los vértices de un tetraedro: tres de ellos suman exactamente el opuesto del cuarto. El resultado es cero. Si cambias un Cl por un H, la simetría se rompe y ya es polar.",
+"d1.q":"El microondas hace oscilar las moléculas <b>polares</b>. Elige cuál de estas respondería y di <b>cuántos pares solitarios</b> tiene su átomo central.",
+"d1.lc":"Molécula:","d1.l0":"Pares solitarios","d1_p":"{0} es apolar: el campo eléctrico no tiene por dónde hacerla girar.","d1_n":"La molécula es la buena. Cuenta los electrones del oxígeno que no están en enlaces.",
+"d1_ok":"✔ ¡Bien decidido! El agua es polar y el oxígeno tiene 2 pares solitarios. Por eso se calienta la comida y no el plato (si está seco).","d1.more":"¿Por qué el hielo se calienta mucho peor que el agua líquida en el microondas?",
+"d2.q":"El NH₃ atrapa un H⁺ y se convierte en NH₄⁺. ¿Cuántos <b>pares solitarios</b> le quedan al nitrógeno y cuál es el nuevo <b>ángulo</b> H–N–H?",
+"d2.l0":"Pares solitarios","d2.l1":"Ángulo","d2_e":"El par solitario es justamente el que forma el enlace nuevo: no queda ninguno.","d2_a":"Cuatro dominios iguales y ningún par solitario: ¿qué ángulo tiene un tetraedro regular?",
+"d2_ok":"✔ ¡Bien decidido! 0 pares y 109,5°: un tetraedro regular.","d2.more":"El ángulo del tetraedro regular cumple cos θ = −1/3. ¿Sabes demostrarlo con vectores? (Pon los vértices en un cubo.)",
+"d3.q":"Quieres disolver una mancha de grasa (moléculas apolares). Elige el disolvente más adecuado por su polaridad y di <b>cuántos dominios</b> tiene el átomo central.",
+"d3.lc":"Disolvente:","d3.l0":"Dominios","d3_p":"{0} es polar, y la grasa no: semejante disuelve a semejante.","d3_n":"La elección es buena. Cuenta los átomos unidos y los pares solitarios del carbono.",
+"d3_ok":"✔ ¡Bien decidido! El CCl₄ es apolar, con 4 dominios. Por polaridad funciona; por toxicidad, mejor que se quede en el papel.","d3.more":"¿Cómo consigue el jabón que el agua se lleve la grasa?",
+"r1.q":"¿Cuántos electrones de valencia tiene la molécula de NH₃?","r1.u":"electrones","r1.e":"5 + 3 · 1 = 8.",
+"r2.q":"¿Qué molécula tiene un enlace triple?","r2.o0":"CO₂","r2.o1":"HCN","r2.o2":"H₂O","r2.e":"H–C≡N: el carbono necesita compartir tres pares con el nitrógeno para completar el octeto.",
+"r3.q":"El átomo central tiene 3 dominios y uno de ellos es un par solitario. La molécula es…","r3.o0":"angular","r3.o1":"lineal","r3.o2":"triangular plana","r3.e":"AX₂E: los dominios forman un triángulo, pero los átomos solo dibujan dos vértices. Es el caso del SO₂.",
+"r4.q":"Ordena el ángulo de enlace de mayor a menor.","r4.o0":"H₂O > NH₃ > CH₄","r4.o1":"CH₄ > NH₃ > H₂O","r4.o2":"todos son 109,5°","r4.e":"109,5° > 107° > 104,5°: cada par solitario cierra un poco más el ángulo.",
+"r5.q":"¿Cuál de estas moléculas es apolar?","r5.o0":"NH₃","r5.o1":"CH₃Cl","r5.o2":"BF₃","r5.e":"BF₃ es triangular plana y simétrica: los tres dipolos suman cero.",
+"r6.q":"¿Cuál es una excepción a la regla del octeto?","r6.o0":"SF₆","r6.o1":"CH₄","r6.o2":"CO₂","r6.e":"El azufre tiene 12 electrones alrededor en el SF₆."
+}
+};
+/*@COMMON_JS@*/
+/*@QUIZ_JS@*/
+/*@RAONA_JS@*/
+/*@STEPS_JS@*/
+/*@INC:quim3d.js@*/
+/*@INC:lewis.sim.js@*/
+</script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enllaç químic: covalent, iònic i metàl·lic</title>
+<meta name="description" content="Enllaç químic pas a pas per a 3r i 4t d'ESO i Batxillerat: per què s'uneixen dos àtoms d'hidrogen (corba d'energia), enllaç covalent simple, doble i triple, molècules i xarxes covalents, enllaç iònic i metàl·lic, i el triangle de l'enllaç amb l'electronegativitat. Amb predicció, activitats per a raonar i test.">
+<meta name="author" content="Ilde">
+<style>
+/*@COMMON_CSS@*/
+/*@QUIZ_CSS@*/
+/*@RAONA_CSS@*/
+/*@STEPS_CSS@*/
+#cv{display:block;width:100%;max-width:calc(min(54vh,440px)*1.4);margin-inline:auto;touch-action:pan-y}
+#cv.grab{cursor:grab}
+.stage-card .idea{margin:10px 12px 12px}
+.sidep .stats{grid-template-columns:1fr}
+.sidep .stat{padding:6px 10px}
+.sidep .stat .v{font-size:14px}
+.ctrlbar:empty,.bar .seg[hidden]{display:none}
+.exrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.exrow .lbl{font-size:13px;color:var(--muted)}
+.ctrlbar .pick{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+</style>
+<!--@GC@-->
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow"></p>
+      <h1 data-i18n="h1"></h1>
+    </div>
+    <div class="topr">
+      <!--@LANGSW@-->
+      <p class="lede" data-i18n="lede"></p>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:16px">
+<div class="app">
+<section class="stage-card">
+<div class="bar">
+<div class="seg" id="tabsw" role="group" data-i18n-aria="aria.tab" aria-label="">
+<button type="button" data-tab="cov" aria-pressed="true" data-i18n="tab_cov"></button>
+<button type="button" data-tab="ion" aria-pressed="false" data-i18n="tab_ion"></button>
+<button type="button" data-tab="met" aria-pressed="false" data-i18n="tab_met"></button>
+<button type="button" data-tab="tri" aria-pressed="false" data-i18n="tab_tri"></button>
+</div>
+<div class="seg" id="covsw" role="group" data-i18n-aria="aria.cov" aria-label="">
+<button type="button" data-cov="h2" aria-pressed="true" data-i18n="cov_h2"></button>
+<button type="button" data-cov="sh" aria-pressed="false" data-i18n="cov_sh"></button>
+<button type="button" data-cov="net" aria-pressed="false" data-i18n="cov_net"></button>
+</div>
+<div class="exrow" id="exrow"></div>
+</div>
+<div class="stage"><canvas id="cv" role="img" data-i18n-aria="aria.cv" aria-label=""></canvas></div>
+<div class="ctrlbar" id="ctrl"></div>
+<div class="idea" data-i18n-html="idea"></div>
+</section>
+<aside class="panel sidep" data-i18n-aria="aria.steps" aria-label="">
+<div class="stepper" id="stepper"></div>
+<div class="stepnav"><button type="button" class="btn" id="prev" data-i18n="st_prev"></button><button type="button" class="btn primary" id="next" data-i18n="st_next"></button></div>
+<p class="stepno" id="stepno"></p>
+<h2 id="stitle" data-i18n="h0.title"></h2>
+<div class="stext" id="stext" data-i18n-html="h0.text"></div>
+<div class="stats" id="sstats" hidden></div>
+<div id="sask" hidden></div>
+<div id="sthink" hidden></div>
+<div class="rowlinks"><button type="button" class="linkb" id="restart" data-i18n="st_restart"></button></div>
+</aside>
+</div>
+
+<!--@RAONA@-->
+
+<!--@QUIZ@-->
+
+  </main>
+  <!--@FOOTER@-->
+</div>
+
+<script>
+const I18N={
+ca:{
+"title":"Enllaç químic: covalent, iònic i metàl·lic",
+"eyebrow":"Química · 3r i 4t ESO · Batxillerat",
+"h1":"Enllaç químic",
+"lede":"Compartir, cedir o posar en comú: tres maneres que tenen els àtoms de baixar l'energia. Avança pas a pas i predix abans de mirar.",
+"aria.tab":"Tipus d'enllaç","aria.cov":"Apartats de l'enllaç covalent","aria.cv":"Dibuix animat dels àtoms, els electrons i l'enllaç",
+"tab_cov":"Covalent","tab_ion":"Iònic","tab_met":"Metàl·lic","tab_tri":"🔺 Quin enllaç?",
+"cov_h2":"Per què s'uneixen?","cov_sh":"Compartir electrons","cov_net":"Molècula o xarxa?",
+"ex":"Exemples:",
+"idea":"<b>Tot és atracció elèctrica.</b> En els tres enllaços, uns electrons i uns nuclis (o uns ions de signe contrari) s'atrauen i l'energia del conjunt baixa. El que canvia és <b>on són els electrons</b>: entre dos àtoms, en un altre àtom o en tot el cristall.",
+"l_d":"Distància entre nuclis (pm)","l_A":"Element A","l_B":"Element B",
+"b_sol":"Sòlid","b_aq":"Dissolt en aigua","b_liq":"Fos",
+"w_att":"domina l'atracció","w_rep":"domina la repulsió","w_eq":"equilibri","w_E":"Energia (kJ/mol)","w_d":"distància (pm)","w_len":"longitud d'enllaç","w_far":"àtoms separats",
+"w_hb":"força intermolecular","w_cov":"enllaç covalent","w_layer":"entre capes: forces febles","w_split":"es trenca","w_same":"càrregues iguals cara a cara","w_lay":"les capes llisquen","w_sea":"mar d'electrons",
+"w_model":"Model amb ions +1 i −1 (com el NaCl)","w_met":"metàl·lic","w_ion":"iònic","w_co":"covalent","w_mean":"electronegativitat mitjana","w_den":"ΔEN",
+"w_water":"molècules d'aigua","w_vap":"vapor: molècules separades","w_dia":"diamant","w_gra":"grafit",
+"k_d":"Distància","k_E":"Energia","k_len":"Longitud d'enllaç","k_En":"Energia d'enllaç","k_val":"Electrons de valència","k_need":"Li falten","k_pairs":"Parells compartits","k_oct":"Electrons al voltant","k_type":"Tipus d'enllaç",
+"k_conf":"Canvi","k_rad":"Radi (pm)","k_form":"Fórmula","k_coord":"Veïns de cada ió","k_mp":"Punt de fusió","k_cond":"Condueix?","k_sig":"Conductivitat (20 °C)","k_sea":"Electrons cedits al mar",
+"k_en":"Electronegativitats","k_den":"Diferència ΔEN","k_ic":"Caràcter iònic (Pauling)","k_mean":"EN mitjana","k_net":"Entre molècules","k_in":"Dins de la molècula","k_str":"Estructura","k_lay":"Entre capes","v_weak":"forces febles",
+"v_simple":"simple","v_double":"doble","v_triple":"triple","v_yes":"Sí","v_no":"No","v_nosol":"No: els ions no es poden desplaçar","v_yesaq":"Sí: els ions es mouen lliurement",
+"v_water":"forces febles (ponts d'hidrogen)","v_ohcov":"enllaços covalents O–H, molt forts","v_dia":"cada C amb 4 enllaços, en 3D","v_gra":"cada C amb 3 enllaços, en capes","v_none":"no n'hi ha: és una xarxa contínua",
+"v_sub":"més de 3 500 °C","v_gcond":"Sí, al llarg de les capes",
+"ty_met":"Metàl·lic","ty_ion":"Predominantment iònic","ty_mid":"Intermedi: polar amb molt de caràcter iònic","ty_pol":"Covalent polar","ty_apo":"Covalent apolar (o quasi)",
+"h0.title":"Dos àtoms d'hidrogen, lluny",
+"h0.text":"<p>Cada hidrogen té <b>1 protó i 1 electró</b>. El núvol blau mostra on és més probable trobar els electrons. Si estan lluny, cada àtom va a la seua i prenem l'energia com a <b>zero</b>.</p>",
+"h0.q":"Si els acostem a poc a poc, què farà l'energia del conjunt?",
+"h0.o0":"Pujarà sempre","h0.o1":"Baixarà fins a un mínim i després pujarà","h0.o2":"Baixarà sempre, com més a prop millor",
+"h0.why":"Primer guanya l'atracció de cada nucli sobre l'electró de l'altre; si s'acosten massa, guanya la repulsió entre nuclis. Entremig hi ha un mínim: això és l'enllaç.",
+"h1.title":"S'acosten: guanya l'atracció",
+"h1.text":"<p>Cada nucli atrau també l'electró de l'altre àtom. Els dos núvols <b>se solapen</b> i l'energia <b>baixa</b>.</p><p>Mou el lliscador i mira el punt sobre la corba.</p>",
+"h1.tq":"Amb dos protons i dos electrons, quantes atraccions i quantes repulsions hi ha?",
+"h1.th":"Quatre atraccions (cada protó amb cada electró) i dues repulsions (protó–protó i electró–electró). A la distància adequada, les atraccions pesen més.",
+"h2.title":"El mínim: s'ha format l'enllaç",
+"h2.text":"<p>A <b>74 pm</b> l'energia és mínima: és la <b>longitud d'enllaç</b>. El parell d'electrons es concentra <b>entre els dos nuclis</b> i els manté units: això és un <b>enllaç covalent</b>.</p>",
+"h2.q":"Què passa quan es trenca un enllaç H–H?",
+"h2.o0":"S'allibera energia","h2.o1":"Cal aportar energia","h2.o2":"Ni una cosa ni l'altra",
+"h2.why":"Per a eixir del pou cal pujar: 436 kJ per cada mol d'enllaços. Trencar enllaços sempre costa energia; l'energia s'allibera en formar-los.",
+"h3.title":"Massa a prop: guanya la repulsió",
+"h3.text":"<p>Si forcem els nuclis a acostar-se més, els dos protons es <b>repel·leixen</b> i l'energia puja de pressa. L'enllaç funciona com una molla: ni massa curta ni massa llarga.</p>",
+"h3.tq":"Si deixes anar els àtoms ací, cap on es mouran?",
+"h3.th":"Cap al mínim: se separaran. La força sempre apunta cap on l'energia baixa (és menys el pendent de la corba, F = −dE/dr).",
+"g0.title":"Àtoms separats",
+"g0.text":"<p>Dibuixem només la <b>capa de valència</b>. Els àtoms tendeixen a completar-la: <b>8 electrons</b> (regla de l'octet), o <b>2</b> en el cas de l'hidrogen.</p>",
+"g0.Q":"Quants parells d'electrons hauran de compartir {a} i {b} en la molècula {f}?",
+"g0.o0":"1 parell","g0.o1":"2 parells","g0.o2":"3 parells",
+"g0.W":"{a} té {va} electrons de valència i cada enllaç n'hi aporta un de més. En {f} calen {o} {par} entre {a} i {b} perquè tots completen la capa.",
+"g1.title":"Comparteixen els electrons",
+"g1.text":"<p>Les capes se solapen i cada parell compartit es queda <b>entre els dos nuclis</b>. Cada àtom hi posa un electró (fixa't en els colors).</p>",
+"g2.title":"Comptem l'octet",
+"g2.text":"<p>Els electrons compartits compten <b>per als dos àtoms</b>. Comprova-ho: cada cercle en té ara 8 (o 2, si és hidrogen).</p>",
+"g2.tq":"Si sumes els electrons de cada cercle, n'ixen més dels que hi havia. S'han creat electrons?",
+"g2.th":"No: els compartits s'han comptat dues vegades, una per a cada àtom. Passa com amb dos amics que tenen un cotxe a mitges: tots dos «tenen cotxe», però de cotxe només n'hi ha un.",
+"g3.title":"La mateixa idea, en una línia",
+"g3.text":"<p>En l'<b>estructura de Lewis</b>, cada parell compartit es dibuixa com una <b>ratlla</b> i els parells solitaris, com a punts. Una ratlla és un enllaç simple; dues, doble; tres, triple.</p>",
+"g3.tq":"Compara Cl₂, O₂ i N₂: què passa amb l'energia de l'enllaç quan augmenten els parells compartits?",
+"g3.th":"Creix molt: 243, 498 i 945 kJ/mol. Amb més parells entre els nuclis, l'enllaç és més fort (i, entre els mateixos dos àtoms, més curt). Per això el N₂ de l'aire és tan poc reactiu.",
+"x0.title":"Aigua líquida",
+"x0.text":"<p>Dins de cada molècula, l'oxigen i els hidrògens estan units per <b>enllaços covalents</b>. Entre molècules només hi ha <b>forces intermoleculars</b>, molt més febles (línies de punts).</p>",
+"x0.q":"Quan l'aigua bull, què es trenca?",
+"x0.o0":"Els enllaços covalents O–H","x0.o1":"Les forces entre molècules","x0.o2":"Totes dues coses",
+"x0.why":"El vapor continua sent H₂O. Si es trencaren els enllaços O–H, eixiria hidrogen i oxigen, i posar l'olla al foc seria una activitat força més emocionant.",
+"x1.title":"L'aigua bull",
+"x1.text":"<p>Les molècules se separen, però <b>continuen senceres</b>. Per això les substàncies moleculars solen fondre i bullir a temperatures baixes: només cal vèncer les forces febles.</p>",
+"x1.q":"El diamant també té només enllaços covalents. Com serà el seu punt de fusió?",
+"x1.o0":"Baix, com el de l'aigua","x1.o1":"Molt alt","x1.o2":"No es pot saber",
+"x1.why":"En el diamant no hi ha molècules separades: per a fondre'l cal trencar enllaços covalents de veritat.",
+"x2.title":"Diamant: una xarxa covalent",
+"x2.text":"<p>Cada carboni s'uneix a <b>quatre</b> carbonis més, en forma de tetraedre, i així per tot el cristall. No hi ha molècules: és una <b>xarxa covalent</b>, duríssima. El quars (SiO₂) és un altre exemple.</p>",
+"x2.tq":"El diamant no condueix el corrent elèctric. Per què?",
+"x2.th":"Els quatre electrons de valència de cada carboni estan ocupats en quatre enllaços: no en queda cap de lliure per a moure's.",
+"x3.title":"Grafit: el mateix carboni, en capes",
+"x3.text":"<p>Ací cada carboni s'uneix a <b>tres</b>, en capes d'hexàgons. Dins de la capa l'enllaç és fortíssim; <b>entre capes</b>, molt feble: per això el llapis escriu.</p>",
+"x3.tq":"Si cada C gasta tres electrons en enllaços, què fa el quart?",
+"x3.th":"Queda deslocalitzat en tota la capa, com en un metall. Per això el grafit condueix el corrent al llarg de les capes i el diamant no.",
+"i0.title":"Un metall i un no-metall",
+"i0.text":"<p>El metall té <b>pocs electrons de valència</b> i els perd amb facilitat. Al no-metall <b>n'hi falten pocs</b> per a completar l'octet.</p>",
+"i0.Q":"Quants electrons cedirà cada àtom de {m}?",
+"i0.o0":"1","i0.o1":"2","i0.o2":"3",
+"i0.W":"{m} té {v} {el} de valència. En perdre'ls, la capa anterior, que ja és completa, queda com a capa externa.",
+"i1.title":"La transferència: es formen ions",
+"i1.text":"<p>Els electrons passen al no-metall. El metall queda com a <b>catió</b> (+) i el no-metall, com a <b>anió</b> (−). La càrrega total continua sent <b>zero</b>.</p>",
+"i1.tq":"Per què el catió és més xicotet que l'àtom i l'anió, més gran?",
+"i1.th":"El catió ha perdut la capa externa sencera. En l'anió hi ha més electrons amb els mateixos protons: es repel·leixen més i el núvol s'infla.",
+"i2.title":"No fan parelles: fan un cristall",
+"i2.text":"<p>L'atracció elèctrica actua en <b>totes direccions</b>: cada ió s'envolta d'ions de signe contrari i es forma una <b>xarxa iònica</b>. <b>No hi ha molècules</b>: la fórmula només diu la proporció. Arrossega per a girar-la.</p>",
+"i2.q":"Si peguem un colp de martell al cristall, què passarà?",
+"i2.o0":"S'aplanarà, com una xapa","i2.o1":"Es trencarà","i2.o2":"Rebotarà com una pilota",
+"i2.why":"En desplaçar-se una capa, queden cara a cara ions del mateix signe i es repel·leixen. Mira-ho al pas següent.",
+"i3.title":"Dur, però fràgil",
+"i3.text":"<p>El colp desplaça una capa una posició. Ara els <b>+</b> queden damunt dels <b>+</b> i els <b>−</b> damunt dels <b>−</b>: la repulsió <b>parteix el cristall</b>.</p>",
+"i3.q":"Un cristall de sal, sòlid, condueix el corrent?",
+"i3.o0":"Sí, perquè té càrregues","i3.o1":"No, perquè les càrregues no es poden desplaçar","i3.o2":"Només si és molt gran",
+"i3.why":"Per a conduir no n'hi ha prou de tindre càrregues: s'han de poder moure. En el sòlid, els ions només vibren al seu lloc.",
+"i4.title":"Quan condueix?",
+"i4.text":"<p>Prova els tres casos amb els botons. En el <b>sòlid</b>, els ions estan atrapats. <b>Fos</b> o <b>dissolt</b>, els ions es mouen: els + cap al pol negatiu i els − cap al positiu, i la bombeta s'encén.</p>",
+"i4.tq":"El MgO fon a 2 852 °C i el NaCl, a 801 °C. Per què tanta diferència?",
+"i4.th":"Llei de Coulomb: la força depén del producte de les càrregues. En el MgO són 2 · 2 = 4 vegades més gran que en el NaCl i, a més, els ions són més xicotets i estan més a prop.",
+"k0.title":"Àtoms d'un metall",
+"k0.text":"<p>Tots els àtoms són <b>metalls</b>: cap no vol els electrons de l'altre. Cada àtom té només uns pocs electrons de valència, poc lligats.</p>",
+"k0.q":"Si cap àtom vol electrons, com s'uniran?",
+"k0.o0":"Els compartiran de dos en dos","k0.o1":"Els posaran tots en comú","k0.o2":"No s'uniran",
+"k0.why":"No n'hi ha prou per a completar octets compartint-los de dos en dos. Els solten tots i queden deslocalitzats per tot el metall.",
+"k1.title":"El mar d'electrons",
+"k1.text":"<p>Queda una xarxa de <b>cations</b> submergida en un <b>mar d'electrons</b> que es mouen lliurement. L'atracció entre els cations i el mar és l'<b>enllaç metàl·lic</b>.</p>",
+"k1.q":"Connectem una pila, amb el pol positiu a la dreta. Cap on aniran els electrons?",
+"k1.o0":"Cap a la dreta, al pol +","k1.o1":"Cap a l'esquerra, al pol −","k1.o2":"Es pararan",
+"k1.why":"Els electrons són negatius: els atrau el pol positiu. (El sentit convencional del corrent és just el contrari, per culpa d'una decisió presa abans de conéixer l'electró.)",
+"k2.title":"Condueix l'electricitat",
+"k2.text":"<p>Els electrons continuen movent-se a l'atzar, però ara tenen a més una <b>deriva</b> cap al pol positiu. Els cations no es mouen del lloc.</p>",
+"k2.q":"I si peguem un colp de martell al metall?",
+"k2.o0":"Es trencarà, com la sal","k2.o1":"Es deformarà sense trencar-se","k2.o2":"Perdrà els electrons",
+"k2.why":"En lliscar una capa, els cations continuen envoltats pel mateix mar d'electrons: l'enllaç no nota la diferència.",
+"k2.tq":"La velocitat de deriva és d'uns 0,1 mm/s. Per què la bombeta s'encén a l'instant?",
+"k2.th":"Perquè el camp elèctric s'estableix en tot el cable quasi a la velocitat de la llum i tots els electrons comencen a derivar alhora, també els que ja són al filament.",
+"k3.title":"Mal·leable i dúctil",
+"k3.text":"<p>Les capes <b>llisquen</b> i el mar d'electrons s'adapta: no hi ha cap moment en què queden enfrontades càrregues iguals sense electrons pel mig. Per això podem fer làmines i fils.</p>",
+"k3.tq":"Compara-ho amb el cristall iònic. Què té el metall que no té la sal?",
+"k3.th":"Electrons deslocalitzats que fan de «cola» en qualsevol posició. En la sal, l'enllaç depén que cada ió tinga al costat ions de signe contrari.",
+"z0.title":"Qui estira més?",
+"z0.text":"<p>L'<b>electronegativitat</b> (EN) mesura com atrau cada àtom els electrons de l'enllaç. Tria dos elements i mira com es deforma el núvol: si ΔEN = 0, repartiment just; si és gran, l'electró quasi ha canviat d'amo.</p>",
+"z0.tq":"La diferència entre covalent polar i iònic és un salt brusc o gradual?",
+"z0.th":"Gradual. El valor 1,7 és només un criteri pràctic: correspon a un caràcter iònic d'un 50 %. La natura no ha signat eixe límit.",
+"z1.title":"El triangle de l'enllaç",
+"z1.text":"<p>En horitzontal, l'<b>EN mitjana</b>; en vertical, la <b>diferència</b>. Apareixen els tres extrems: metàl·lic (EN baixes i iguals), covalent (EN altes i iguals) i iònic (EN molt diferents). Pulsa els punts.</p>",
+"z1.q":"H–F té ΔEN = 1,78, més que 1,7. El fluorur d'hidrogen és iònic?",
+"z1.o0":"Sí, ho diu la regla","z1.o1":"No: són dos no-metalls i forma molècules","z1.o2":"És metàl·lic",
+"z1.why":"L'HF és un gas (o un líquid que bull a 19,5 °C) fet de molècules molt polars. ΔEN orienta, però cal mirar també si hi ha un metall i quines propietats té la substància.",
+"rng":"Escriu nombres enters positius.",
+"m1.q":"L'alumini forma ions <b>Al³⁺</b> i l'oxigen, ions <b>O²⁻</b>. Escriu els subíndexs més menuts que fan neutre l'òxid d'alumini.",
+"m1.l0":"Al","m1.l1":"O",
+"m1_f":"Amb {0} Al³⁺ i {1} O²⁻ la càrrega total és {2}, no 0.","m1_s":"És neutre, però es pot simplificar: la fórmula dona la proporció més senzilla.",
+"m1_ok":"✔ Missió complida! 2 · (+3) + 3 · (−2) = 0: la fórmula és Al₂O₃.","m1.more":"Com trobaries els subíndexs de qualsevol compost iònic amb el mínim comú múltiple de les càrregues?",
+"m2.q":"Un àtom té <b>5 electrons de valència</b> i s'uneix a un altre d'igual. Quants <b>parells</b> han de compartir perquè tots dos completen l'octet? Quants electrons són?",
+"m2.l0":"parells","m2.l1":"electrons",
+"m2_p":"Amb {0} {1}, cada àtom tindria {2} electrons al voltant, no 8.","m2_e":"Cada parell són 2 electrons: {0} parells no són {1} electrons.",
+"m2_ok":"✔ Missió complida! 5 + 3 = 8: un enllaç triple, com en el N₂.","m2.more":"Si un àtom té v electrons de valència (4 < v < 8) i s'uneix a un altre d'igual, quants parells comparteixen?",
+"m3.q":"Troba amb el simulador la <b>distància entre els nuclis</b> de la molècula H₂ que fa <b>mínima</b> l'energia (± 4 pm).",
+"m3.l0":"d =","m3_hi":"A {0} pm l'energia és {1} kJ/mol: encara pot baixar més si els acostes.","m3_lo":"A {0} pm l'energia és {1} kJ/mol: estan massa a prop i es repel·leixen.",
+"m3_ok":"✔ Missió complida! El mínim és a 74 pm: −436 kJ/mol.","m3.more":"Quina força fa l'enllaç just en el mínim? Què té a veure amb el pendent de la corba?",
+"m4.q":"Calcula <b>ΔEN</b> de l'enllaç <b>Na–Cl</b> (EN: Na 0,93; Cl 3,16) i el de l'enllaç <b>H–Cl</b> (EN de l'H: 2,20).",
+"m4.l0":"Na–Cl","m4.l1":"H–Cl","m4_f":"Revisa la resta: ΔEN és el valor absolut de la diferència d'electronegativitats.",
+"m4_ok":"✔ Missió complida! 2,23 (predominantment iònic) i 0,96 (covalent polar).","m4.more":"Quins dos elements de la llista donen la ΔEN més gran possible? Quin tipus d'enllaç formen?",
+"s1.q":"«Un enllaç entre un metall i un no-metall és predominantment iònic (ΔEN ≥ 1,7).»",
+"s1.h":"Busca a la pestanya «Quin enllaç?» un metall amb una electronegativitat no tan baixa.",
+"s1.e":"De vegades: el NaCl sí (2,23), però en l'AlCl₃ ΔEN = 1,55 i té molt de caràcter covalent. «Metall + no-metall = iònic» és una bona pista, no una llei.",
+"s1.l0":"EN del metall","s1.l1":"EN del no-metall","s1_l":"Fes servir les electronegativitats dels elements de la pestanya «Quin enllaç?» (p. ex. {0} no hi és o no és del tipus que toca).","s1_f":"Amb {0} i {1}, ΔEN = {2}: continua sent ≥ 1,7.",
+"s2.q":"«Quan l'aigua bull, es trenquen els enllaços covalents O–H.»","s2.h":"Què hi ha dins de les bambolles d'una olla que bull?",
+"s2.e":"Mai: dins de les bambolles hi ha vapor d'aigua, molècules d'H₂O senceres. Només es trenquen les forces entre molècules.",
+"s3.q":"«Entre dos àtoms iguals units per un enllaç covalent, el parell d'electrons queda repartit per igual.»","s3.h":"Quant val ΔEN si els dos àtoms són del mateix element?",
+"s3.e":"Sempre (en una molècula com H₂, O₂ o Cl₂): tots dos atrauen igual, ΔEN = 0 i l'enllaç és apolar.",
+"s4.q":"«Les substàncies amb enllaços covalents tenen punts de fusió baixos.»","s4.h":"Pensa en la diferència entre molècules i xarxes.",
+"s4.e":"De vegades: les moleculars (gel, iode) sí, perquè només cal vèncer forces intermoleculars. Les xarxes covalents (diamant, quars) fonen a temperatures altíssimes.",
+"s4.l0":"Número d'un contraexemple: 1 gel · 2 diamant · 3 iode · 4 quars","s4_f":"Aquesta substància és molecular i fon a temperatura baixa ({0} °C): no desmunta la frase.","s4_n":"Escriu 1, 2, 3 o 4.",
+"s5.q":"«Un cristall sòlid de sal comuna condueix el corrent elèctric.»","s5.h":"Mira l'últim pas de la pestanya «Iònic».",
+"s5.e":"Mai (en condicions normals): els ions vibren, però no es desplacen. Fosa o dissolta, sí que condueix.",
+"e1.ctx":"Mirant un granet de sal amb una lupa, parlen del que hi ha dins.","e1.n0":"Neus","e1.n1":"Biel",
+"e1.s0":"Està ple de molècules de NaCl, cadascuna amb un sodi i un clor.","e1.s1":"No hi ha molècules: cada Na⁺ té sis Cl⁻ al voltant, i al revés.",
+"e1.w0":"L'atracció entre ions actua en totes direccions: cada ió s'envolta de veïns de signe contrari. NaCl només indica la proporció 1 : 1.",
+"e1.w1":"Perquè les molècules de NaCl són massa xicotetes per a veure-les amb una lupa.","e1.w2":"Perquè la sal només té molècules quan està dissolta.",
+"e1.frame":"Neus, en la sal no hi ha molècules perquè…",
+"e1.model":"Neus, si hi haguera molècules, cada sodi tindria «el seu» clor. Però l'atracció elèctrica no tria parella: cada Na⁺ atrau tots els Cl⁻ del voltant i acaba amb sis veïns, i cada Cl⁻ igual. Tot el granet és una sola xarxa, i la fórmula NaCl diu que hi ha tants ions d'un tipus com de l'altre.",
+"e2.ctx":"Discuteixen per què el coure es pot aplanar a colps i la sal no.","e2.n0":"Vera","e2.n1":"Pol",
+"e2.s0":"L'enllaç del coure és més feble i per això cedeix.","e2.s1":"En el coure, quan una capa llisca, el mar d'electrons continua unint els cations.",
+"e2.w0":"En el metall, l'enllaç no depén de la posició exacta de les capes; en la sal, un desplaçament enfronta ions del mateix signe i es repel·leixen.",
+"e2.w1":"Perquè el coure té més electrons que la sal.","e2.w2":"Perquè el coure es calfa amb els colps i es fon.",
+"e2.frame":"Vera, no és que l'enllaç siga més feble, és que…",
+"e2.model":"Vera, el coure fon a 1 085 °C i la sal a 801 °C: de feble, res. La diferència és què passa quan llisca una capa. En el coure, els cations continuen banyats pel mar d'electrons. En la sal, els ions + queden davant dels +, es repel·leixen i el cristall es parteix.",
+"e3.ctx":"Descriuen la molècula de nitrogen, N₂, que té un enllaç triple.","e3.n0":"Iris","e3.n1":"Hèctor",
+"e3.s0":"Comparteixen 3 electrons: per això es diu triple.","e3.s1":"Comparteixen 3 parells, 6 electrons en total.",
+"e3.w0":"Cada ratlla és un <b>parell</b> d'electrons: triple vol dir tres parells. Així cada N té 2 electrons solitaris i 6 de compartits: 8.",
+"e3.w1":"Perquè el nitrogen té 6 electrons de valència.","e3.w2":"Perquè els electrons solitaris també són compartits.",
+"e3.frame":"Iris, triple no vol dir tres electrons, sinó…",
+"e3.model":"Iris, l'enllaç triple són tres parells. Cada nitrogen té 5 electrons de valència i li'n falten 3, així que en posa 3 i l'altre també: 6 electrons compartits. Amb els 2 que es queda per a ell sol, cada N en té 8 al voltant. Amb només 3 compartits es quedaria curt.",
+"d1.q":"Tres sòlids sense etiqueta. <b>A</b>: fon a 801 °C, no condueix en sòlid, però sí dissolt. <b>B</b>: fon a 1 085 °C i condueix en sòlid. <b>C</b>: fon a 114 °C i no condueix mai. Tria el sòlid <b>iònic</b>.",
+"d1.lc":"Sòlid:","d1_B":"B condueix en sòlid: té electrons lliures. És un metall (coure).","d1_C":"C fon a temperatura baixa i no condueix: és una substància molecular (iode).",
+"d1_ok":"✔ Ben decidit! A és iònic (NaCl): els ions només es poden moure fos o dissolt.","d1.more":"I si un quart sòlid fon a més de 1 700 °C i no condueix ni fos? Quin enllaç proposaries?",
+"d2.q":"Cal una broca per a foradar granit. Tria el material de la punta i digues <b>quants enllaços covalents</b> forma cada un dels seus àtoms.",
+"d2.lc":"Punta de:","d2.l0":"Enllaços per àtom","d2.v0":"sal","d2.v1":"coure","d2.v2":"diamant",
+"d2_s":"La sal és fràgil: es partiria al primer colp.","d2_c":"El coure és mal·leable: la punta s'aixafaria.","d2_n":"El material és bo, però revisa els enllaços: mira el pas del diamant.",
+"d2_ok":"✔ Ben decidit! Diamant: 4 enllaços covalents per carboni, en totes direccions.","d2.more":"El grafit també és carboni amb enllaços covalents. Per què no serviria?",
+"d3.q":"Per a una línia elèctrica aèria importa la conductivitat <b>per unitat de densitat</b>. Coure: σ = 59,6 MS/m i ρ = 8,96 g/cm³. Alumini: σ = 37,7 MS/m i ρ = 2,70 g/cm³. Tria el millor i digues <b>quantes vegades</b> millora l'altre (± 0,1).",
+"d3.lc":"Cable de:","d3.l0":"Vegades","d3.v0":"coure","d3.v1":"alumini",
+"d3_cu":"El coure condueix més per volum, però pesa molt més. Calcula σ/ρ dels dos.","d3_n":"El metall és el bo. Revisa el quocient: (37,7 ÷ 2,70) ÷ (59,6 ÷ 8,96).",
+"d3_ok":"✔ Ben decidit! 13,96 ÷ 6,65 ≈ 2,1: a igual massa, l'alumini condueix el doble.","d3.more":"Llavors, per què en la instal·lació elèctrica de casa es fa servir coure?",
+"r1.q":"En un enllaç covalent…","r1.o0":"un àtom cedeix electrons a un altre","r1.o1":"dos àtoms comparteixen parells d'electrons","r1.o2":"els electrons es mouen per tot el sòlid",
+"r1.e":"Compartir és covalent; cedir i atraure's, iònic; posar-los tots en comú, metàl·lic.",
+"r2.q":"Quants electrons comparteixen en total els dos àtoms d'O₂?","r2.u":"electrons","r2.e":"Enllaç doble: 2 parells, 4 electrons.",
+"r3.q":"Quina fórmula té el compost de Ca²⁺ i F⁻?","r3.o0":"CaF","r3.o1":"Ca₂F","r3.o2":"CaF₂","r3.e":"Calen dos F⁻ per a compensar la càrrega +2 del calci.",
+"r4.q":"Quina substància condueix el corrent en estat sòlid?","r4.o0":"NaCl","r4.o1":"diamant","r4.o2":"alumini","r4.e":"Els electrons deslocalitzats de l'alumini es poden moure. En la sal i en el diamant no hi ha càrregues lliures.",
+"r5.q":"Quin d'aquests enllaços és més polar?","r5.o0":"Cl–Cl","r5.o1":"C–H","r5.o2":"O–H","r5.e":"ΔEN: Cl–Cl 0; C–H 0,35; O–H 1,24.",
+"r6.q":"El iode sòlid (I₂) passa a vapor fàcilment perquè…","r6.o0":"l'enllaç I–I es trenca molt de pressa","r6.o1":"les forces entre molècules són febles","r6.o2":"és un metall","r6.e":"Se separen molècules senceres d'I₂; l'enllaç covalent I–I no es trenca."
+},
+es:{
+"title":"Enlace químico: covalente, iónico y metálico",
+"eyebrow":"Química · 3.º y 4.º ESO · Bachillerato",
+"h1":"Enlace químico",
+"lede":"Compartir, ceder o poner en común: tres maneras que tienen los átomos de bajar la energía. Avanza paso a paso y predice antes de mirar.",
+"aria.tab":"Tipo de enlace","aria.cov":"Apartados del enlace covalente","aria.cv":"Dibujo animado de los átomos, los electrones y el enlace",
+"tab_cov":"Covalente","tab_ion":"Iónico","tab_met":"Metálico","tab_tri":"🔺 ¿Qué enlace?",
+"cov_h2":"¿Por qué se unen?","cov_sh":"Compartir electrones","cov_net":"¿Molécula o red?",
+"ex":"Ejemplos:",
+"idea":"<b>Todo es atracción eléctrica.</b> En los tres enlaces, unos electrones y unos núcleos (o unos iones de signo contrario) se atraen y la energía del conjunto baja. Lo que cambia es <b>dónde están los electrones</b>: entre dos átomos, en otro átomo o en todo el cristal.",
+"l_d":"Distancia entre núcleos (pm)","l_A":"Elemento A","l_B":"Elemento B",
+"b_sol":"Sólido","b_aq":"Disuelto en agua","b_liq":"Fundido",
+"w_att":"domina la atracción","w_rep":"domina la repulsión","w_eq":"equilibrio","w_E":"Energía (kJ/mol)","w_d":"distancia (pm)","w_len":"longitud de enlace","w_far":"átomos separados",
+"w_hb":"fuerza intermolecular","w_cov":"enlace covalente","w_layer":"entre capas: fuerzas débiles","w_split":"se rompe","w_same":"cargas iguales cara a cara","w_lay":"las capas deslizan","w_sea":"mar de electrones",
+"w_model":"Modelo con iones +1 y −1 (como el NaCl)","w_met":"metálico","w_ion":"iónico","w_co":"covalente","w_mean":"electronegatividad media","w_den":"ΔEN",
+"w_water":"moléculas de agua","w_vap":"vapor: moléculas separadas","w_dia":"diamante","w_gra":"grafito",
+"k_d":"Distancia","k_E":"Energía","k_len":"Longitud de enlace","k_En":"Energía de enlace","k_val":"Electrones de valencia","k_need":"Le faltan","k_pairs":"Pares compartidos","k_oct":"Electrones alrededor","k_type":"Tipo de enlace",
+"k_conf":"Cambio","k_rad":"Radio (pm)","k_form":"Fórmula","k_coord":"Vecinos de cada ion","k_mp":"Punto de fusión","k_cond":"¿Conduce?","k_sig":"Conductividad (20 °C)","k_sea":"Electrones cedidos al mar",
+"k_en":"Electronegatividades","k_den":"Diferencia ΔEN","k_ic":"Carácter iónico (Pauling)","k_mean":"EN media","k_net":"Entre moléculas","k_in":"Dentro de la molécula","k_str":"Estructura","k_lay":"Entre capas","v_weak":"fuerzas débiles",
+"v_simple":"simple","v_double":"doble","v_triple":"triple","v_yes":"Sí","v_no":"No","v_nosol":"No: los iones no se pueden desplazar","v_yesaq":"Sí: los iones se mueven libremente",
+"v_water":"fuerzas débiles (puentes de hidrógeno)","v_ohcov":"enlaces covalentes O–H, muy fuertes","v_dia":"cada C con 4 enlaces, en 3D","v_gra":"cada C con 3 enlaces, en capas","v_none":"no hay: es una red continua",
+"v_sub":"más de 3500 °C","v_gcond":"Sí, a lo largo de las capas",
+"ty_met":"Metálico","ty_ion":"Predominantemente iónico","ty_mid":"Intermedio: polar con mucho carácter iónico","ty_pol":"Covalente polar","ty_apo":"Covalente apolar (o casi)",
+"h0.title":"Dos átomos de hidrógeno, lejos",
+"h0.text":"<p>Cada hidrógeno tiene <b>1 protón y 1 electrón</b>. La nube azul muestra dónde es más probable encontrar los electrones. Si están lejos, cada átomo va a lo suyo y tomamos la energía como <b>cero</b>.</p>",
+"h0.q":"Si los acercamos poco a poco, ¿qué hará la energía del conjunto?",
+"h0.o0":"Subirá siempre","h0.o1":"Bajará hasta un mínimo y después subirá","h0.o2":"Bajará siempre, cuanto más cerca mejor",
+"h0.why":"Primero gana la atracción de cada núcleo sobre el electrón del otro; si se acercan demasiado, gana la repulsión entre núcleos. En medio hay un mínimo: eso es el enlace.",
+"h1.title":"Se acercan: gana la atracción",
+"h1.text":"<p>Cada núcleo atrae también al electrón del otro átomo. Las dos nubes <b>se solapan</b> y la energía <b>baja</b>.</p><p>Mueve el deslizador y mira el punto sobre la curva.</p>",
+"h1.tq":"Con dos protones y dos electrones, ¿cuántas atracciones y cuántas repulsiones hay?",
+"h1.th":"Cuatro atracciones (cada protón con cada electrón) y dos repulsiones (protón–protón y electrón–electrón). A la distancia adecuada, las atracciones pesan más.",
+"h2.title":"El mínimo: se ha formado el enlace",
+"h2.text":"<p>A <b>74 pm</b> la energía es mínima: es la <b>longitud de enlace</b>. El par de electrones se concentra <b>entre los dos núcleos</b> y los mantiene unidos: eso es un <b>enlace covalente</b>.</p>",
+"h2.q":"¿Qué pasa cuando se rompe un enlace H–H?",
+"h2.o0":"Se libera energía","h2.o1":"Hay que aportar energía","h2.o2":"Ni una cosa ni la otra",
+"h2.why":"Para salir del pozo hay que subir: 436 kJ por cada mol de enlaces. Romper enlaces siempre cuesta energía; la energía se libera al formarlos.",
+"h3.title":"Demasiado cerca: gana la repulsión",
+"h3.text":"<p>Si forzamos a los núcleos a acercarse más, los dos protones se <b>repelen</b> y la energía sube deprisa. El enlace funciona como un muelle: ni demasiado corto ni demasiado largo.</p>",
+"h3.tq":"Si sueltas los átomos aquí, ¿hacia dónde se moverán?",
+"h3.th":"Hacia el mínimo: se separarán. La fuerza siempre apunta hacia donde la energía baja (es menos la pendiente de la curva, F = −dE/dr).",
+"g0.title":"Átomos separados",
+"g0.text":"<p>Dibujamos solo la <b>capa de valencia</b>. Los átomos tienden a completarla: <b>8 electrones</b> (regla del octeto), o <b>2</b> en el caso del hidrógeno.</p>",
+"g0.Q":"¿Cuántos pares de electrones tendrán que compartir {a} y {b} en la molécula {f}?",
+"g0.o0":"1 par","g0.o1":"2 pares","g0.o2":"3 pares",
+"g0.W":"{a} tiene {va} electrones de valencia y cada enlace le aporta uno más. En {f} hacen falta {o} {par} entre {a} y {b} para que todos completen la capa.",
+"g1.title":"Comparten los electrones",
+"g1.text":"<p>Las capas se solapan y cada par compartido se queda <b>entre los dos núcleos</b>. Cada átomo pone un electrón (fíjate en los colores).</p>",
+"g2.title":"Contamos el octeto",
+"g2.text":"<p>Los electrones compartidos cuentan <b>para los dos átomos</b>. Compruébalo: cada círculo tiene ahora 8 (o 2, si es hidrógeno).</p>",
+"g2.tq":"Si sumas los electrones de cada círculo, salen más de los que había. ¿Se han creado electrones?",
+"g2.th":"No: los compartidos se han contado dos veces, una para cada átomo. Pasa como con dos amigos que tienen un coche a medias: los dos «tienen coche», pero coche solo hay uno.",
+"g3.title":"La misma idea, en una línea",
+"g3.text":"<p>En la <b>estructura de Lewis</b>, cada par compartido se dibuja como una <b>raya</b> y los pares solitarios, como puntos. Una raya es un enlace simple; dos, doble; tres, triple.</p>",
+"g3.tq":"Compara Cl₂, O₂ y N₂: ¿qué pasa con la energía del enlace cuando aumentan los pares compartidos?",
+"g3.th":"Crece mucho: 243, 498 y 945 kJ/mol. Con más pares entre los núcleos, el enlace es más fuerte (y, entre los mismos dos átomos, más corto). Por eso el N₂ del aire es tan poco reactivo.",
+"x0.title":"Agua líquida",
+"x0.text":"<p>Dentro de cada molécula, el oxígeno y los hidrógenos están unidos por <b>enlaces covalentes</b>. Entre moléculas solo hay <b>fuerzas intermoleculares</b>, mucho más débiles (líneas de puntos).</p>",
+"x0.q":"Cuando el agua hierve, ¿qué se rompe?",
+"x0.o0":"Los enlaces covalentes O–H","x0.o1":"Las fuerzas entre moléculas","x0.o2":"Las dos cosas",
+"x0.why":"El vapor sigue siendo H₂O. Si se rompieran los enlaces O–H, saldría hidrógeno y oxígeno, y poner la olla al fuego sería una actividad bastante más emocionante.",
+"x1.title":"El agua hierve",
+"x1.text":"<p>Las moléculas se separan, pero <b>siguen enteras</b>. Por eso las sustancias moleculares suelen fundir y hervir a temperaturas bajas: solo hay que vencer las fuerzas débiles.</p>",
+"x1.q":"El diamante también tiene solo enlaces covalentes. ¿Cómo será su punto de fusión?",
+"x1.o0":"Bajo, como el del agua","x1.o1":"Muy alto","x1.o2":"No se puede saber",
+"x1.why":"En el diamante no hay moléculas separadas: para fundirlo hay que romper enlaces covalentes de verdad.",
+"x2.title":"Diamante: una red covalente",
+"x2.text":"<p>Cada carbono se une a otros <b>cuatro</b>, en forma de tetraedro, y así por todo el cristal. No hay moléculas: es una <b>red covalente</b>, durísima. El cuarzo (SiO₂) es otro ejemplo.</p>",
+"x2.tq":"El diamante no conduce la corriente eléctrica. ¿Por qué?",
+"x2.th":"Los cuatro electrones de valencia de cada carbono están ocupados en cuatro enlaces: no queda ninguno libre para moverse.",
+"x3.title":"Grafito: el mismo carbono, en capas",
+"x3.text":"<p>Aquí cada carbono se une a <b>tres</b>, en capas de hexágonos. Dentro de la capa el enlace es fortísimo; <b>entre capas</b>, muy débil: por eso el lápiz escribe.</p>",
+"x3.tq":"Si cada C gasta tres electrones en enlaces, ¿qué hace el cuarto?",
+"x3.th":"Queda deslocalizado en toda la capa, como en un metal. Por eso el grafito conduce la corriente a lo largo de las capas y el diamante no.",
+"i0.title":"Un metal y un no metal",
+"i0.text":"<p>El metal tiene <b>pocos electrones de valencia</b> y los pierde con facilidad. Al no metal <b>le faltan pocos</b> para completar el octeto.</p>",
+"i0.Q":"¿Cuántos electrones cederá cada átomo de {m}?",
+"i0.o0":"1","i0.o1":"2","i0.o2":"3",
+"i0.W":"{m} tiene {v} {el} de valencia. Al perderlos, la capa anterior, que ya está completa, queda como capa externa.",
+"i1.title":"La transferencia: se forman iones",
+"i1.text":"<p>Los electrones pasan al no metal. El metal queda como <b>catión</b> (+) y el no metal, como <b>anión</b> (−). La carga total sigue siendo <b>cero</b>.</p>",
+"i1.tq":"¿Por qué el catión es más pequeño que el átomo y el anión, más grande?",
+"i1.th":"El catión ha perdido la capa externa entera. En el anión hay más electrones con los mismos protones: se repelen más y la nube se hincha.",
+"i2.title":"No forman parejas: forman un cristal",
+"i2.text":"<p>La atracción eléctrica actúa en <b>todas direcciones</b>: cada ion se rodea de iones de signo contrario y se forma una <b>red iónica</b>. <b>No hay moléculas</b>: la fórmula solo dice la proporción. Arrastra para girarla.</p>",
+"i2.q":"Si damos un martillazo al cristal, ¿qué pasará?",
+"i2.o0":"Se aplanará, como una chapa","i2.o1":"Se romperá","i2.o2":"Rebotará como una pelota",
+"i2.why":"Al desplazarse una capa, quedan cara a cara iones del mismo signo y se repelen. Míralo en el paso siguiente.",
+"i3.title":"Duro, pero frágil",
+"i3.text":"<p>El golpe desplaza una capa una posición. Ahora los <b>+</b> quedan encima de los <b>+</b> y los <b>−</b> encima de los <b>−</b>: la repulsión <b>parte el cristal</b>.</p>",
+"i3.q":"Un cristal de sal, sólido, ¿conduce la corriente?",
+"i3.o0":"Sí, porque tiene cargas","i3.o1":"No, porque las cargas no se pueden desplazar","i3.o2":"Solo si es muy grande",
+"i3.why":"Para conducir no basta con tener cargas: se tienen que poder mover. En el sólido, los iones solo vibran en su sitio.",
+"i4.title":"¿Cuándo conduce?",
+"i4.text":"<p>Prueba los tres casos con los botones. En el <b>sólido</b>, los iones están atrapados. <b>Fundido</b> o <b>disuelto</b>, los iones se mueven: los + hacia el polo negativo y los − hacia el positivo, y la bombilla se enciende.</p>",
+"i4.tq":"El MgO funde a 2852 °C y el NaCl, a 801 °C. ¿Por qué tanta diferencia?",
+"i4.th":"Ley de Coulomb: la fuerza depende del producto de las cargas. En el MgO es 2 · 2 = 4 veces mayor que en el NaCl y, además, los iones son más pequeños y están más cerca.",
+"k0.title":"Átomos de un metal",
+"k0.text":"<p>Todos los átomos son <b>metales</b>: ninguno quiere los electrones del otro. Cada átomo tiene solo unos pocos electrones de valencia, poco ligados.</p>",
+"k0.q":"Si ningún átomo quiere electrones, ¿cómo se unirán?",
+"k0.o0":"Los compartirán de dos en dos","k0.o1":"Los pondrán todos en común","k0.o2":"No se unirán",
+"k0.why":"No hay bastantes para completar octetos compartiéndolos de dos en dos. Los sueltan todos y quedan deslocalizados por todo el metal.",
+"k1.title":"El mar de electrones",
+"k1.text":"<p>Queda una red de <b>cationes</b> sumergida en un <b>mar de electrones</b> que se mueven libremente. La atracción entre los cationes y el mar es el <b>enlace metálico</b>.</p>",
+"k1.q":"Conectamos una pila, con el polo positivo a la derecha. ¿Hacia dónde irán los electrones?",
+"k1.o0":"Hacia la derecha, al polo +","k1.o1":"Hacia la izquierda, al polo −","k1.o2":"Se pararán",
+"k1.why":"Los electrones son negativos: los atrae el polo positivo. (El sentido convencional de la corriente es justo el contrario, por culpa de una decisión tomada antes de conocer el electrón.)",
+"k2.title":"Conduce la electricidad",
+"k2.text":"<p>Los electrones siguen moviéndose al azar, pero ahora tienen además una <b>deriva</b> hacia el polo positivo. Los cationes no se mueven del sitio.</p>",
+"k2.q":"¿Y si damos un martillazo al metal?",
+"k2.o0":"Se romperá, como la sal","k2.o1":"Se deformará sin romperse","k2.o2":"Perderá los electrones",
+"k2.why":"Al deslizar una capa, los cationes siguen rodeados por el mismo mar de electrones: el enlace no nota la diferencia.",
+"k2.tq":"La velocidad de deriva es de unos 0,1 mm/s. ¿Por qué la bombilla se enciende al instante?",
+"k2.th":"Porque el campo eléctrico se establece en todo el cable casi a la velocidad de la luz y todos los electrones empiezan a derivar a la vez, también los que ya están en el filamento.",
+"k3.title":"Maleable y dúctil",
+"k3.text":"<p>Las capas <b>deslizan</b> y el mar de electrones se adapta: en ningún momento quedan enfrentadas cargas iguales sin electrones por medio. Por eso podemos hacer láminas e hilos.</p>",
+"k3.tq":"Compáralo con el cristal iónico. ¿Qué tiene el metal que no tiene la sal?",
+"k3.th":"Electrones deslocalizados que hacen de «pegamento» en cualquier posición. En la sal, el enlace depende de que cada ion tenga al lado iones de signo contrario.",
+"z0.title":"¿Quién tira más?",
+"z0.text":"<p>La <b>electronegatividad</b> (EN) mide cómo atrae cada átomo los electrones del enlace. Elige dos elementos y mira cómo se deforma la nube: si ΔEN = 0, reparto justo; si es grande, el electrón casi ha cambiado de dueño.</p>",
+"z0.tq":"La diferencia entre covalente polar e iónico, ¿es un salto brusco o gradual?",
+"z0.th":"Gradual. El valor 1,7 es solo un criterio práctico: corresponde a un carácter iónico de un 50 %. La naturaleza no ha firmado ese límite.",
+"z1.title":"El triángulo del enlace",
+"z1.text":"<p>En horizontal, la <b>EN media</b>; en vertical, la <b>diferencia</b>. Aparecen los tres extremos: metálico (EN bajas e iguales), covalente (EN altas e iguales) e iónico (EN muy distintas). Pulsa los puntos.</p>",
+"z1.q":"H–F tiene ΔEN = 1,78, más que 1,7. ¿El fluoruro de hidrógeno es iónico?",
+"z1.o0":"Sí, lo dice la regla","z1.o1":"No: son dos no metales y forma moléculas","z1.o2":"Es metálico",
+"z1.why":"El HF es un gas (o un líquido que hierve a 19,5 °C) hecho de moléculas muy polares. ΔEN orienta, pero hay que mirar también si hay un metal y qué propiedades tiene la sustancia.",
+"rng":"Escribe números enteros positivos.",
+"m1.q":"El aluminio forma iones <b>Al³⁺</b> y el oxígeno, iones <b>O²⁻</b>. Escribe los subíndices más pequeños que hacen neutro el óxido de aluminio.",
+"m1.l0":"Al","m1.l1":"O",
+"m1_f":"Con {0} Al³⁺ y {1} O²⁻ la carga total es {2}, no 0.","m1_s":"Es neutro, pero se puede simplificar: la fórmula da la proporción más sencilla.",
+"m1_ok":"✔ ¡Misión cumplida! 2 · (+3) + 3 · (−2) = 0: la fórmula es Al₂O₃.","m1.more":"¿Cómo hallarías los subíndices de cualquier compuesto iónico con el mínimo común múltiplo de las cargas?",
+"m2.q":"Un átomo tiene <b>5 electrones de valencia</b> y se une a otro igual. ¿Cuántos <b>pares</b> tienen que compartir para que los dos completen el octeto? ¿Cuántos electrones son?",
+"m2.l0":"pares","m2.l1":"electrones",
+"m2_p":"Con {0} {1}, cada átomo tendría {2} electrones alrededor, no 8.","m2_e":"Cada par son 2 electrones: {0} pares no son {1} electrones.",
+"m2_ok":"✔ ¡Misión cumplida! 5 + 3 = 8: un enlace triple, como en el N₂.","m2.more":"Si un átomo tiene v electrones de valencia (4 < v < 8) y se une a otro igual, ¿cuántos pares comparten?",
+"m3.q":"Halla con el simulador la <b>distancia entre los núcleos</b> de la molécula H₂ que hace <b>mínima</b> la energía (± 4 pm).",
+"m3.l0":"d =","m3_hi":"A {0} pm la energía es {1} kJ/mol: aún puede bajar más si los acercas.","m3_lo":"A {0} pm la energía es {1} kJ/mol: están demasiado cerca y se repelen.",
+"m3_ok":"✔ ¡Misión cumplida! El mínimo está en 74 pm: −436 kJ/mol.","m3.more":"¿Qué fuerza hace el enlace justo en el mínimo? ¿Qué tiene que ver con la pendiente de la curva?",
+"m4.q":"Calcula <b>ΔEN</b> del enlace <b>Na–Cl</b> (EN: Na 0,93; Cl 3,16) y el del enlace <b>H–Cl</b> (EN del H: 2,20).",
+"m4.l0":"Na–Cl","m4.l1":"H–Cl","m4_f":"Revisa la resta: ΔEN es el valor absoluto de la diferencia de electronegatividades.",
+"m4_ok":"✔ ¡Misión cumplida! 2,23 (predominantemente iónico) y 0,96 (covalente polar).","m4.more":"¿Qué dos elementos de la lista dan la ΔEN más grande posible? ¿Qué tipo de enlace forman?",
+"s1.q":"«Un enlace entre un metal y un no metal es predominantemente iónico (ΔEN ≥ 1,7).»",
+"s1.h":"Busca en la pestaña «¿Qué enlace?» un metal con una electronegatividad no tan baja.",
+"s1.e":"A veces: el NaCl sí (2,23), pero en el AlCl₃ ΔEN = 1,55 y tiene mucho carácter covalente. «Metal + no metal = iónico» es una buena pista, no una ley.",
+"s1.l0":"EN del metal","s1.l1":"EN del no metal","s1_l":"Usa las electronegatividades de los elementos de la pestaña «¿Qué enlace?» (p. ej. {0} no está o no es del tipo que toca).","s1_f":"Con {0} y {1}, ΔEN = {2}: sigue siendo ≥ 1,7.",
+"s2.q":"«Cuando el agua hierve, se rompen los enlaces covalentes O–H.»","s2.h":"¿Qué hay dentro de las burbujas de una olla que hierve?",
+"s2.e":"Nunca: dentro de las burbujas hay vapor de agua, moléculas de H₂O enteras. Solo se rompen las fuerzas entre moléculas.",
+"s3.q":"«Entre dos átomos iguales unidos por un enlace covalente, el par de electrones queda repartido por igual.»","s3.h":"¿Cuánto vale ΔEN si los dos átomos son del mismo elemento?",
+"s3.e":"Siempre (en una molécula como H₂, O₂ o Cl₂): los dos atraen igual, ΔEN = 0 y el enlace es apolar.",
+"s4.q":"«Las sustancias con enlaces covalentes tienen puntos de fusión bajos.»","s4.h":"Piensa en la diferencia entre moléculas y redes.",
+"s4.e":"A veces: las moleculares (hielo, yodo) sí, porque solo hay que vencer fuerzas intermoleculares. Las redes covalentes (diamante, cuarzo) funden a temperaturas altísimas.",
+"s4.l0":"Número de un contraejemplo: 1 hielo · 2 diamante · 3 yodo · 4 cuarzo","s4_f":"Esa sustancia es molecular y funde a temperatura baja ({0} °C): no desmonta la frase.","s4_n":"Escribe 1, 2, 3 o 4.",
+"s5.q":"«Un cristal sólido de sal común conduce la corriente eléctrica.»","s5.h":"Mira el último paso de la pestaña «Iónico».",
+"s5.e":"Nunca (en condiciones normales): los iones vibran, pero no se desplazan. Fundida o disuelta, sí conduce.",
+"e1.ctx":"Mirando un granito de sal con una lupa, hablan de lo que hay dentro.","e1.n0":"Neus","e1.n1":"Biel",
+"e1.s0":"Está lleno de moléculas de NaCl, cada una con un sodio y un cloro.","e1.s1":"No hay moléculas: cada Na⁺ tiene seis Cl⁻ alrededor, y al revés.",
+"e1.w0":"La atracción entre iones actúa en todas direcciones: cada ion se rodea de vecinos de signo contrario. NaCl solo indica la proporción 1 : 1.",
+"e1.w1":"Porque las moléculas de NaCl son demasiado pequeñas para verlas con una lupa.","e1.w2":"Porque la sal solo tiene moléculas cuando está disuelta.",
+"e1.frame":"Neus, en la sal no hay moléculas porque…",
+"e1.model":"Neus, si hubiera moléculas, cada sodio tendría «su» cloro. Pero la atracción eléctrica no elige pareja: cada Na⁺ atrae a todos los Cl⁻ de alrededor y acaba con seis vecinos, y cada Cl⁻ igual. Todo el granito es una sola red, y la fórmula NaCl dice que hay tantos iones de un tipo como del otro.",
+"e2.ctx":"Discuten por qué el cobre se puede aplanar a golpes y la sal no.","e2.n0":"Vera","e2.n1":"Pol",
+"e2.s0":"El enlace del cobre es más débil y por eso cede.","e2.s1":"En el cobre, cuando una capa desliza, el mar de electrones sigue uniendo los cationes.",
+"e2.w0":"En el metal, el enlace no depende de la posición exacta de las capas; en la sal, un desplazamiento enfrenta iones del mismo signo y se repelen.",
+"e2.w1":"Porque el cobre tiene más electrones que la sal.","e2.w2":"Porque el cobre se calienta con los golpes y se funde.",
+"e2.frame":"Vera, no es que el enlace sea más débil, es que…",
+"e2.model":"Vera, el cobre funde a 1085 °C y la sal a 801 °C: de débil, nada. La diferencia es qué pasa cuando desliza una capa. En el cobre, los cationes siguen bañados por el mar de electrones. En la sal, los iones + quedan delante de los +, se repelen y el cristal se parte.",
+"e3.ctx":"Describen la molécula de nitrógeno, N₂, que tiene un enlace triple.","e3.n0":"Iris","e3.n1":"Héctor",
+"e3.s0":"Comparten 3 electrones: por eso se llama triple.","e3.s1":"Comparten 3 pares, 6 electrones en total.",
+"e3.w0":"Cada raya es un <b>par</b> de electrones: triple quiere decir tres pares. Así cada N tiene 2 electrones solitarios y 6 compartidos: 8.",
+"e3.w1":"Porque el nitrógeno tiene 6 electrones de valencia.","e3.w2":"Porque los electrones solitarios también son compartidos.",
+"e3.frame":"Iris, triple no quiere decir tres electrones, sino…",
+"e3.model":"Iris, el enlace triple son tres pares. Cada nitrógeno tiene 5 electrones de valencia y le faltan 3, así que pone 3 y el otro también: 6 electrones compartidos. Con los 2 que se queda para él solo, cada N tiene 8 alrededor. Con solo 3 compartidos se quedaría corto.",
+"d1.q":"Tres sólidos sin etiqueta. <b>A</b>: funde a 801 °C, no conduce en sólido, pero sí disuelto. <b>B</b>: funde a 1085 °C y conduce en sólido. <b>C</b>: funde a 114 °C y no conduce nunca. Elige el sólido <b>iónico</b>.",
+"d1.lc":"Sólido:","d1_B":"B conduce en sólido: tiene electrones libres. Es un metal (cobre).","d1_C":"C funde a temperatura baja y no conduce: es una sustancia molecular (yodo).",
+"d1_ok":"✔ ¡Bien decidido! A es iónico (NaCl): los iones solo se pueden mover fundido o disuelto.","d1.more":"¿Y si un cuarto sólido funde a más de 1700 °C y no conduce ni fundido? ¿Qué enlace propondrías?",
+"d2.q":"Hace falta una broca para taladrar granito. Elige el material de la punta y di <b>cuántos enlaces covalentes</b> forma cada uno de sus átomos.",
+"d2.lc":"Punta de:","d2.l0":"Enlaces por átomo","d2.v0":"sal","d2.v1":"cobre","d2.v2":"diamante",
+"d2_s":"La sal es frágil: se partiría al primer golpe.","d2_c":"El cobre es maleable: la punta se aplastaría.","d2_n":"El material es bueno, pero revisa los enlaces: mira el paso del diamante.",
+"d2_ok":"✔ ¡Bien decidido! Diamante: 4 enlaces covalentes por carbono, en todas direcciones.","d2.more":"El grafito también es carbono con enlaces covalentes. ¿Por qué no serviría?",
+"d3.q":"Para una línea eléctrica aérea importa la conductividad <b>por unidad de densidad</b>. Cobre: σ = 59,6 MS/m y ρ = 8,96 g/cm³. Aluminio: σ = 37,7 MS/m y ρ = 2,70 g/cm³. Elige el mejor y di <b>cuántas veces</b> mejora al otro (± 0,1).",
+"d3.lc":"Cable de:","d3.l0":"Veces","d3.v0":"cobre","d3.v1":"aluminio",
+"d3_cu":"El cobre conduce más por volumen, pero pesa mucho más. Calcula σ/ρ de los dos.","d3_n":"El metal es el bueno. Revisa el cociente: (37,7 ÷ 2,70) ÷ (59,6 ÷ 8,96).",
+"d3_ok":"✔ ¡Bien decidido! 13,96 ÷ 6,65 ≈ 2,1: a igual masa, el aluminio conduce el doble.","d3.more":"Entonces, ¿por qué en la instalación eléctrica de casa se usa cobre?",
+"r1.q":"En un enlace covalente…","r1.o0":"un átomo cede electrones a otro","r1.o1":"dos átomos comparten pares de electrones","r1.o2":"los electrones se mueven por todo el sólido",
+"r1.e":"Compartir es covalente; ceder y atraerse, iónico; ponerlos todos en común, metálico.",
+"r2.q":"¿Cuántos electrones comparten en total los dos átomos de O₂?","r2.u":"electrones","r2.e":"Enlace doble: 2 pares, 4 electrones.",
+"r3.q":"¿Qué fórmula tiene el compuesto de Ca²⁺ y F⁻?","r3.o0":"CaF","r3.o1":"Ca₂F","r3.o2":"CaF₂","r3.e":"Hacen falta dos F⁻ para compensar la carga +2 del calcio.",
+"r4.q":"¿Qué sustancia conduce la corriente en estado sólido?","r4.o0":"NaCl","r4.o1":"diamante","r4.o2":"aluminio","r4.e":"Los electrones deslocalizados del aluminio se pueden mover. En la sal y en el diamante no hay cargas libres.",
+"r5.q":"¿Cuál de estos enlaces es más polar?","r5.o0":"Cl–Cl","r5.o1":"C–H","r5.o2":"O–H","r5.e":"ΔEN: Cl–Cl 0; C–H 0,35; O–H 1,24.",
+"r6.q":"El yodo sólido (I₂) pasa a vapor fácilmente porque…","r6.o0":"el enlace I–I se rompe muy deprisa","r6.o1":"las fuerzas entre moléculas son débiles","r6.o2":"es un metal","r6.e":"Se separan moléculas enteras de I₂; el enlace covalente I–I no se rompe."
+}
+};
+/*@COMMON_JS@*/
+/*@QUIZ_JS@*/
+/*@RAONA_JS@*/
+/*@STEPS_JS@*/
+/*@INC:quim3d.js@*/
+/*@INC:enllac.sim.js@*/
+</script>
+</body>
+</html>

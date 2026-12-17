@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estructuras de Lewis y TRPECV: la forma de las moléculas</title>
+<meta name="description" content="Estructuras de Lewis paso a paso y geometría molecular en 3D (TRPECV) para 4.º de ESO y Bachillerato: 22 moléculas e iones, carga formal, resonancia, excepciones al octeto, ángulos de enlace y polaridad. Construye tú la estructura y compruébala. Con predicción, actividades para razonar y test.">
+<meta name="author" content="Ilde">
+<link rel="canonical" href="https://ildemoralesmates.github.io/es/lewis-trpecv/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/lewis-trpecv/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/lewis-trpecv/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/lewis-trpecv/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:site_name" content="Recursos de matemáticas">
+<meta property="og:title" content="Estructuras de Lewis y TRPECV: la forma de las moléculas">
+<meta property="og:description" content="Estructuras de Lewis paso a paso y geometría molecular en 3D (TRPECV) para 4.º de ESO y Bachillerato: 22 moléculas e iones, carga formal, resonancia, excepciones al octeto, ángulos de enlace y polaridad. Construye tú la estructura y compruébala. Con predicción, actividades para razonar y test.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/es/lewis-trpecv/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<style>
+:root{
+  --bg:#e9edf4; --panel:#ffffff; --stage:#f7f8fb; --ink:#121a2c; --muted:#59647a; --line:#d2d8e5;
+  --pa:#2350c8; --pb:#c0480f; --ok:#1d8a4e; --warn:#b9770e; --chip:#eef1f7;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0a0e18; --panel:#121929; --stage:#070a12; --ink:#e4e9f4; --muted:#8a95ac; --line:#243049;
+  --pa:#76a2ff; --pb:#ff8d50; --ok:#4cd08a; --warn:#f0b24a; --chip:#1a2338; color-scheme:dark }}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.page{max-width:1280px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 0;font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.05;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:46ch}
+.topr{display:grid;gap:8px;justify-items:end}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:16px;align-items:start}
+@media (max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar .sp{margin-left:auto}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--pa);border-color:var(--pa);color:var(--panel);font-weight:600;min-width:6.5em}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.stage{position:relative;background:var(--stage)}
+.stage canvas{display:block;width:100%;height:auto}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;display:grid;gap:4px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 4px;display:grid;gap:10px;min-width:0}
+fieldset:first-child{border-top:0}
+legend{padding:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;float:left;width:100%;margin-bottom:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px}
+.ctl label{font-size:13.5px}
+.ctl output{font-family:var(--f-num);font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pa);margin:0}
+.ctl.off{opacity:.45}
+select{font:inherit;font-size:13.5px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--stage);color:var(--ink);max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--pa)}
+.chip[aria-pressed=true]{border-color:var(--pa);background:var(--pa);color:var(--panel)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--pa)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;justify-self:start;flex-wrap:wrap}
+.seg button{font:inherit;font-size:12.5px;border:0;background:var(--panel);color:var(--muted);padding:5px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--ink);font-weight:600}
+.langsw button{padding:4px 10px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15}
+.card h2 small{display:block;font-family:var(--f-body);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card p b{color:var(--ink);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14px}
+dt{color:var(--muted)}
+dd{margin:0;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+dd.hl{color:var(--pa);font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font-weight:600;font-size:12px;color:var(--muted);text-align:right;padding:3px 0 5px 6px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl td{padding:5px 0 5px 6px;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-family:var(--f-body)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.plot{position:relative}
+.plot canvas{display:block;width:100%;height:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer.cc{margin:1.5rem auto 0;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit}
+footer.cc a{color:inherit}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+
+:root{--mut:var(--muted);--acc:var(--pa);--acc2:var(--pb);--ko:var(--warn);--cv:var(--stage);--card:var(--panel)}
+[hidden]{display:none!important}
+h3{font-size:15px;margin:6px 0 2px}
+.card canvas{display:block;width:100%;height:auto;border-radius:8px;background:var(--stage)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gridS{display:grid;grid-template-columns:3fr 1.2fr;gap:14px;align-items:start}
+.gridW{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.grid2,.gridS,.gridW{grid-template-columns:1fr}}
+.ctrl{margin:4px 0 8px}
+.ctrl label{display:block;font-size:13.5px;margin-bottom:2px}
+input[type=range]{width:100%;accent-color:var(--pa)}
+.mut{color:var(--muted);font-size:13px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.stat .k{display:block;font-size:12px;color:var(--muted)}
+.stat .v{display:block;font-size:17px;font-weight:600;font-family:var(--f-num)}
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.mono{font-family:var(--f-num);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.quizc{padding-bottom:12px}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--stage)}
+.qcard.ok{border-color:var(--ok)}
+.qcard.ko{border-color:var(--warn)}
+.qtext{margin:0 0 8px;color:var(--ink)!important;font-size:15px!important}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.opt.right{border-color:var(--ok);background:rgba(29,138,78,.16)}
+.opt.wrong{border-color:var(--warn);background:rgba(185,119,14,.18)}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numrow input{font:inherit;font-size:14px;width:160px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.numrow input.bad{border-color:var(--warn)}
+.unit{color:var(--muted);font-size:13px}
+.fb{margin:8px 0 0;font-size:13.5px;color:var(--ink)!important}
+.ladder{display:grid;gap:4px}
+.ladder .lr{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.ladder .bar2{height:12px;border-radius:4px;background:var(--pa);opacity:.4}
+.ladder .lr.on{color:var(--ink);font-weight:600}
+.ladder .lr.on .bar2{opacity:1;background:var(--pb)}
+
+/* ===== maquetació dibuix a l'esquerra + panell a la dreta, i secció «Raona-ho» ===== */
+.simgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(15rem,1fr);gap:14px;align-items:start}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.simcv{display:grid;gap:8px;min-width:0}
+.side{display:grid;gap:10px;align-content:start;background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.side .stats{grid-template-columns:1fr}
+.side .msg:empty,.side .ticket:empty{display:none}
+.tabs button{padding:7px 12px;font-size:13.5px}
+[hidden]{display:none!important}
+/* estils base que Raona-ho necessita encara que la pàgina no porte el test (mateixes regles que quiz.css) */
+.idea{border-left:4px solid var(--pa);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14px}
+.card p.idea,.card div.idea{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.score{margin:0;font-size:14px;color:var(--muted)}
+.opt{text-align:left;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pa)}
+.opt:disabled{opacity:1;cursor:default}
+.rzp{display:grid;gap:12px}
+.task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stage);display:grid;gap:8px}
+.task.done{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.task p{margin:0}
+.task .q{color:var(--ink)!important;font-size:15px!important}
+.task .msg{min-height:0;font-size:14.5px}
+.task .msg.good{color:var(--ok);font-weight:600}
+.task .msg.bad{color:var(--warn);font-weight:600}
+.pairin{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.pairin input,.task input[type=text]{font:inherit;font-size:15px;width:4.5em;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.sdm{display:flex;gap:6px;flex-wrap:wrap}
+.sdm .opt,.whobtn .opt{min-width:7em;text-align:center}
+.opt[aria-pressed=true]{border-color:var(--pa);border-width:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:620px){.who{grid-template-columns:1fr}}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--ink)}
+.bubble b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.whobtn,.whyopts{display:grid;gap:6px}
+.whobtn{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
+.task textarea{font:inherit;font-size:14.5px;width:100%;min-height:4.5em;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical}
+.model{border-left:4px solid var(--ok);background:var(--chip);padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;color:var(--ink)}
+.more{font-size:14px;color:var(--ink);background:var(--chip);border-radius:8px;padding:8px 12px}
+.more::before{content:"🤔 ";}
+
+/* ===== passos amb predicció (meiosi, òsmosi, fotosíntesi) ===== */
+.sidep{display:grid;gap:8px;align-content:start}
+.stepper{display:flex;gap:5px;flex-wrap:wrap}
+.stepper button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.stepper button.done{background:var(--chip)}
+.stepper button[aria-current=step]{background:var(--pa);border-color:var(--pa);color:var(--panel);font-weight:600}
+.stepper button:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
+.stepno{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sidep h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15}
+.stext{font-size:14.5px}
+.stext p{margin:.45em 0}
+.sidep .stats{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.sidep .stat .v{font-size:15px}
+.pred,.think{border:1px solid var(--line);border-left:4px solid var(--pa);border-radius:8px;padding:10px 12px;background:var(--stage)}
+.think{border-left-color:var(--warn)}
+.pred .eb,.think .eb{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--pa);margin-bottom:3px}
+.think .eb{color:var(--warn)}
+.pred .qtext,.think .qtext{margin:0 0 6px!important;font-size:14.5px!important;font-weight:600}
+.pred .fb{padding:7px 10px;border:1px dashed var(--line);border-radius:7px;background:var(--panel)}
+.think .fb{margin-top:8px;padding:7px 10px;border:1px dashed var(--line);border-radius:7px;background:var(--panel)}
+.linkb{font:inherit;font-size:13px;color:var(--pa);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:underline}
+.stepnav{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.rowlinks{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+.lgd i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+.hintline{min-height:1.4em;margin:0;padding:6px 12px 0;font-size:13.5px;font-weight:600;color:var(--warn)}
+.ctrlbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.ctrlbar .ctl{min-width:11rem;flex:1 1 11rem}
+.ctrlbar .btn[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:var(--panel)}
+.readout{padding:8px 12px 12px;font-size:13.5px;display:grid;gap:6px}
+.readout .two{display:flex;flex-wrap:wrap;gap:12px 24px}
+.readout .two>div{flex:1 1 13rem}
+.meter{height:7px;background:var(--chip);border:1px solid var(--line);border-radius:4px;margin:3px 0}
+.meter i{display:block;height:100%;background:var(--pb);border-radius:3px}
+
+#cv{display:block;width:100%;max-width:calc(min(54vh,440px)*1.4);margin-inline:auto;touch-action:pan-y}
+#cv.grab{cursor:grab}
+#cv.click{cursor:pointer}
+.stage-card .idea{margin:10px 12px 12px}
+.sidep .stats{grid-template-columns:1fr}
+.sidep .stat{padding:6px 10px}
+.sidep .stat .v{font-size:14px}
+.ctrlbar[hidden],.sidep>[hidden],.sidep [hidden]{display:none!important}
+.pick{display:inline-flex;gap:8px;align-items:center;font-size:13.5px}
+.subp{display:grid;gap:8px;align-content:start}
+.msg.good{color:var(--ok);font-weight:600}.msg.bad{color:var(--warn);font-weight:600}
+#tmsg{margin:0;font-size:14.5px;min-height:1.4em}
+.back{display:inline-block;font:600 .9rem var(--f-num);color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+.back:focus-visible{outline:3px solid var(--pa);outline-offset:3px;border-radius:4px}
+</style>
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../../">← Recursos de matemáticas</a>
+  <header class="top">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Química · 4.º ESO · Bachillerato</p>
+      <h1 data-i18n="h1">Lewis y TRPECV</h1>
+    </div>
+    <div class="topr">
+      <div class="seg langsw" role="group" aria-label="Idioma / Idioma"><button type="button" data-lang="ca" aria-pressed="true">Valencià</button><button type="button" data-lang="es" aria-pressed="false">Castellano</button></div>
+      <p class="lede" data-i18n="lede">Primero contamos y colocamos electrones; después dejamos que se repelan y la molécula encuentra su forma. Elige una molécula y gírala.</p>
+    </div>
+  </header>
+
+  <main style="display:grid;gap:16px">
+<div class="app">
+<section class="stage-card">
+<div class="bar">
+<div class="seg" id="tabsw" role="group" data-i18n-aria="aria.tab" aria-label="Apartados">
+<button type="button" data-tab="lew" aria-pressed="true" data-i18n="tab_lew">Lewis paso a paso</button>
+<button type="button" data-tab="v3" aria-pressed="false" data-i18n="tab_v3">Forma 3D (TRPECV)</button>
+<button type="button" data-tab="try" aria-pressed="false" data-i18n="tab_try">✏️ Hazla tú</button>
+<button type="button" data-tab="gal" aria-pressed="false" data-i18n="tab_gal">▦ Todas las formas</button>
+</div>
+<label class="pick"><span data-i18n="l_mol">Molécula:</span><select id="mol"></select></label>
+</div>
+<div class="stage"><canvas id="cv" role="img" data-i18n-aria="aria.cv" aria-label="Dibujo de la estructura de Lewis o de la molécula en 3D"></canvas></div>
+<div class="ctrlbar" id="ctrl"><button type="button" class="btn" id="resb" data-i18n="b_res">↻ Otra forma resonante</button><button type="button" class="btn" id="to3" data-i18n="b_to3">Verla en 3D →</button><button type="button" class="btn" id="tol" data-i18n="b_tol">← Ver el Lewis</button><label class="check"><input type="checkbox" id="auto" checked><span data-i18n="c_auto">Gira sola</span></label></div>
+<div class="idea" id="fact"></div>
+</section>
+<aside class="panel sidep" data-i18n-aria="aria.steps" aria-label="Pasos de la animación">
+<div class="subp" id="stepbox">
+<div class="stepper" id="stepper"></div>
+<div class="stepnav"><button type="button" class="btn" id="prev" data-i18n="st_prev">← Anterior</button><button type="button" class="btn primary" id="next" data-i18n="st_next">Siguiente →</button></div>
+<p class="stepno" id="stepno"></p>
+<h2 id="stitle" data-i18n="l0.title">Cuenta los electrones de valencia</h2>
+<div class="stext" id="stext" data-i18n-html="l0.text"><p>Suma los electrones de la <b>capa externa</b> de todos los átomos. Si es un ion, <b>suma</b> uno por cada carga negativa y <b>resta</b> uno por cada carga positiva.</p></div>
+<div class="stats" id="sstats" hidden></div>
+<div id="sask" hidden></div>
+<div id="sthink" hidden></div>
+<div class="rowlinks"><button type="button" class="linkb" id="restart" data-i18n="st_restart">Volver al inicio</button></div>
+</div>
+<div class="subp" id="trybox" hidden>
+<h2 data-i18n="t_title">Hazla tú</h2>
+<div class="stext" data-i18n-html="t_text"><p>Construye la estructura de <b>Lewis</b>: pulsa un <b>átomo</b> para añadirle pares solitarios (cuando llega al máximo vuelve a cero) y pulsa un <b>enlace</b> para hacerlo doble o triple.</p></div>
+<div class="stats" id="tstats"></div>
+<div class="row"><button type="button" class="btn primary" id="tchk" data-i18n="check">Comprobar</button><button type="button" class="btn" id="tclr" data-i18n="t_clr">Borra</button><button type="button" class="btn" id="trnd" data-i18n="t_rnd">🎲 Otra</button></div>
+<p id="tmsg" class="msg" aria-live="polite"></p>
+<button type="button" class="linkb" id="tsol" data-i18n="t_sol">Muestra la solución paso a paso</button>
+</div>
+<div class="subp" id="galbox" hidden>
+<h2 data-i18n="q_title">La tabla de las formas</h2>
+<div class="stext" data-i18n-html="q_text"><p>Cada <b>columna</b> tiene el mismo número de dominios electrónicos (2, 3, 4, 5 o 6). En cada <b>fila</b> que bajas, un átomo se cambia por un <b>par solitario</b>.</p><p>En la notación <b>AX<sub>n</sub>E<sub>m</sub></b>, A es el átomo central, X los átomos unidos y E los pares solitarios.</p><p>Pulsa una molécula para abrirla en 3D.</p></div>
+</div>
+</aside>
+</div>
+
+<section class="card" id="reason"><h2><small data-i18n="rz_eyebrow">Razónalo</small><span data-i18n="rz_title">Piensa antes de tocar</span></h2><p data-i18n="rz_intro">Cuatro maneras de exprimir el simulador: problemas al revés, afirmaciones para desmontar, errores ajenos y decisiones de la vida real. El simulador hace de juez.</p><div class="seg tabs" id="rztabs" role="group" data-i18n-aria="aria.rz" aria-label="Tipo de actividad"><button type="button" data-t="M" aria-pressed="true" data-i18n="rz_tM">🎯 Misiones</button><button type="button" data-t="S" aria-pressed="false" data-i18n="rz_tS">¿Siempre, a veces o nunca?</button><button type="button" data-t="E" aria-pressed="false" data-i18n="rz_tE">¿Quién tiene razón?</button><button type="button" data-t="D" aria-pressed="false" data-i18n="rz_tD">Decide</button></div><div id="rzM" class="rzp"></div><div id="rzS" class="rzp" hidden></div><div id="rzE" class="rzp" hidden></div><div id="rzD" class="rzp" hidden></div></section>
+
+<section class="card quizc" data-i18n-aria="aria.quiz" aria-label="Test de autoevaluación"><h2><small data-i18n="quiz_eyebrow">Autoevaluación</small><span data-i18n="quiz_title">Ponte a prueba</span></h2><p class="score" id="score"></p><div id="quiz"></div><div><button class="btn" id="resetQuiz" type="button" data-i18n="reset_quiz">Reiniciar el test</button></div></section>
+
+  </main>
+  <footer data-cc style="margin:2.5rem auto 1.5rem;padding:0 16px;max-width:60rem;text-align:center;font:12.5px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.7;color:inherit">© Ilde Morales · <a href="https://ildemoralesmates.github.io/" style="color:inherit">Recursos de matemáticas</a> · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" style="color:inherit">CC BY-NC-SA 4.0</a> · Las imágenes y materiales de terceros conservan su propia licencia.</footer>
+</div>
+
+<script>
+const I18N={
+ca:{
+"title":"Estructures de Lewis i TRPECV: la forma de les molècules",
+"eyebrow":"Química · 4t ESO · Batxillerat",
+"h1":"Lewis i TRPECV",
+"lede":"Primer comptem i col·loquem electrons; després deixem que es repel·lisquen i la molècula troba la seua forma. Tria una molècula i gira-la.",
+"aria.tab":"Apartats","aria.cv":"Dibuix de l'estructura de Lewis o de la molècula en 3D",
+"tab_lew":"Lewis pas a pas","tab_v3":"Forma 3D (TRPECV)","tab_try":"✏️ Fes-la tu","tab_gal":"▦ Totes les formes",
+"l_mol":"Molècula:","gr_oct":"Enllaços simples, octet complet","gr_mul":"Enllaços múltiples i ions","gr_exc":"Excepcions a l'octet",
+"b_res":"↻ Una altra forma ressonant","b_to3":"Veure-la en 3D →","b_tol":"← Veure el Lewis","c_auto":"Gira sola",
+"w_pool":"Electrons per col·locar:","w_none":"tots col·locats","w_hint3":"⟲ Arrossega per a girar","w_hintt":"☝ Pulsa àtoms i enllaços","w_E":"parell solitari","w_dom":"domini electrònic","w_res":"resultant","w_dip":"dipol de cada enllaç","w_zero":"els dipols es compensen","w_lp":"parells solitaris",
+"k_val":"Electrons de valència","k_ch":"Càrrega","k_tot":"Total","k_used":"En enllaços","k_left":"Queden","k_put":"Posats als àtoms de fora","k_cen":"Al voltant de l'àtom central","k_note":"Què fem?","k_fc":"Càrregues formals","k_res":"Formes ressonants",
+"k_dom":"Dominis de l'àtom central","k_axe":"Notació","k_ge":"Geometria electrònica","k_gm":"Geometria molecular","k_ang":"Angle d'enllaç","k_mu":"Moment dipolar","k_pol":"Polaritat",
+"v_el":"electrons","v_pairs":"parells","v_at":"àtoms","v_lone":"solitaris","v_lone1":"solitari","v_zero":"totes són 0",
+"nt_ok":"Ja té 8 electrons: no cal tocar res.","nt_mul":"Li'n faltaven: {k} {p} dels àtoms de fora passa a l'enllaç.","nt_muls":"Li'n faltaven: {k} {p} dels àtoms de fora passen a l'enllaç.",
+"nt_def":"Es queda amb {n}: el {e} és una excepció per defecte.","nt_exp":"En té {n}, més de 8: el {e} (3r període o més avall) pot superar l'octet.",
+"pol_y":"Polar","pol_n":"Apolar","pol_i":"És un ió: té càrrega neta; els dipols dels enllaços sumen zero",
+"g_lin":"lineal","g_tri":"triangular plana","g_ang":"angular","g_tet":"tetraèdrica","g_pir":"piramidal trigonal","g_btr":"bipiramidal trigonal","g_bal":"de balancí","g_te":"en forma de T","g_oct":"octaèdrica","g_pq":"piramidal quadrada","g_qp":"quadrada plana",
+"l0.title":"Compta els electrons de valència",
+"l0.text":"<p>Suma els electrons de la <b>capa externa</b> de tots els àtoms. Si és un ió, <b>suma'n</b> un per cada càrrega negativa i <b>resta'n</b> un per cada càrrega positiva.</p>",
+"l0.Q":"Quants electrons de valència hi ha en total en {f}?",
+"l0.W":"{s} = {v}: són {p} parells per a repartir. Ni un més, ni un menys.",
+"l1.title":"Esquelet i enllaços simples",
+"l1.text":"<p>L'àtom <b>central</b> sol ser el <b>menys electronegatiu</b> (mai l'hidrogen, que només fa un enllaç). Unim els altres amb <b>un parell</b> d'electrons cadascun.</p>",
+"l1.tq":"Per què l'hidrogen no pot ser mai l'àtom central?",
+"l1.th":"Perquè la seua capa s'omple amb 2 electrons: un sol enllaç. Un àtom central en necessita almenys dos.",
+"l2.title":"Completa els àtoms de fora",
+"l2.text":"<p>Amb els electrons que queden, completem primer l'<b>octet dels àtoms de fora</b> amb parells solitaris. L'hidrogen ja en té prou amb els 2 de l'enllaç.</p>",
+"l3.title":"El que sobra, a l'àtom central",
+"l3.text":"<p>Si encara queden electrons, van a l'<b>àtom central</b> com a parells solitaris. Ara comptem quants en té al voltant.</p>",
+"l3.Q":"L'àtom central ({e}) té ara {n} electrons al voltant. Què cal fer?",
+"l3.o0":"Res: ja en té 8 o més","l3.o1":"Fer enllaços dobles o triples","l3.o2":"Deixar-lo així, encara que no arribe a 8",
+"l3.W0":"No li falta cap electró.","l3.W1":"En falten {m} per a l'octet: els àtoms de fora hi poden compartir algun parell solitari.","l3.W2":"El {e} és poc electronegatiu i pot quedar estable amb menys de 8. Si fera un enllaç doble, l'àtom de fora (molt més electronegatiu) quedaria amb càrrega formal positiva: mal negoci.",
+"l4.title":"Enllaços múltiples, si en falten",
+"l4.text":"<p>Si l'àtom central no arriba a l'octet, un parell solitari d'un àtom de fora <b>passa a ser compartit</b>: enllaç doble. I si encara no n'hi ha prou, triple.</p>",
+"l4.tq":"En fer un enllaç doble, l'àtom de fora perd electrons?",
+"l4.th":"No: el parell que era només seu ara és de tots dos, i continua comptant per al seu octet. Ningú no hi perd.",
+"l5.title":"Càrrega formal i revisió",
+"l5.text":"<p><b>CF = electrons de valència − electrons solitaris − nombre d'enllaços</b>. Han de sumar la càrrega de l'espècie, i la millor estructura és la que les té més a prop de zero.</p>",
+"l5.tq":"L'estructura de Lewis ens diu quina forma té la molècula a l'espai?",
+"l5.th":"No! Només diu qui està unit amb qui i on són els parells. Per a la forma cal la TRPECV: passa a la pestanya «Forma 3D».",
+"v0.title":"Compta els dominis electrònics",
+"v0.text":"<p>Un <b>domini</b> és una regió d'electrons al voltant de l'àtom central: cada <b>enllaç</b> (simple, doble o triple) compta com a <b>un</b>, i cada <b>parell solitari</b>, com a un altre.</p>",
+"v0.Q":"Quants dominis electrònics té l'àtom central de {f}?",
+"v0.W":"{n} {a} units + {m} {l} = {d} dominis. Un enllaç múltiple compta com un sol domini.",
+"v1.title":"Es repel·leixen i se separen",
+"v1.text":"<p>Tots són electrons, així que els dominis <b>es repel·leixen</b> i s'allunyen tant com poden, com globus nugats pel mateix punt. Ix la <b>geometria electrònica</b>.</p>",
+"v1.Q":"Si ara mirem només els àtoms (no els parells solitaris), quina forma té {f}?",
+"v1.W0":"No hi ha parells solitaris a l'àtom central: la forma de la molècula coincideix amb la dels dominis.","v1.W1":"Els parells solitaris ocupen espai, però no es veuen com a àtoms. La forma es diu mirant només on queden els nuclis.",
+"v2.title":"La forma de la molècula",
+"v2.text":"<p>La <b>geometria molecular</b> és la que dibuixen els <b>àtoms</b>. Els parells solitaris ocupen més espai que els d'enllaç i <b>tanquen una mica</b> els angles.</p>",
+"v2.Q":"Es compensen els dipols dels enllaços de {f}?",
+"v2.o0":"Sí, sumen zero","v2.o1":"No, queda un dipol resultant",
+"v2.W0":"Els enllaços poden ser polars, però la molècula és simètrica i els vectors sumen zero.","v2.W1":"La distribució no és simètrica i la suma vectorial no és zero.",
+"v3.title":"Polaritat: suma de vectors",
+"v3.text":"<p>Cada enllaç polar és un vector cap a l'àtom més electronegatiu. La <b>suma</b> diu si la molècula és polar. <small>(Conveni habitual en Química; en Física el moment dipolar apunta de − a +, al revés. Sí, encara estem així.)</small></p>",
+"v3.tq":"Per què l'aigua dissol la sal i l'oli no?",
+"v3.th":"L'aigua és polar: el costat δ− envolta els Na⁺ i el costat δ+, els Cl⁻. L'oli és pràcticament apolar i no pot compensar l'atracció entre ions.",
+"t_title":"Fes-la tu","t_text":"<p>Construeix l'estructura de <b>Lewis</b>: pulsa un <b>àtom</b> per a afegir-li parells solitaris (quan arriba al màxim torna a zero) i pulsa un <b>enllaç</b> per a fer-lo doble o triple.</p>",
+"t_clr":"Esborra","t_rnd":"🎲 Una altra","t_sol":"Mostra la solució pas a pas","k_tuse":"Electrons usats","k_tcen":"Al voltant del central",
+"t_less":"Has usat {0} electrons i n'hi ha {1}: encara te'n queden per col·locar.","t_more":"Has usat {0} electrons i només n'hi ha {1}. Els electrons no es fabriquen.",
+"t_h":"L'hidrogen només pot tindre 2 electrons: un enllaç simple i cap parell solitari.","t_oct":"El total és correcte, però algun àtom de fora ({0}) no té 8 electrons al voltant.",
+"t_cen":"El total és correcte, però l'àtom central ({0}) té {1} electrons. Prova amb un enllaç múltiple.","t_fc":"Els electrons quadren, però hi ha una estructura amb càrregues formals més properes a zero.",
+"t_ok":"✔ Perfecte! És l'estructura de Lewis de {0}.","t_alt":"✔ També és vàlida: amb octet ampliat, totes les càrregues formals són 0. La forma que prediu la TRPECV és la mateixa.",
+"q_title":"La taula de les formes","q_text":"<p>Cada <b>columna</b> té el mateix nombre de dominis electrònics (2, 3, 4, 5 o 6). Cada <b>fila</b> que baixes, un àtom es canvia per un <b>parell solitari</b>.</p><p>En la notació <b>AX<sub>n</sub>E<sub>m</sub></b>, A és l'àtom central, X els àtoms units i E els parells solitaris.</p><p>Pulsa una molècula per a obrir-la en 3D.</p>",
+"w_d":"dominis",
+"f_h2o":"<b>Aigua.</b> Si fora lineal seria apolar: ni dissoldria la sal ni seria líquida a temperatura ambient. Els dos parells solitaris han fet molta feina.",
+"f_nh3":"<b>Amoníac.</b> Base per a fabricar adobs. El parell solitari del nitrogen és el que captura un H⁺ per a formar l'ió amoni.",
+"f_ch4":"<b>Metà.</b> El component principal del gas natural. És el tetraedre de manual: quatre enllaços iguals a 109,5°.",
+"f_ch3cl":"<b>Clorometà.</b> Canvia un sol H del metà per un Cl i la simetria s'acaba: passa a ser polar.",
+"f_ccl4":"<b>Tetraclorometà.</b> Quatre enllaços ben polars i, tot i això, molècula apolar. Va ser dissolvent de tintoreria; ara està molt restringit perquè és tòxic i danya la capa d'ozó.",
+"f_pcl3":"<b>Triclorur de fòsfor.</b> La mateixa forma que l'amoníac, amb l'angle més tancat.",
+"f_co2":"<b>Diòxid de carboni.</b> Dos enllaços dobles polars que es compensen perquè la molècula és lineal.",
+"f_hcn":"<b>Cianur d'hidrogen.</b> Un enllaç triple i un de simple: lineal, però molt polar, perquè els dos extrems són diferents. I molt tòxic.",
+"f_ch2o":"<b>Metanal (formaldehid).</b> En dissolució és el formol. El doble enllaç ocupa un poc més d'espai i l'angle H–C–H baixa a 116,5°.",
+"f_so2":"<b>Diòxid de sofre.</b> Un dels responsables de la pluja àcida. També el trobaràs dibuixat O=S=O, amb octet ampliat: la forma, angular, és la mateixa.",
+"f_nh4":"<b>Ió amoni.</b> L'amoníac més un H⁺. Ja no hi ha parell solitari i l'angle s'obri fins a 109,5°.",
+"f_co3":"<b>Ió carbonat.</b> El del marbre, les petxines i les closques d'ou. Els tres enllaços C–O són iguals: l'espècie real és la mitjana de tres formes ressonants.",
+"f_no3":"<b>Ió nitrat.</b> Present en adobs i en la pólvora. Té els mateixos electrons i la mateixa forma que el carbonat.",
+"f_becl2":"<b>Clorur de beril·li (gas).</b> El beril·li es queda amb només 4 electrons al voltant. En sòlid forma cadenes; ací mirem la molècula aïllada.",
+"f_bf3":"<b>Trifluorur de bor.</b> Només 6 electrons al voltant del bor: per això accepta un parell d'altres molècules amb tant d'entusiasme (és un àcid de Lewis).",
+"f_pcl5":"<b>Pentaclorur de fòsfor (gas).</b> Cinc dominis: tres a l'equador a 120° i dos als pols a 90°. No totes les posicions són equivalents.",
+"f_sf4":"<b>Tetrafluorur de sofre.</b> El parell solitari se situa a l'equador, on té més espai, i la molècula queda com un balancí.",
+"f_clf3":"<b>Trifluorur de clor.</b> Té forma de T i un caràcter terrible: és tan oxidant que pot encendre materials com l'amiant.",
+"f_xef2":"<b>Difluorur de xenó.</b> Un gas noble fent enllaços: fins a 1962 es pensava que era impossible. Tres parells solitaris a l'equador i molècula lineal.",
+"f_sf6":"<b>Hexafluorur de sofre.</b> Octaedre perfecte i molt inert. S'usa com a aïllant elèctric, però és un gas d'efecte d'hivernacle potentíssim.",
+"f_brf5":"<b>Pentafluorur de brom.</b> Una piràmide de base quadrada: l'octaedre menys un àtom, que ha deixat lloc al parell solitari.",
+"f_xef4":"<b>Tetrafluorur de xenó.</b> Quadrat i pla. Els dos parells solitaris es posen l'un enfront de l'altre, tan lluny com poden, i la molècula és apolar.",
+"rng":"Escriu nombres enters (zero o positius).",
+"m1.q":"Quants <b>electrons de valència</b> cal repartir en l'ió <b>carbonat, CO₃²⁻</b>?",
+"m1.l0":"Electrons","m1_n":"22 és el total dels àtoms neutres (4 + 3 · 6). Què aporta la càrrega 2−?","m1_s":"Has restat la càrrega. Negatiu vol dir que li sobren electrons: cal sumar-los.","m1_f":"{0} no és. Suma 4 (C) + 3 · 6 (O) i afegeix-hi els electrons de la càrrega.",
+"m1_ok":"✔ Missió complida! 4 + 18 + 2 = 24 electrons: 12 parells.","m1.more":"Quin altre ió de la llista té també 24 electrons i la mateixa estructura? Les espècies així es diuen isoelectròniques.",
+"m2.q":"Un àtom central amb <b>5 dominis</b> electrònics forma una molècula <b>lineal</b>. Quants <b>àtoms</b> units i quants <b>parells solitaris</b> té?",
+"m2.l0":"Àtoms","m2.l1":"Parells solitaris","m2_d":"{0} + {1} no fan 5 dominis.","m2_f":"Amb {0} àtoms i {1} parells solitaris la molècula no seria lineal. On es col·loquen els parells solitaris quan hi ha 5 dominis?",
+"m2_ok":"✔ Missió complida! 2 àtoms als pols i 3 parells a l'equador, com en el XeF₂.","m2.more":"Amb 6 dominis, quants parells solitaris caldrien perquè la molècula fora lineal?",
+"m3.q":"En l'estructura O=S–O del <b>SO₂</b> (el sofre té un parell solitari), calcula la <b>càrrega formal</b> del sofre i la de l'oxigen de l'enllaç <b>simple</b>.",
+"m3.l0":"S","m3.l1":"O (simple)","m3_s":"Sofre: 6 − 2 (solitaris) − 3 (enllaços). No és {0}.","m3_o":"Oxigen de l'enllaç simple: 6 − 6 (solitaris) − 1 (enllaç). No és {0}.",
+"m3_ok":"✔ Missió complida! +1 i −1. Sumen 0, com ha de ser en una molècula neutra.","m3.more":"Quines càrregues formals eixirien amb dos enllaços dobles, O=S=O?",
+"m4.q":"Busca al simulador una molècula amb <b>4 dominis</b> i angle d'enllaç <b>menor que 105°</b>, i escriu el seu angle.",
+"m4.l0":"Angle","m4_f":"{0}° no correspon a cap molècula de la llista que complisca les dues condicions (± 0,5°).","m4_ok":"✔ Missió complida! H₂O (104,5°) i PCl₃ (100,3°) ho compleixen.","m4.more":"L'angle del PCl₃ és més tancat que el de l'NH₃ (107°), amb la mateixa notació AX₃E. Què hi pot influir?",
+"s1.q":"«Si els enllaços són polars, la molècula és polar.»","s1.h":"Pensa en el CO₂.",
+"s1.e":"De vegades: depén de la geometria. Si la disposició és simètrica (CO₂, CCl₄, BF₃, SF₆…), els dipols sumen zero.",
+"s1.l0":"Escriu un cas AX","s1.l1":"E","s1_f":"AX{0}E{1} amb tots els X iguals no és simètrica: els dipols no es compensen.","s1_n":"AX{0}E{1} no és cap de les formes de la taula.","s1_cx":"✔ Contraexemple trobat: AX{0}E{1} amb tots els X iguals és apolar.",
+"s2.q":"«Si l'àtom central té parells solitaris, la molècula és polar.»","s2.h":"Mira les molècules del xenó.",
+"s2.e":"De vegades: el XeF₂ (AX₂E₃) i el XeF₄ (AX₄E₂) tenen parells solitaris, però col·locats simètricament, i són apolars.",
+"s2.l0":"Escriu un cas AX","s2.l1":"E","s2_z":"En AX{0}E0 no hi ha parells solitaris: no serveix de contraexemple.",
+"s3.q":"«Un enllaç doble compta com dos dominis electrònics.»","s3.h":"Compara el CO₂ amb l'aigua: quina forma té cadascuna?",
+"s3.e":"Mai: els dos parells apunten cap al mateix àtom, així que són una sola regió. Si el CO₂ tinguera 4 dominis, no seria lineal.",
+"s4.q":"«En una estructura de Lewis, l'hidrogen fa un sol enllaç.»","s4.h":"Quants electrons caben a la primera capa?",
+"s4.e":"Sempre: la capa n = 1 només admet 2 electrons, un enllaç simple.",
+"s5.q":"«Una molècula amb tres àtoms units al central i cap parell solitari és triangular plana.»","s5.h":"Quants dominis electrònics té? Quina disposició els separa al màxim?",
+"s5.e":"Sempre: 3 dominis, a 120° i en el mateix pla. Compte amb la fórmula: NH₃ i ClF₃ també tenen tres àtoms units, però amb parells solitaris (AX₃E i AX₃E₂), i la forma canvia. Primer el Lewis, després la forma.",
+"e1.ctx":"Discuteixen la forma de l'aigua.","e1.n0":"Nil","e1.n1":"Aitana",
+"e1.s0":"L'O té dos àtoms units, com el C del CO₂: també és lineal.","e1.s1":"L'O té quatre dominis: dos enllaços i dos parells solitaris. És angular.",
+"e1.w0":"Els parells solitaris també ocupen espai: amb 4 dominis, la base és un tetraedre i els dos H queden formant un angle de 104,5°.",
+"e1.w1":"Perquè l'hidrogen és més lleuger que l'oxigen i es doblega.","e1.w2":"Perquè l'oxigen sempre forma angles rectes.",
+"e1.frame":"Nil, l'aigua no és lineal perquè…",
+"e1.model":"Nil, en el CO₂ el carboni no té parells solitaris: només 2 dominis, i queden a 180°. En l'aigua, l'oxigen té 6 electrons de valència, en gasta 2 en els enllaços i li'n queden 4: dos parells solitaris. Són 4 dominis en forma de tetraedre, i els dos àtoms d'H no queden oposats.",
+"e2.ctx":"Compten els electrons de valència de l'ió amoni, NH₄⁺.","e2.n0":"Carla","e2.n1":"Martí",
+"e2.s0":"5 + 4 = 9, i com té un +, 10.","e2.s1":"5 + 4 = 9, i com té un +, 8.",
+"e2.w0":"Càrrega + vol dir que ha perdut un electró: 9 − 1 = 8, quatre parells, just els quatre enllaços.",
+"e2.w1":"Perquè sempre han d'eixir 8 electrons, siga quina siga la molècula.","e2.w2":"Perquè el nitrogen té 4 electrons de valència.",
+"e2.frame":"Carla, amb càrrega positiva cal restar perquè…",
+"e2.model":"Carla, el signe de la càrrega enganya: l'electró és negatiu, així que tindre càrrega + és tindre un electró de menys. 5 (N) + 4 (H) − 1 = 8. A més, amb 10 electrons en sobrarien dos que no cabrien enlloc.",
+"e3.ctx":"Parlen de si el CCl₄ és polar (ΔEN de C–Cl = 0,61).","e3.n0":"Júlia","e3.n1":"Dani",
+"e3.s0":"Els enllaços C–Cl són polars, així que la molècula és polar.","e3.s1":"Els enllaços són polars, però la molècula no.",
+"e3.w0":"Els quatre dipols apunten als vèrtexs d'un tetraedre regular i la seua suma vectorial és zero.",
+"e3.w1":"Perquè una ΔEN de 0,61 és massa xicoteta per a comptar.","e3.w2":"Perquè el clor i el carboni tenen la mateixa electronegativitat.",
+"e3.frame":"Júlia, encara que els enllaços siguen polars…",
+"e3.model":"Júlia, la polaritat d'una molècula és una suma de vectors. En el CCl₄ hi ha quatre vectors iguals cap als vèrtexs d'un tetraedre: tres d'ells sumen exactament l'oposat del quart. El resultat és zero. Si canvies un Cl per un H, la simetria es trenca i ja és polar.",
+"d1.q":"El microones fa oscil·lar les molècules <b>polars</b>. Tria quina d'aquestes hi respondria i digues <b>quants parells solitaris</b> té el seu àtom central.",
+"d1.lc":"Molècula:","d1.l0":"Parells solitaris","d1_p":"{0} és apolar: el camp elèctric no té per on fer-la girar.","d1_n":"La molècula és la bona. Compta els electrons de l'oxigen que no estan en enllaços.",
+"d1_ok":"✔ Ben decidit! L'aigua és polar i l'oxigen té 2 parells solitaris. Per això es calfa el menjar i no el plat (si està sec).","d1.more":"Per què el gel es calfa molt pitjor que l'aigua líquida al microones?",
+"d2.q":"L'NH₃ atrapa un H⁺ i es converteix en NH₄⁺. Quants <b>parells solitaris</b> li queden al nitrogen i quin és el nou <b>angle</b> H–N–H?",
+"d2.l0":"Parells solitaris","d2.l1":"Angle","d2_e":"El parell solitari és justament el que forma l'enllaç nou: no en queda cap.","d2_a":"Quatre dominis iguals i cap parell solitari: quin angle té un tetraedre regular?",
+"d2_ok":"✔ Ben decidit! 0 parells i 109,5°: un tetraedre regular.","d2.more":"L'angle del tetraedre regular compleix cos θ = −1/3. Saps demostrar-ho amb vectors? (Posa els vèrtexs en un cub.)",
+"d3.q":"Vols dissoldre una taca de greix (molècules apolars). Tria el dissolvent més adequat per la seua polaritat i digues <b>quants dominis</b> té l'àtom central.",
+"d3.lc":"Dissolvent:","d3.l0":"Dominis","d3_p":"{0} és polar, i el greix no: semblant dissol semblant.","d3_n":"La tria és bona. Compta els àtoms units i els parells solitaris del carboni.",
+"d3_ok":"✔ Ben decidit! El CCl₄ és apolar, amb 4 dominis. Per polaritat funciona; per toxicitat, millor que es quede en el paper.","d3.more":"Com aconsegueix el sabó que l'aigua s'emporte el greix?",
+"r1.q":"Quants electrons de valència té la molècula d'NH₃?","r1.u":"electrons","r1.e":"5 + 3 · 1 = 8.",
+"r2.q":"Quina molècula té un enllaç triple?","r2.o0":"CO₂","r2.o1":"HCN","r2.o2":"H₂O","r2.e":"H–C≡N: el carboni necessita compartir tres parells amb el nitrogen per a completar l'octet.",
+"r3.q":"L'àtom central té 3 dominis i un d'ells és un parell solitari. La molècula és…","r3.o0":"angular","r3.o1":"lineal","r3.o2":"triangular plana","r3.e":"AX₂E: els dominis fan un triangle, però els àtoms només en dibuixen dos vèrtexs. És el cas del SO₂.",
+"r4.q":"Ordena l'angle d'enllaç de major a menor.","r4.o0":"H₂O > NH₃ > CH₄","r4.o1":"CH₄ > NH₃ > H₂O","r4.o2":"tots són 109,5°","r4.e":"109,5° > 107° > 104,5°: cada parell solitari tanca un poc més l'angle.",
+"r5.q":"Quina d'aquestes molècules és apolar?","r5.o0":"NH₃","r5.o1":"CH₃Cl","r5.o2":"BF₃","r5.e":"BF₃ és triangular plana i simètrica: els tres dipols sumen zero.",
+"r6.q":"Quina és una excepció a la regla de l'octet?","r6.o0":"SF₆","r6.o1":"CH₄","r6.o2":"CO₂","r6.e":"El sofre té 12 electrons al voltant en el SF₆."
+},
+es:{
+"title":"Estructuras de Lewis y TRPECV: la forma de las moléculas",
+"eyebrow":"Química · 4.º ESO · Bachillerato",
+"h1":"Lewis y TRPECV",
+"lede":"Primero contamos y colocamos electrones; después dejamos que se repelan y la molécula encuentra su forma. Elige una molécula y gírala.",
+"aria.tab":"Apartados","aria.cv":"Dibujo de la estructura de Lewis o de la molécula en 3D",
+"tab_lew":"Lewis paso a paso","tab_v3":"Forma 3D (TRPECV)","tab_try":"✏️ Hazla tú","tab_gal":"▦ Todas las formas",
+"l_mol":"Molécula:","gr_oct":"Enlaces simples, octeto completo","gr_mul":"Enlaces múltiples e iones","gr_exc":"Excepciones al octeto",
+"b_res":"↻ Otra forma resonante","b_to3":"Verla en 3D →","b_tol":"← Ver el Lewis","c_auto":"Gira sola",
+"w_pool":"Electrones por colocar:","w_none":"todos colocados","w_hint3":"⟲ Arrastra para girar","w_hintt":"☝ Pulsa átomos y enlaces","w_E":"par solitario","w_dom":"dominio electrónico","w_res":"resultante","w_dip":"dipolo de cada enlace","w_zero":"los dipolos se compensan","w_lp":"pares solitarios",
+"k_val":"Electrones de valencia","k_ch":"Carga","k_tot":"Total","k_used":"En enlaces","k_left":"Quedan","k_put":"Puestos en los átomos de fuera","k_cen":"Alrededor del átomo central","k_note":"¿Qué hacemos?","k_fc":"Cargas formales","k_res":"Formas resonantes",
+"k_dom":"Dominios del átomo central","k_axe":"Notación","k_ge":"Geometría electrónica","k_gm":"Geometría molecular","k_ang":"Ángulo de enlace","k_mu":"Momento dipolar","k_pol":"Polaridad",
+"v_el":"electrones","v_pairs":"pares","v_at":"átomos","v_lone":"solitarios","v_lone1":"solitario","v_zero":"todas son 0",
+"nt_ok":"Ya tiene 8 electrones: no hay que tocar nada.","nt_mul":"Le faltaban: {k} {p} de los átomos de fuera pasa al enlace.","nt_muls":"Le faltaban: {k} {p} de los átomos de fuera pasan al enlace.",
+"nt_def":"Se queda con {n}: el {e} es una excepción por defecto.","nt_exp":"Tiene {n}, más de 8: el {e} (3.er periodo o más abajo) puede superar el octeto.",
+"pol_y":"Polar","pol_n":"Apolar","pol_i":"Es un ion: tiene carga neta; los dipolos de los enlaces suman cero",
+"g_lin":"lineal","g_tri":"triangular plana","g_ang":"angular","g_tet":"tetraédrica","g_pir":"piramidal trigonal","g_btr":"bipiramidal trigonal","g_bal":"de balancín","g_te":"en forma de T","g_oct":"octaédrica","g_pq":"piramidal cuadrada","g_qp":"cuadrada plana",
+"l0.title":"Cuenta los electrones de valencia",
+"l0.text":"<p>Suma los electrones de la <b>capa externa</b> de todos los átomos. Si es un ion, <b>suma</b> uno por cada carga negativa y <b>resta</b> uno por cada carga positiva.</p>",
+"l0.Q":"¿Cuántos electrones de valencia hay en total en {f}?",
+"l0.W":"{s} = {v}: son {p} pares para repartir. Ni uno más, ni uno menos.",
+"l1.title":"Esqueleto y enlaces simples",
+"l1.text":"<p>El átomo <b>central</b> suele ser el <b>menos electronegativo</b> (nunca el hidrógeno, que solo forma un enlace). Unimos los demás con <b>un par</b> de electrones cada uno.</p>",
+"l1.tq":"¿Por qué el hidrógeno no puede ser nunca el átomo central?",
+"l1.th":"Porque su capa se llena con 2 electrones: un solo enlace. Un átomo central necesita al menos dos.",
+"l2.title":"Completa los átomos de fuera",
+"l2.text":"<p>Con los electrones que quedan, completamos primero el <b>octeto de los átomos de fuera</b> con pares solitarios. Al hidrógeno ya le basta con los 2 del enlace.</p>",
+"l3.title":"Lo que sobra, al átomo central",
+"l3.text":"<p>Si aún quedan electrones, van al <b>átomo central</b> como pares solitarios. Ahora contamos cuántos tiene alrededor.</p>",
+"l3.Q":"El átomo central ({e}) tiene ahora {n} electrones alrededor. ¿Qué hay que hacer?",
+"l3.o0":"Nada: ya tiene 8 o más","l3.o1":"Formar enlaces dobles o triples","l3.o2":"Dejarlo así, aunque no llegue a 8",
+"l3.W0":"No le falta ningún electrón.","l3.W1":"Faltan {m} para el octeto: los átomos de fuera pueden compartir algún par solitario.","l3.W2":"El {e} es poco electronegativo y puede quedar estable con menos de 8. Si formara un enlace doble, el átomo de fuera (mucho más electronegativo) quedaría con carga formal positiva: mal negocio.",
+"l4.title":"Enlaces múltiples, si faltan",
+"l4.text":"<p>Si el átomo central no llega al octeto, un par solitario de un átomo de fuera <b>pasa a ser compartido</b>: enlace doble. Y si aún no basta, triple.</p>",
+"l4.tq":"Al formar un enlace doble, ¿el átomo de fuera pierde electrones?",
+"l4.th":"No: el par que era solo suyo ahora es de los dos, y sigue contando para su octeto. Nadie sale perdiendo.",
+"l5.title":"Carga formal y revisión",
+"l5.text":"<p><b>CF = electrones de valencia − electrones solitarios − número de enlaces</b>. Tienen que sumar la carga de la especie, y la mejor estructura es la que las tiene más cerca de cero.</p>",
+"l5.tq":"¿La estructura de Lewis nos dice qué forma tiene la molécula en el espacio?",
+"l5.th":"¡No! Solo dice quién está unido con quién y dónde están los pares. Para la forma hace falta la TRPECV: pasa a la pestaña «Forma 3D».",
+"v0.title":"Cuenta los dominios electrónicos",
+"v0.text":"<p>Un <b>dominio</b> es una región de electrones alrededor del átomo central: cada <b>enlace</b> (simple, doble o triple) cuenta como <b>uno</b>, y cada <b>par solitario</b>, como otro.</p>",
+"v0.Q":"¿Cuántos dominios electrónicos tiene el átomo central de {f}?",
+"v0.W":"{n} {a} unidos + {m} {l} = {d} dominios. Un enlace múltiple cuenta como un solo dominio.",
+"v1.title":"Se repelen y se separan",
+"v1.text":"<p>Todos son electrones, así que los dominios <b>se repelen</b> y se alejan tanto como pueden, como globos atados por el mismo punto. Sale la <b>geometría electrónica</b>.</p>",
+"v1.Q":"Si ahora miramos solo los átomos (no los pares solitarios), ¿qué forma tiene {f}?",
+"v1.W0":"No hay pares solitarios en el átomo central: la forma de la molécula coincide con la de los dominios.","v1.W1":"Los pares solitarios ocupan espacio, pero no se ven como átomos. La forma se nombra mirando solo dónde quedan los núcleos.",
+"v2.title":"La forma de la molécula",
+"v2.text":"<p>La <b>geometría molecular</b> es la que dibujan los <b>átomos</b>. Los pares solitarios ocupan más espacio que los de enlace y <b>cierran un poco</b> los ángulos.</p>",
+"v2.Q":"¿Se compensan los dipolos de los enlaces de {f}?",
+"v2.o0":"Sí, suman cero","v2.o1":"No, queda un dipolo resultante",
+"v2.W0":"Los enlaces pueden ser polares, pero la molécula es simétrica y los vectores suman cero.","v2.W1":"La distribución no es simétrica y la suma vectorial no es cero.",
+"v3.title":"Polaridad: suma de vectores",
+"v3.text":"<p>Cada enlace polar es un vector hacia el átomo más electronegativo. La <b>suma</b> dice si la molécula es polar. <small>(Convenio habitual en Química; en Física el momento dipolar apunta de − a +, al revés. Sí, todavía estamos así.)</small></p>",
+"v3.tq":"¿Por qué el agua disuelve la sal y el aceite no?",
+"v3.th":"El agua es polar: el lado δ− rodea los Na⁺ y el lado δ+, los Cl⁻. El aceite es prácticamente apolar y no puede compensar la atracción entre iones.",
+"t_title":"Hazla tú","t_text":"<p>Construye la estructura de <b>Lewis</b>: pulsa un <b>átomo</b> para añadirle pares solitarios (cuando llega al máximo vuelve a cero) y pulsa un <b>enlace</b> para hacerlo doble o triple.</p>",
+"t_clr":"Borra","t_rnd":"🎲 Otra","t_sol":"Muestra la solución paso a paso","k_tuse":"Electrones usados","k_tcen":"Alrededor del central",
+"t_less":"Has usado {0} electrones y hay {1}: aún te quedan por colocar.","t_more":"Has usado {0} electrones y solo hay {1}. Los electrones no se fabrican.",
+"t_h":"El hidrógeno solo puede tener 2 electrones: un enlace simple y ningún par solitario.","t_oct":"El total es correcto, pero algún átomo de fuera ({0}) no tiene 8 electrones alrededor.",
+"t_cen":"El total es correcto, pero el átomo central ({0}) tiene {1} electrones. Prueba con un enlace múltiple.","t_fc":"Los electrones cuadran, pero hay una estructura con cargas formales más cercanas a cero.",
+"t_ok":"✔ ¡Perfecto! Es la estructura de Lewis de {0}.","t_alt":"✔ También es válida: con octeto ampliado, todas las cargas formales son 0. La forma que predice la TRPECV es la misma.",
+"q_title":"La tabla de las formas","q_text":"<p>Cada <b>columna</b> tiene el mismo número de dominios electrónicos (2, 3, 4, 5 o 6). En cada <b>fila</b> que bajas, un átomo se cambia por un <b>par solitario</b>.</p><p>En la notación <b>AX<sub>n</sub>E<sub>m</sub></b>, A es el átomo central, X los átomos unidos y E los pares solitarios.</p><p>Pulsa una molécula para abrirla en 3D.</p>",
+"w_d":"dominios",
+"f_h2o":"<b>Agua.</b> Si fuera lineal sería apolar: ni disolvería la sal ni sería líquida a temperatura ambiente. Los dos pares solitarios han hecho mucho trabajo.",
+"f_nh3":"<b>Amoniaco.</b> Base para fabricar abonos. El par solitario del nitrógeno es el que captura un H⁺ para formar el ion amonio.",
+"f_ch4":"<b>Metano.</b> El componente principal del gas natural. Es el tetraedro de manual: cuatro enlaces iguales a 109,5°.",
+"f_ch3cl":"<b>Clorometano.</b> Cambia un solo H del metano por un Cl y se acaba la simetría: pasa a ser polar.",
+"f_ccl4":"<b>Tetraclorometano.</b> Cuatro enlaces bien polares y, aun así, molécula apolar. Fue disolvente de tintorería; ahora está muy restringido porque es tóxico y daña la capa de ozono.",
+"f_pcl3":"<b>Tricloruro de fósforo.</b> La misma forma que el amoniaco, con el ángulo más cerrado.",
+"f_co2":"<b>Dióxido de carbono.</b> Dos enlaces dobles polares que se compensan porque la molécula es lineal.",
+"f_hcn":"<b>Cianuro de hidrógeno.</b> Un enlace triple y uno simple: lineal, pero muy polar, porque los dos extremos son distintos. Y muy tóxico.",
+"f_ch2o":"<b>Metanal (formaldehído).</b> En disolución es el formol. El doble enlace ocupa un poco más de espacio y el ángulo H–C–H baja a 116,5°.",
+"f_so2":"<b>Dióxido de azufre.</b> Uno de los responsables de la lluvia ácida. También lo encontrarás dibujado O=S=O, con octeto ampliado: la forma, angular, es la misma.",
+"f_nh4":"<b>Ion amonio.</b> El amoniaco más un H⁺. Ya no hay par solitario y el ángulo se abre hasta 109,5°.",
+"f_co3":"<b>Ion carbonato.</b> El del mármol, las conchas y las cáscaras de huevo. Los tres enlaces C–O son iguales: la especie real es la media de tres formas resonantes.",
+"f_no3":"<b>Ion nitrato.</b> Presente en abonos y en la pólvora. Tiene los mismos electrones y la misma forma que el carbonato.",
+"f_becl2":"<b>Cloruro de berilio (gas).</b> El berilio se queda con solo 4 electrones alrededor. En sólido forma cadenas; aquí miramos la molécula aislada.",
+"f_bf3":"<b>Trifluoruro de boro.</b> Solo 6 electrones alrededor del boro: por eso acepta un par de otras moléculas con tanto entusiasmo (es un ácido de Lewis).",
+"f_pcl5":"<b>Pentacloruro de fósforo (gas).</b> Cinco dominios: tres en el ecuador a 120° y dos en los polos a 90°. No todas las posiciones son equivalentes.",
+"f_sf4":"<b>Tetrafluoruro de azufre.</b> El par solitario se sitúa en el ecuador, donde tiene más espacio, y la molécula queda como un balancín.",
+"f_clf3":"<b>Trifluoruro de cloro.</b> Tiene forma de T y un carácter terrible: es tan oxidante que puede incendiar materiales como el amianto.",
+"f_xef2":"<b>Difluoruro de xenón.</b> Un gas noble formando enlaces: hasta 1962 se pensaba que era imposible. Tres pares solitarios en el ecuador y molécula lineal.",
+"f_sf6":"<b>Hexafluoruro de azufre.</b> Octaedro perfecto y muy inerte. Se usa como aislante eléctrico, pero es un gas de efecto invernadero potentísimo.",
+"f_brf5":"<b>Pentafluoruro de bromo.</b> Una pirámide de base cuadrada: el octaedro menos un átomo, que ha dejado sitio al par solitario.",
+"f_xef4":"<b>Tetrafluoruro de xenón.</b> Cuadrado y plano. Los dos pares solitarios se ponen uno enfrente del otro, tan lejos como pueden, y la molécula es apolar.",
+"rng":"Escribe números enteros (cero o positivos).",
+"m1.q":"¿Cuántos <b>electrones de valencia</b> hay que repartir en el ion <b>carbonato, CO₃²⁻</b>?",
+"m1.l0":"Electrones","m1_n":"22 es el total de los átomos neutros (4 + 3 · 6). ¿Qué aporta la carga 2−?","m1_s":"Has restado la carga. Negativo quiere decir que le sobran electrones: hay que sumarlos.","m1_f":"{0} no es. Suma 4 (C) + 3 · 6 (O) y añade los electrones de la carga.",
+"m1_ok":"✔ ¡Misión cumplida! 4 + 18 + 2 = 24 electrones: 12 pares.","m1.more":"¿Qué otro ion de la lista tiene también 24 electrones y la misma estructura? Las especies así se llaman isoelectrónicas.",
+"m2.q":"Un átomo central con <b>5 dominios</b> electrónicos forma una molécula <b>lineal</b>. ¿Cuántos <b>átomos</b> unidos y cuántos <b>pares solitarios</b> tiene?",
+"m2.l0":"Átomos","m2.l1":"Pares solitarios","m2_d":"{0} + {1} no hacen 5 dominios.","m2_f":"Con {0} átomos y {1} pares solitarios la molécula no sería lineal. ¿Dónde se colocan los pares solitarios cuando hay 5 dominios?",
+"m2_ok":"✔ ¡Misión cumplida! 2 átomos en los polos y 3 pares en el ecuador, como en el XeF₂.","m2.more":"Con 6 dominios, ¿cuántos pares solitarios harían falta para que la molécula fuera lineal?",
+"m3.q":"En la estructura O=S–O del <b>SO₂</b> (el azufre tiene un par solitario), calcula la <b>carga formal</b> del azufre y la del oxígeno del enlace <b>simple</b>.",
+"m3.l0":"S","m3.l1":"O (simple)","m3_s":"Azufre: 6 − 2 (solitarios) − 3 (enlaces). No es {0}.","m3_o":"Oxígeno del enlace simple: 6 − 6 (solitarios) − 1 (enlace). No es {0}.",
+"m3_ok":"✔ ¡Misión cumplida! +1 y −1. Suman 0, como debe ser en una molécula neutra.","m3.more":"¿Qué cargas formales saldrían con dos enlaces dobles, O=S=O?",
+"m4.q":"Busca en el simulador una molécula con <b>4 dominios</b> y ángulo de enlace <b>menor que 105°</b>, y escribe su ángulo.",
+"m4.l0":"Ángulo","m4_f":"{0}° no corresponde a ninguna molécula de la lista que cumpla las dos condiciones (± 0,5°).","m4_ok":"✔ ¡Misión cumplida! H₂O (104,5°) y PCl₃ (100,3°) lo cumplen.","m4.more":"El ángulo del PCl₃ es más cerrado que el del NH₃ (107°), con la misma notación AX₃E. ¿Qué puede influir?",
+"s1.q":"«Si los enlaces son polares, la molécula es polar.»","s1.h":"Piensa en el CO₂.",
+"s1.e":"A veces: depende de la geometría. Si la disposición es simétrica (CO₂, CCl₄, BF₃, SF₆…), los dipolos suman cero.",
+"s1.l0":"Escribe un caso AX","s1.l1":"E","s1_f":"AX{0}E{1} con todos los X iguales no es simétrica: los dipolos no se compensan.","s1_n":"AX{0}E{1} no es ninguna de las formas de la tabla.","s1_cx":"✔ Contraejemplo encontrado: AX{0}E{1} con todos los X iguales es apolar.",
+"s2.q":"«Si el átomo central tiene pares solitarios, la molécula es polar.»","s2.h":"Mira las moléculas del xenón.",
+"s2.e":"A veces: el XeF₂ (AX₂E₃) y el XeF₄ (AX₄E₂) tienen pares solitarios, pero colocados simétricamente, y son apolares.",
+"s2.l0":"Escribe un caso AX","s2.l1":"E","s2_z":"En AX{0}E0 no hay pares solitarios: no sirve de contraejemplo.",
+"s3.q":"«Un enlace doble cuenta como dos dominios electrónicos.»","s3.h":"Compara el CO₂ con el agua: ¿qué forma tiene cada una?",
+"s3.e":"Nunca: los dos pares apuntan hacia el mismo átomo, así que son una sola región. Si el CO₂ tuviera 4 dominios, no sería lineal.",
+"s4.q":"«En una estructura de Lewis, el hidrógeno forma un solo enlace.»","s4.h":"¿Cuántos electrones caben en la primera capa?",
+"s4.e":"Siempre: la capa n = 1 solo admite 2 electrones, un enlace simple.",
+"s5.q":"«Una molécula con tres átomos unidos al central y ningún par solitario es triangular plana.»","s5.h":"¿Cuántos dominios electrónicos tiene? ¿Qué disposición los separa al máximo?",
+"s5.e":"Siempre: 3 dominios, a 120° y en el mismo plano. Cuidado con la fórmula: NH₃ y ClF₃ también tienen tres átomos unidos, pero con pares solitarios (AX₃E y AX₃E₂), y la forma cambia. Primero el Lewis, después la forma.",
+"e1.ctx":"Discuten la forma del agua.","e1.n0":"Nil","e1.n1":"Aitana",
+"e1.s0":"El O tiene dos átomos unidos, como el C del CO₂: también es lineal.","e1.s1":"El O tiene cuatro dominios: dos enlaces y dos pares solitarios. Es angular.",
+"e1.w0":"Los pares solitarios también ocupan espacio: con 4 dominios, la base es un tetraedro y los dos H quedan formando un ángulo de 104,5°.",
+"e1.w1":"Porque el hidrógeno es más ligero que el oxígeno y se dobla.","e1.w2":"Porque el oxígeno siempre forma ángulos rectos.",
+"e1.frame":"Nil, el agua no es lineal porque…",
+"e1.model":"Nil, en el CO₂ el carbono no tiene pares solitarios: solo 2 dominios, y quedan a 180°. En el agua, el oxígeno tiene 6 electrones de valencia, gasta 2 en los enlaces y le quedan 4: dos pares solitarios. Son 4 dominios en forma de tetraedro, y los dos átomos de H no quedan opuestos.",
+"e2.ctx":"Cuentan los electrones de valencia del ion amonio, NH₄⁺.","e2.n0":"Carla","e2.n1":"Martí",
+"e2.s0":"5 + 4 = 9, y como tiene un +, 10.","e2.s1":"5 + 4 = 9, y como tiene un +, 8.",
+"e2.w0":"Carga + quiere decir que ha perdido un electrón: 9 − 1 = 8, cuatro pares, justo los cuatro enlaces.",
+"e2.w1":"Porque siempre tienen que salir 8 electrones, sea cual sea la molécula.","e2.w2":"Porque el nitrógeno tiene 4 electrones de valencia.",
+"e2.frame":"Carla, con carga positiva hay que restar porque…",
+"e2.model":"Carla, el signo de la carga engaña: el electrón es negativo, así que tener carga + es tener un electrón de menos. 5 (N) + 4 (H) − 1 = 8. Además, con 10 electrones sobrarían dos que no cabrían en ningún sitio.",
+"e3.ctx":"Hablan de si el CCl₄ es polar (ΔEN de C–Cl = 0,61).","e3.n0":"Júlia","e3.n1":"Dani",
+"e3.s0":"Los enlaces C–Cl son polares, así que la molécula es polar.","e3.s1":"Los enlaces son polares, pero la molécula no.",
+"e3.w0":"Los cuatro dipolos apuntan a los vértices de un tetraedro regular y su suma vectorial es cero.",
+"e3.w1":"Porque una ΔEN de 0,61 es demasiado pequeña para contar.","e3.w2":"Porque el cloro y el carbono tienen la misma electronegatividad.",
+"e3.frame":"Júlia, aunque los enlaces sean polares…",
+"e3.model":"Júlia, la polaridad de una molécula es una suma de vectores. En el CCl₄ hay cuatro vectores iguales hacia los vértices de un tetraedro: tres de ellos suman exactamente el opuesto del cuarto. El resultado es cero. Si cambias un Cl por un H, la simetría se rompe y ya es polar.",
+"d1.q":"El microondas hace oscilar las moléculas <b>polares</b>. Elige cuál de estas respondería y di <b>cuántos pares solitarios</b> tiene su átomo central.",
+"d1.lc":"Molécula:","d1.l0":"Pares solitarios","d1_p":"{0} es apolar: el campo eléctrico no tiene por dónde hacerla girar.","d1_n":"La molécula es la buena. Cuenta los electrones del oxígeno que no están en enlaces.",
+"d1_ok":"✔ ¡Bien decidido! El agua es polar y el oxígeno tiene 2 pares solitarios. Por eso se calienta la comida y no el plato (si está seco).","d1.more":"¿Por qué el hielo se calienta mucho peor que el agua líquida en el microondas?",
+"d2.q":"El NH₃ atrapa un H⁺ y se convierte en NH₄⁺. ¿Cuántos <b>pares solitarios</b> le quedan al nitrógeno y cuál es el nuevo <b>ángulo</b> H–N–H?",
+"d2.l0":"Pares solitarios","d2.l1":"Ángulo","d2_e":"El par solitario es justamente el que forma el enlace nuevo: no queda ninguno.","d2_a":"Cuatro dominios iguales y ningún par solitario: ¿qué ángulo tiene un tetraedro regular?",
+"d2_ok":"✔ ¡Bien decidido! 0 pares y 109,5°: un tetraedro regular.","d2.more":"El ángulo del tetraedro regular cumple cos θ = −1/3. ¿Sabes demostrarlo con vectores? (Pon los vértices en un cubo.)",
+"d3.q":"Quieres disolver una mancha de grasa (moléculas apolares). Elige el disolvente más adecuado por su polaridad y di <b>cuántos dominios</b> tiene el átomo central.",
+"d3.lc":"Disolvente:","d3.l0":"Dominios","d3_p":"{0} es polar, y la grasa no: semejante disuelve a semejante.","d3_n":"La elección es buena. Cuenta los átomos unidos y los pares solitarios del carbono.",
+"d3_ok":"✔ ¡Bien decidido! El CCl₄ es apolar, con 4 dominios. Por polaridad funciona; por toxicidad, mejor que se quede en el papel.","d3.more":"¿Cómo consigue el jabón que el agua se lleve la grasa?",
+"r1.q":"¿Cuántos electrones de valencia tiene la molécula de NH₃?","r1.u":"electrones","r1.e":"5 + 3 · 1 = 8.",
+"r2.q":"¿Qué molécula tiene un enlace triple?","r2.o0":"CO₂","r2.o1":"HCN","r2.o2":"H₂O","r2.e":"H–C≡N: el carbono necesita compartir tres pares con el nitrógeno para completar el octeto.",
+"r3.q":"El átomo central tiene 3 dominios y uno de ellos es un par solitario. La molécula es…","r3.o0":"angular","r3.o1":"lineal","r3.o2":"triangular plana","r3.e":"AX₂E: los dominios forman un triángulo, pero los átomos solo dibujan dos vértices. Es el caso del SO₂.",
+"r4.q":"Ordena el ángulo de enlace de mayor a menor.","r4.o0":"H₂O > NH₃ > CH₄","r4.o1":"CH₄ > NH₃ > H₂O","r4.o2":"todos son 109,5°","r4.e":"109,5° > 107° > 104,5°: cada par solitario cierra un poco más el ángulo.",
+"r5.q":"¿Cuál de estas moléculas es apolar?","r5.o0":"NH₃","r5.o1":"CH₃Cl","r5.o2":"BF₃","r5.e":"BF₃ es triangular plana y simétrica: los tres dipolos suman cero.",
+"r6.q":"¿Cuál es una excepción a la regla del octeto?","r6.o0":"SF₆","r6.o1":"CH₄","r6.o2":"CO₂","r6.e":"El azufre tiene 12 electrones alrededor en el SF₆."
+}
+};
+/* ===== utilitats comunes (idioma, canvas, colors) ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const TAU=Math.PI*2;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LANG='es';
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'—';
+function t(k,p){
+  let s=I18N[LANG]&&I18N[LANG][k]; if(s===undefined) s=I18N.ca[k]; if(s===undefined) return k;
+  return p?s.replace(/\{(\w+)\}/g,(m,n)=>p[n]!==undefined?p[n]:m):s;
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  $$('[data-i18n]').forEach(e=>{e.textContent=t(e.dataset.i18n);});
+  $$('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.dataset.i18nHtml);});
+  $$('[data-i18n-aria]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.i18nAria));});
+  document.title=t('title');
+  $$('.langsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  document.dispatchEvent(new Event('langchange'));
+}
+function initLang(){
+  $$('.langsw button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.lang!==LANG) location.href=b.dataset.lang==='es'?'./':'../../lewis-trpecv/';
+  }));
+}
+/* colors del tema (llegits del CSS, es refresquen si canvia el mode clar/fosc) */
+let _C=null;
+function C(){
+  if(_C) return _C;
+  const s=getComputedStyle(document.documentElement), g=n=>s.getPropertyValue(n).trim();
+  return _C={bg:g('--bg'),panel:g('--panel'),stage:g('--stage'),ink:g('--ink'),muted:g('--muted'),line:g('--line'),
+    pa:g('--pa'),pb:g('--pb'),ok:g('--ok'),warn:g('--warn'),chip:g('--chip'),
+    dark:matchMedia('(prefers-color-scheme: dark)').matches};
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{_C=null;document.dispatchEvent(new Event('themechange'));});
+/* canvas amb coordenades lògiques W×H i nitidesa en pantalles de molta densitat */
+function makeCanvas(cv,W,H,onResize){
+  cv.style.aspectRatio=W+'/'+H;
+  const o={cv,W,H,ctx:cv.getContext('2d'),s:1};
+  function fit(){
+    const r=cv.getBoundingClientRect(); if(!r.width) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.width*dpr*H/W);
+    o.s=cv.width/W; o.ctx.setTransform(o.s,0,0,o.s,0,0);
+    if(onResize) onResize();
+  }
+  new ResizeObserver(fit).observe(cv); fit();
+  o.pt=ev=>{const r=cv.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};};
+  return o;
+}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* nombres aleatoris amb llavor opcional i gaussians */
+function randn(){let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);}
+/* controls: crea un lliscador amb etiqueta i valor */
+function slider(host,{id,key,min,max,step,val,fmtv,on}){
+  const d=document.createElement('div');d.className='ctl';
+  d.innerHTML='<label for="'+id+'" data-i18n="'+key+'">'+key+'</label><output id="'+id+'-o"></output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+  host.appendChild(d);
+  const inp=d.querySelector('input'),out=d.querySelector('output');
+  const upd=()=>{out.textContent=fmtv?fmtv(+inp.value):inp.value;};
+  inp.addEventListener('input',()=>{upd();on&&on(+inp.value);});
+  upd();
+  return {el:d,inp,out,set(v){inp.value=v;upd();},get:()=>+inp.value,refresh:upd,disable(f){d.classList.toggle('off',f);inp.disabled=f;}};
+}
+
+/* ===== nivell Bàsic/Avançat, test autocorregit i utilitats (només recursos amb test) ===== */
+const QI18N={
+ca:{lvl_basic:"Bàsic",lvl_adv:"Avançat","aria.lvl":"Nivell de la pàgina","aria.quiz":"Test d'autoavaluació",
+quiz_eyebrow:"Autoavaluació",quiz_title:"Posa't a prova",check:"Comprova",reset_quiz:"Torna a començar el test",
+score:"Puntuació",answered:"respostes",correct:"Correcte.",wrong:"No exactament.",expected:"Resposta esperada:",ans_ph:"Escriu un número"},
+es:{lvl_basic:"Básico",lvl_adv:"Avanzado","aria.lvl":"Nivel de la página","aria.quiz":"Test de autoevaluación",
+quiz_eyebrow:"Autoevaluación",quiz_title:"Ponte a prueba",check:"Comprobar",reset_quiz:"Reiniciar el test",
+score:"Puntuación",answered:"respuestas",correct:"Correcto.",wrong:"No exactamente.",expected:"Respuesta esperada:",ans_ph:"Escribe un número"}};
+Object.assign(I18N.ca,QI18N.ca);Object.assign(I18N.es,QI18N.es);
+
+const App={level:'basic',hooks:[],answers:{}};
+try{const s=sessionStorage.getItem('ilde-level');if(s==='basic'||s==='adv')App.level=s;}catch(e){}
+const nf=(x,d=2)=>Number(x).toLocaleString(LANG==='es'?'es-ES':'ca-ES',{maximumFractionDigits:d});
+function fmtN(x){if(x===0)return'0';const a=Math.abs(x);if(a>=1e5||a<1e-2){const e=Math.floor(Math.log10(a));return nf(x/Math.pow(10,e),2)+'·10<sup>'+e+'</sup>';}return nf(x,a<10?2:a<1000?1:0);}
+const tt=(k,...a)=>t(k,Object.assign({},a));
+function fitCanvas(c,w,h){const d=Math.min(window.devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x;}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function L(o){return typeof o==='string'?o:(o[LANG]||o.va||o.ca);}
+const parseNum=s=>Number(String(s).trim().replace(/\s/g,'').replace(',','.'));
+
+let QS=[];
+function renderQuiz(){
+  const box=$('#quiz');if(!box)return;
+  const qs=QS.filter(q=>q.lvl==='all'||q.lvl===App.level);
+  box.innerHTML='';let done=0,ok=0;
+  qs.forEach((q,i)=>{
+    const st=App.answers[q.id];
+    const card=document.createElement('div');card.className='qcard'+(st?(st.ok?' ok':' ko'):'');
+    const h=document.createElement('p');h.className='qtext';h.innerHTML='<b>'+(i+1)+'.</b> '+t(q.id+'.q');card.appendChild(h);
+    if(q.type==='mc'){
+      const o=document.createElement('div');o.className='opts';
+      for(let j=0;j<q.n;j++){
+        const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=t(q.id+'.o'+j);
+        if(st){b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===st.val)b.classList.add('wrong');}
+        b.onclick=()=>{App.answers[q.id]={val:j,ok:j===q.ans};renderQuiz();};
+        o.appendChild(b);
+      }
+      card.appendChild(o);
+    }else{
+      const row=document.createElement('div');row.className='numrow';
+      const inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.placeholder=t('ans_ph');inp.setAttribute('aria-label',t('ans_ph'));
+      const b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent=t('check');
+      if(st){inp.value=st.raw;inp.disabled=true;b.disabled=true;}
+      const go=()=>{const v=parseNum(inp.value);if(!isFinite(v)||inp.value.trim()===''){inp.classList.add('bad');return;}
+        const okk=Math.abs(v-q.num)<=Math.abs(q.num)*(q.tol!==undefined?q.tol:0.03)+1e-12;
+        App.answers[q.id]={val:v,raw:inp.value,ok:okk};renderQuiz();};
+      b.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+      row.append(inp);
+      if(q.u){const u=document.createElement('span');u.className='unit';u.textContent=t(q.id+'.u');row.append(u);}
+      row.append(b);card.appendChild(row);
+    }
+    if(st){
+      const f=document.createElement('p');f.className='fb';
+      const exp=q.type==='num'&&!st.ok?t('expected')+' <b>'+(q.sci?q.num.toExponential(2).replace('e+','·10^'):nf(q.num,Math.abs(q.num)>=100?0:3))+'</b>. ':'';
+      f.innerHTML=(st.ok?'<b>✔ '+t('correct')+'</b> ':'<b>✘ '+t('wrong')+'</b> ')+exp+t(q.id+'.e');
+      card.appendChild(f);done++;if(st.ok)ok++;
+    }
+    box.appendChild(card);
+  });
+  const sc=$('#score');if(sc)sc.innerHTML=t('score')+': <b>'+ok+' / '+qs.length+'</b> ('+done+' '+t('answered')+')';
+}
+function applyLevel(){
+  $$('[data-lvl]').forEach(e=>{e.hidden=!(e.dataset.lvl==='all'||e.dataset.lvl===App.level);});
+  $$('#lvlsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.level===App.level)));
+  renderQuiz();
+  App.hooks.forEach(f=>f());
+}
+function initQuiz(qs){
+  QS=qs;
+  $$('#lvlsw button').forEach(b=>b.addEventListener('click',()=>{App.level=b.dataset.level;try{sessionStorage.setItem('ilde-level',App.level);}catch(e){}applyLevel();}));
+  const r=$('#resetQuiz');if(r)r.addEventListener('click',()=>{App.answers={};renderQuiz();});
+  document.addEventListener('langchange',applyLevel);
+}
+
+/* ===== Raona-ho: motor compartit (missions, sempre/de vegades/mai, qui té raó, decideix) =====
+   Cada animació crida RZ.init({F, M, S, E, D, sim}) amb el seu contingut; el text específic va al seu diccionari I18N.
+   Claus per tarea <id>: .q (enunciat), .more (pregunta final), .h/.e (pista/explicació de S),
+   .ctx .n0 .n1 .s0 .s1 .w0 .w1 .w2 .frame .model (E; w0 és sempre la raó correcta), .l0.. (etiquetes de camps de D). */
+const RZC={
+ca:{rz_eyebrow:"Raona-ho",rz_title:"Pensa abans de tocar",
+rz_intro:"Quatre maneres d'exprimir el simulador: problemes al revés, afirmacions per a desmuntar, errors d'uns altres i decisions de la vida real. El simulador fa de jutge.",
+"aria.rz":"Tipus d'activitat",rz_tM:"🎯 Missions",rz_tS:"Sempre, de vegades o mai?",rz_tE:"Qui té raó?",rz_tD:"Decideix",
+mission:"Missió",to_sim:"Mostra-ho al simulador",rz_bad:"Escriu nombres vàlids als requadres.",rz_pick:"Tria una opció.",
+rz_done:"✔ Missió complida!",rz_cx_ok:"✔ Contraexemple trobat.",rz_dec_ok:"✔ Ben decidit!",
+m_count:"Missions complides: {0} de {1}",
+s_S:"Sempre",s_D:"De vegades",s_M:"Mai",s_ok:"✔ Correcte.",s_wrong:"✘ Torna-ho a pensar. {0}",
+s_cx_ask:"Ara demostra-ho: troba un cas on <b>no</b> es complisca.",s_count:"Afirmacions resoltes: {0} de {1}",
+e_who:"Qui té raó?",e_both:"Tots dos",e_none:"Cap dels dos",e_why:"Per què?",e_ok:"✔ Exacte.",e_ko:"✘ No ho és. Torna a llegir el que diu cadascú.",
+e_ko2:"✘ Aquesta raó no explica l'error. Prova una altra.",e_write:"Ara explica-li-ho a qui s'ha equivocat, amb les teues paraules:",
+e_model_btn:"Compara amb una resposta model",e_model:"Una resposta possible:"},
+es:{rz_eyebrow:"Razónalo",rz_title:"Piensa antes de tocar",
+rz_intro:"Cuatro maneras de exprimir el simulador: problemas al revés, afirmaciones para desmontar, errores ajenos y decisiones de la vida real. El simulador hace de juez.",
+"aria.rz":"Tipo de actividad",rz_tM:"🎯 Misiones",rz_tS:"¿Siempre, a veces o nunca?",rz_tE:"¿Quién tiene razón?",rz_tD:"Decide",
+mission:"Misión",to_sim:"Muéstralo en el simulador",rz_bad:"Escribe números válidos en los recuadros.",rz_pick:"Elige una opción.",
+rz_done:"✔ ¡Misión cumplida!",rz_cx_ok:"✔ Contraejemplo encontrado.",rz_dec_ok:"✔ ¡Bien decidido!",
+m_count:"Misiones cumplidas: {0} de {1}",
+s_S:"Siempre",s_D:"A veces",s_M:"Nunca",s_ok:"✔ Correcto.",s_wrong:"✘ Vuelve a pensarlo. {0}",
+s_cx_ask:"Ahora demuéstralo: encuentra un caso en el que <b>no</b> se cumpla.",s_count:"Afirmaciones resueltas: {0} de {1}",
+e_who:"¿Quién tiene razón?",e_both:"Los dos",e_none:"Ninguno",e_why:"¿Por qué?",e_ok:"✔ Exacto.",e_ko:"✘ No es así. Vuelve a leer lo que dice cada uno.",
+e_ko2:"✘ Esa razón no explica el error. Prueba otra.",e_write:"Ahora explícaselo a quien se ha equivocado, con tus palabras:",
+e_model_btn:"Compara con una respuesta modelo",e_model:"Una respuesta posible:"}};
+Object.assign(I18N.ca,RZC.ca);Object.assign(I18N.es,RZC.es);
+
+const RZ=(()=>{
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const s=String(v==null?'':v).trim();if(!s)return null;const x=parseNum(s);return Number.isFinite(x)?x:null;};
+const Mt=m=>m?tt(m.k,...(typeof m.p==='function'?m.p():(m.p||[]))):'';
+const has=k=>t(k)!==k;
+let cfg={},F={},sh=false;
+const KINDS=['M','S','E','D'];
+function fdef(f){return typeof f==='string'?(F[f]||{l:f}):f;}
+function mkst(task){task.st=Object.assign({v:(task.f||[]).map(()=>''),ok:false,msg:null,pick:null,choice:null,cxOk:false,cxMsg:null,who:null,why:null,txt:'',model:false},{});return task;}
+function fieldsHTML(task){return (task.f||[]).map((f,i)=>{const d=fdef(f);
+  return '<label class="pairin">'+(d.l?t(d.l)+' ':'')+'<input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+esc(task.st.v[i])+'">'+(d.u?'<span>'+d.u+'</span>':'')+'</label>';}).join(' ');}
+function bind(el,task,go){$$('input[data-i]',el).forEach(i=>{i.oninput=()=>{task.st.v[+i.dataset.i]=i.value;};i.onkeydown=e=>{if(e.key==='Enter'&&go)go();};});}
+function vals(task){const v=task.st.v.map(num);return v.some(x=>x===null)?null:v;}
+function simBtn(task){return (task.sim!==null&&(task.sim||cfg.sim))?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'';}
+function goSim(task,v){const f=task.sim||cfg.sim;if(f)f(v,task);}
+function show(el){el.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});}
+
+function renderM(){
+  const box=$('#rzM'),L=cfg.M||[];if(!box)return;const done=L.filter(m=>m.st.ok).length;
+  box.innerHTML='<p class="score">'+tt('m_count',done,L.length)+'</p>'+L.map((m,i)=>
+    '<div class="task'+(m.st.ok?' done':'')+'" data-id="'+m.id+'"><p class="q"><b>'+t('mission')+' '+(i+1)+'.</b> '+t(m.id+'.q')+'</p>'+
+    '<div class="row">'+fieldsHTML(m)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(m)+'</div>'+
+    '<p class="msg '+(m.st.msg?(m.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(m.st.msg)+'</p>'+
+    (m.st.ok&&has(m.id+'.more')?'<p class="more">'+t(m.id+'.more')+'</p>':'')+'</div>').join('');
+  L.forEach(m=>{const el=$('.task[data-id="'+m.id+'"]',box);
+    const go=()=>{const v=vals(m);if(!v){m.st.msg={k:'rz_bad'};m.st.ok=false;renderM();return;}
+      const f=m.chk(v,m.st.v);m.st.ok=!f;m.st.msg=f||(m.ok?m.ok(v,m.st.v):{k:'rz_done'});renderM();};
+    bind(el,m,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=vals(m);if(v)goSim(m,v);else{m.st.msg={k:'rz_bad'};renderM();}};});
+}
+
+function renderS(){
+  const box=$('#rzS'),L=cfg.S||[];if(!box)return;
+  const fin=s=>s.st.ok&&(s.ans!=='D'||s.st.cxOk),done=L.filter(fin).length;
+  box.innerHTML='<p class="score">'+tt('s_count',done,L.length)+'</p>'+L.map(s=>{
+    const st=s.st;
+    let h='<div class="task'+(fin(s)?' done':'')+'" data-id="'+s.id+'"><p class="q">'+t(s.id+'.q')+'</p><div class="sdm">'+
+      ['S','D','M'].map(c=>'<button class="opt" type="button" data-c="'+c+'" aria-pressed="'+(st.choice===c)+'"'+(st.ok?' disabled':'')+'>'+t('s_'+c)+'</button>').join('')+'</div>';
+    if(typeof s.sim==='function')h+='<div class="row"><button class="btn" type="button" data-act="ssim">'+t('to_sim')+'</button></div>';
+    if(st.choice&&!st.ok)h+='<p class="msg bad">'+tt('s_wrong',t(s.id+'.h'))+'</p>';
+    if(st.ok){h+='<p class="msg good">'+t('s_ok')+'</p>';
+      if(s.ans==='D'&&!st.cxOk){h+='<p>'+t('s_cx_ask')+'</p><div class="row">'+fieldsHTML(s)+'<button class="btn primary" type="button" data-act="cx">'+t('check')+'</button></div>';
+        if(st.cxMsg)h+='<p class="msg bad">'+Mt(st.cxMsg)+'</p>';}
+      if(st.cxOk)h+='<p class="msg good">'+Mt(st.cxMsg)+'</p>';
+      if(fin(s))h+='<p class="idea">'+t(s.id+'.e')+'</p>';}
+    return h+'</div>';}).join('');
+  L.forEach(s=>{const el=$('.task[data-id="'+s.id+'"]',box);
+    $$('.sdm .opt',el).forEach(b=>b.onclick=()=>{s.st.choice=b.dataset.c;s.st.ok=b.dataset.c===s.ans;renderS();});
+    const ss=$('[data-act=ssim]',el);if(ss)ss.onclick=()=>s.sim([],s);
+    const cb=$('[data-act=cx]',el);if(cb){
+      const go=()=>{const v=vals(s);if(!v){s.st.cxMsg={k:'rz_bad'};renderS();return;}
+        const f=s.cx(v,s.st.v);s.st.cxOk=!f;s.st.cxMsg=f||(s.cxok?s.cxok(v,s.st.v):{k:'rz_cx_ok'});renderS();if(!f){const g=s.cxsim===undefined?cfg.sim:s.cxsim;if(g)g(v,s);}};
+      bind(el,s,go);cb.onclick=go;}
+  });
+}
+
+function renderE(){
+  const box=$('#rzE'),L=cfg.E||[];if(!box)return;
+  box.innerHTML=L.map(e=>{const st=e.st,whoOk=st.who===e.who,whyOk=whoOk&&st.why===0;
+    const names=[t(e.id+'.n0'),t(e.id+'.n1'),t('e_both'),t('e_none')];
+    let h='<div class="task'+(whyOk?' done':'')+'" data-id="'+e.id+'"><p class="q">'+t(e.id+'.ctx')+'</p>'+
+      '<div class="who"><div class="bubble"><b>'+names[0]+'</b>'+t(e.id+'.s0')+'</div><div class="bubble"><b>'+names[1]+'</b>'+t(e.id+'.s1')+'</div></div>'+
+      '<p class="q"><b>1.</b> '+t('e_who')+'</p><div class="whobtn">'+names.map((n,i)=>'<button class="opt" type="button" data-who="'+i+'" aria-pressed="'+(st.who===i)+'"'+(whoOk?' disabled':'')+'>'+n+'</button>').join('')+'</div>';
+    if(st.who!==null)h+='<p class="msg '+(whoOk?'good':'bad')+'">'+t(whoOk?'e_ok':'e_ko')+'</p>';
+    if(whoOk){h+='<p class="q"><b>2.</b> '+t('e_why')+'</p><div class="whyopts">'+e.order.map(i=>'<button class="opt" type="button" data-why="'+i+'" aria-pressed="'+(st.why===i)+'"'+(whyOk?' disabled':'')+'>'+t(e.id+'.w'+i)+'</button>').join('')+'</div>';
+      if(st.why!==null)h+='<p class="msg '+(whyOk?'good':'bad')+'">'+t(whyOk?'e_ok':'e_ko2')+'</p>';}
+    if(whyOk){h+='<p class="q"><b>3.</b> '+t('e_write')+'</p><textarea placeholder="'+esc(t(e.id+'.frame'))+'" aria-label="'+esc(t('e_write'))+'">'+esc(st.txt)+'</textarea>'+
+      '<div class="row"><button class="btn" type="button" data-act="model">'+t('e_model_btn')+'</button>'+((e.sim||cfg.sim)&&e.sim!==null?'<button class="btn" type="button" data-act="sim">'+t('to_sim')+'</button>':'')+'</div>';
+      if(st.model)h+='<div class="model"><b>'+t('e_model')+'</b> '+t(e.id+'.model')+'</div>';}
+    return h+'</div>';}).join('');
+  L.forEach(e=>{const el=$('.task[data-id="'+e.id+'"]',box);
+    $$('[data-who]',el).forEach(b=>b.onclick=()=>{e.st.who=+b.dataset.who;e.st.why=null;renderE();});
+    $$('[data-why]',el).forEach(b=>b.onclick=()=>{e.st.why=+b.dataset.why;renderE();});
+    const ta=$('textarea',el);if(ta)ta.oninput=()=>{e.st.txt=ta.value;};
+    const mb=$('[data-act=model]',el);if(mb)mb.onclick=()=>{e.st.model=true;renderE();};
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>goSim(e,e.args||[]);});
+}
+
+function renderD(){
+  const box=$('#rzD'),L=cfg.D||[];if(!box)return;
+  box.innerHTML=L.map(d=>{
+    let h='<div class="task'+(d.st.ok?' done':'')+'" data-id="'+d.id+'"><p class="q">'+t(d.id+'.q')+'</p><div class="row">';
+    if(d.chips)h+='<span class="pairin">'+t(d.id+'.lc')+'</span><div class="chips">'+d.chips.vals.map(x=>'<button class="chip" type="button" data-pick="'+x+'" aria-pressed="'+(d.st.pick===x)+'">'+(d.chips.fmt?d.chips.fmt(x):String(x).replace('.',','))+(d.chips.u?' '+t(d.chips.u):'')+'</button>').join('')+'</div>';
+    h+=fieldsHTML(d)+'<button class="btn primary" type="button" data-act="chk">'+t('check')+'</button>'+simBtn(d)+'</div>';
+    h+='<p class="msg '+(d.st.msg?(d.st.ok?'good':'bad'):'')+'" aria-live="polite">'+Mt(d.st.msg)+'</p>';
+    if(d.st.ok&&has(d.id+'.more'))h+='<p class="more">'+t(d.id+'.more')+'</p>';
+    return h+'</div>';}).join('');
+  L.forEach(d=>{const el=$('.task[data-id="'+d.id+'"]',box);
+    $$('[data-pick]',el).forEach(b=>b.onclick=()=>{d.st.pick=+b.dataset.pick;renderD();});
+    const args=()=>{const v=vals(d);if(!v)return null;return d.chips?[d.st.pick].concat(v):v;};
+    const go=()=>{if(d.chips&&d.st.pick===null){d.st.msg={k:'rz_pick'};d.st.ok=false;renderD();return;}
+      const v=args();if(!v){d.st.msg={k:'rz_bad'};d.st.ok=false;renderD();return;}
+      const f=d.chk(v,d.st.v);d.st.ok=!f;d.st.msg=f||(d.ok?d.ok(v,d.st.v):{k:'rz_dec_ok'});renderD();};
+    bind(el,d,go);$('[data-act=chk]',el).onclick=go;
+    const sb=$('[data-act=sim]',el);if(sb)sb.onclick=()=>{const v=args();goSim(d,v||[]);};});
+}
+function render(){renderM();renderS();renderE();renderD();}
+function init(c){
+  cfg=c;F=c.F||{};
+  KINDS.forEach(k=>(cfg[k]||[]).forEach(mkst));
+  (cfg.E||[]).forEach(e=>{e.order=[0,1,2].sort(()=>Math.random()-.5);});
+  const first=KINDS.find(k=>(cfg[k]||[]).length)||'M';let tab=first;
+  $$('#rztabs button').forEach(b=>{const k=b.dataset.t;if(!(cfg[k]||[]).length){b.hidden=true;return;}
+    b.setAttribute('aria-pressed',String(k===tab));
+    b.onclick=()=>{tab=k;$$('#rztabs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});};});
+  KINDS.forEach(q=>{const p=$('#rz'+q);if(p)p.hidden=q!==tab;});
+  App.hooks.push(render);
+}
+return {init,show,render};
+})();
+
+/* ===== passos amb predicció: cada pas té text, pregunta de predicció i pregunta per a pensar ===== */
+const SI18N={
+ca:{st_prev:"← Anterior",st_next:"Següent →",st_restart:"Torna a l'inici",st_step:"Pas {a} de {b}",st_predict:"Predix abans de veure",st_think:"Pensa-hi",
+st_hint:"Mostra una pista",st_hide:"Amaga la pista",st_ok:"Correcte!",st_ko:"No exactament.","aria.steps":"Passos de l'animació","aria.stage":"Dibuix de l'animació",
+sl_cells:"Cèl·lules",sl_chrom:"Cromosomes per cèl·lula",sl_chromat:"Cromàtides per cromosoma",sl_dna:"ADN per cèl·lula",sl_chrompol:"Cromosomes per pol",sl_dnatot:"ADN total"},
+es:{st_prev:"← Anterior",st_next:"Siguiente →",st_restart:"Volver al inicio",st_step:"Paso {a} de {b}",st_predict:"Predice antes de ver",st_think:"Piénsalo",
+st_hint:"Ver una pista",st_hide:"Ocultar la pista",st_ok:"¡Correcto!",st_ko:"No exactamente.","aria.steps":"Pasos de la animación","aria.stage":"Dibujo de la animación",
+sl_cells:"Células",sl_chrom:"Cromosomas por célula",sl_chromat:"Cromátidas por cromosoma",sl_dna:"ADN por célula",sl_chrompol:"Cromosomas por polo",sl_dnatot:"ADN total"}};
+Object.assign(I18N.ca,SI18N.ca);Object.assign(I18N.es,SI18N.es);
+const SE={i:0,steps:[],ans:{},hint:{},cb:null};
+function stepsInit(steps,cb){
+  SE.steps=steps;SE.cb=cb;
+  const sp=$('#stepper');
+  steps.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.textContent=k+1;b.onclick=()=>stepGo(k);sp.appendChild(b);});
+  $('#prev').onclick=()=>stepGo(SE.i-1);
+  $('#next').onclick=()=>stepGo(SE.i+1);
+  $('#restart').onclick=()=>{SE.ans={};SE.hint={};stepGo(0);};
+  document.addEventListener('langchange',stepRender);
+  stepGo(0);
+}
+function stepGo(i){
+  i=Math.max(0,Math.min(SE.steps.length-1,i));
+  const prev=SE.i;SE.i=i;stepRender();
+  if(SE.cb)SE.cb(i,prev);
+}
+function stepRender(){
+  const s=SE.steps[SE.i],id=s.id;
+  $$('#stepper button').forEach((b,k)=>{
+    if(k===SE.i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+    b.className=(SE.ans[SE.steps[k].id]!==undefined&&k!==SE.i)?'done':'';
+  });
+  $('#stepno').textContent=t('st_step',{a:SE.i+1,b:SE.steps.length});
+  const T=$('#stitle');T.dataset.i18n=id+'.title';T.textContent=t(id+'.title');
+  const X=$('#stext');X.dataset.i18nHtml=id+'.text';X.innerHTML=t(id+'.text');
+  const st=$('#sstats');st.innerHTML='';
+  (s.stats||[]).forEach((p,j)=>{
+    const d=document.createElement('div');d.className='stat';
+    d.innerHTML='<span class="k">'+t(p[0])+'</span><span class="v">'+(I18N.ca[id+'.sv'+j]!==undefined?t(id+'.sv'+j):p[1])+'</span>';
+    st.appendChild(d);
+  });
+  st.hidden=!(s.stats&&s.stats.length);
+  const ask=$('#sask');ask.innerHTML='';ask.hidden=!s.ask;
+  if(s.ask){
+    const a=SE.ans[id],c=document.createElement('div');c.className='pred';
+    c.innerHTML='<span class="eb">'+t('st_predict')+'</span><p class="qtext">'+t(id+'.q')+'</p>';
+    const o=document.createElement('div');o.className='opts';
+    for(let j=0;j<s.ask.n;j++){
+      const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=t(id+'.o'+j);
+      if(a!==undefined){b.disabled=true;if(j===s.ask.ok)b.classList.add('right');else if(j===a)b.classList.add('wrong');}
+      b.onclick=()=>{SE.ans[id]=j;stepRender();};
+      o.appendChild(b);
+    }
+    c.appendChild(o);
+    if(a!==undefined){const f=document.createElement('p');f.className='fb';f.innerHTML='<b>'+(a===s.ask.ok?t('st_ok'):t('st_ko'))+'</b> '+t(id+'.why');c.appendChild(f);}
+    ask.appendChild(c);
+  }
+  const th=$('#sthink');th.innerHTML='';th.hidden=!s.think;
+  if(s.think){
+    const c=document.createElement('div');c.className='think';
+    c.innerHTML='<span class="eb">'+t('st_think')+'</span><p class="qtext">'+t(id+'.tq')+'</p>';
+    const open=!!SE.hint[id];
+    const b=document.createElement('button');b.type='button';b.className='linkb';b.textContent=open?t('st_hide'):t('st_hint');
+    b.onclick=()=>{SE.hint[id]=!SE.hint[id];stepRender();};
+    c.appendChild(b);
+    if(open){const f=document.createElement('p');f.className='fb';f.innerHTML=t(id+'.th');c.appendChild(f);}
+    th.appendChild(c);
+  }
+  $('#prev').disabled=(SE.i===0);$('#next').disabled=(SE.i===SE.steps.length-1);
+}
+
+/* ===== ajudes compartides de química (enllac, lewis): elements, esferes, electrons i projecció 3D ===== */
+const Q=(()=>{
+/* v: electrons de valència · en: electronegativitat (Pauling) · c: color · m: metall */
+const EL={
+H:{v:1,en:2.20,c:'#dfe6f0'},Li:{v:1,en:.98,c:'#b98be0',m:1},Be:{v:2,en:1.57,c:'#9c8fd0',m:1},B:{v:3,en:2.04,c:'#e8a39a'},C:{v:4,en:2.55,c:'#5b6475'},
+N:{v:5,en:3.04,c:'#4a73e0'},O:{v:6,en:3.44,c:'#dd4b45'},F:{v:7,en:3.98,c:'#9fc93c'},Na:{v:1,en:.93,c:'#a678d6',m:1},Mg:{v:2,en:1.31,c:'#6fae4e',m:1},
+Al:{v:3,en:1.61,c:'#9aa7ba',m:1},Si:{v:4,en:1.90,c:'#c9a66b'},P:{v:5,en:2.19,c:'#ee8a36'},S:{v:6,en:2.58,c:'#e3c02f'},Cl:{v:7,en:3.16,c:'#3fae4f'},
+K:{v:1,en:.82,c:'#8f5fc4',m:1},Ca:{v:2,en:1.00,c:'#c08a4a',m:1},Fe:{v:2,en:1.83,c:'#c9703a',m:1},Cu:{v:1,en:1.90,c:'#c77b3f',m:1},Zn:{v:2,en:1.65,c:'#8892ad',m:1},
+Br:{v:7,en:2.96,c:'#a8452f'},Ag:{v:1,en:1.93,c:'#b4bcc8',m:1},I:{v:7,en:2.66,c:'#8a4bb0'},Xe:{v:8,en:2.60,c:'#4c9db3'},Cs:{v:1,en:.79,c:'#7a49b8',m:1}};
+const o={EL,fz:1,c:null};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,w,k)=>{const a=rgb(h);return 'rgb('+a.map(x=>Math.round(x+(w-x)*k)).join(',')+')';};
+const lum=h=>{const a=rgb(h);return (.299*a[0]+.587*a[1]+.114*a[2])/255;};
+o.rgb=rgb;
+o.col=e=>(EL[e]||{c:'#8892ad'}).c;
+o.txt=(s,x,y,p)=>{p=p||{};const c=o.c,col=C();c.save();c.globalAlpha*=p.a===undefined?1:p.a;
+  c.font=(p.b===0?'500 ':p.b?'700 ':'600 ')+((p.sz||13)*(p.fix?1:o.fz))+'px '+(p.ff||'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif');
+  c.textAlign=p.al||'center';c.textBaseline='middle';
+  if(!p.nohalo){c.lineWidth=4;c.lineJoin='round';c.strokeStyle=col.stage;c.strokeText(s,x,y);}
+  c.fillStyle=p.c||col.ink;c.fillText(s,x,y);c.restore();};
+/* esfera amb llum i símbol */
+o.ball=(x,y,R,hex,lab,p)=>{p=p||{};const c=o.c;c.save();c.globalAlpha*=p.a===undefined?1:p.a;
+  const g=c.createRadialGradient(x-R*.35,y-R*.4,R*.1,x,y,R);g.addColorStop(0,mix(hex,255,.55));g.addColorStop(.55,hex);g.addColorStop(1,mix(hex,0,.38));
+  c.beginPath();c.arc(x,y,R,0,TAU);c.fillStyle=g;c.fill();c.lineWidth=1;c.strokeStyle=mix(hex,0,.5);c.stroke();
+  if(lab){c.font='700 '+(p.sz||Math.max(10,R*.8))+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillStyle=lum(hex)>.62?'#141b2b':'#fff';c.fillText(lab,x,y+.5);}
+  c.restore();};
+/* electró */
+o.el=(x,y,col,r,a)=>{const c=o.c;c.save();c.globalAlpha*=a===undefined?1:a;c.beginPath();c.arc(x,y,r||4.5,0,TAU);c.fillStyle=col;c.fill();c.lineWidth=1.2;c.strokeStyle=C().stage;c.stroke();c.restore();};
+o.line=(x1,y1,x2,y2,col,w,dash,a)=>{const c=o.c;c.save();c.globalAlpha*=a===undefined?1:a;c.strokeStyle=col;c.lineWidth=w||1.5;c.lineCap='round';c.setLineDash(dash||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();};
+o.arrow=(x1,y1,x2,y2,col,w,a)=>{const c=o.c,d=Math.hypot(x2-x1,y2-y1);if(d<3)return;const ux=(x2-x1)/d,uy=(y2-y1)/d,h=Math.min(4+(w||2)*2.6,d*.6);
+  o.line(x1,y1,x2-ux*h*.8,y2-uy*h*.8,col,w||2,[],a);c.save();c.globalAlpha*=a===undefined?1:a;c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);
+  c.lineTo(x2-ux*h-uy*h*.5,y2-uy*h+ux*h*.5);c.lineTo(x2-ux*h+uy*h*.5,y2-uy*h-ux*h*.5);c.closePath();c.fill();c.restore();};
+/* projecció: z cap amunt, gir (yaw) i inclinació (pitch); torna [x,y,profunditat,escala] amb una mica de perspectiva */
+o.proj=(yaw,pitch,cx,cy,sc,persp)=>{const a=Math.cos(yaw),b=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),k=persp===undefined?.07:persp;
+  return p=>{const x=p[0]*a-p[1]*b,y=p[0]*b+p[1]*a,u=p[2]*cp+y*sp,w=y*cp-p[2]*sp,s=1/(1+k*w);return [cx+x*sc*s,cy-u*sc*s,w,s];};};
+/* núvol electrònic: densitat |cA·1sA + cB·1sB|² en una quadrícula, pintada amb transparència */
+const off=document.createElement('canvas');
+o.cloud=(x0,y0,w,h,st,A,B,cA,cB,a0,S,hex,k)=>{const nx=Math.ceil(w/st),ny=Math.ceil(h/st);if(off.width!==nx||off.height!==ny){off.width=nx;off.height=ny;}
+  const g=off.getContext('2d'),im=g.createImageData(nx,ny),q=rgb(hex),n=1/(1+2*cA*cB*S);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=x0+(i+.5)*st,y=y0+(j+.5)*st,f=cA*Math.exp(-Math.hypot(x-A[0],y-A[1])/a0)+cB*Math.exp(-Math.hypot(x-B[0],y-B[1])/a0),
+    d=Math.max(0,1-Math.exp(-k*2*f*f*n)-.12)/.88,t4=4*(j*nx+i);im.data[t4]=q[0];im.data[t4+1]=q[1];im.data[t4+2]=q[2];im.data[t4+3]=Math.round(235*d);}
+  g.putImageData(im,0,0);o.c.save();o.c.imageSmoothingEnabled=true;o.c.drawImage(off,x0,y0,nx*st,ny*st);o.c.restore();};
+return o;
+})();
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+const hexOf=s=>{s=s.trim();if(/^#[0-9a-f]{6}$/i.test(s))return s;if(/^#[0-9a-f]{3}$/i.test(s))return '#'+[1,2,3].map(i=>s[i]+s[i]).join('');return '#2350c8';};
+/* text que depén del cas triat: omple una clau I18N en els dos idiomes a partir d'una plantilla */
+function dyn(key,tpl,p){['ca','es'].forEach(l=>{const q=typeof p==='function'?p(l):(p||{});I18N[l][key]=(I18N[l][tpl]!==undefined?I18N[l][tpl]:I18N.ca[tpl]).replace(/\{(\w+)\}/g,(m,n)=>q[n]!==undefined?q[n]:m);});}
+
+/* ===== Estructures de Lewis i TRPECV ===== */
+const cv=$('#cv'),W=588,H=420,PI=Math.PI,EL=Q.EL,RAD=PI/180;
+/* c: central · t: àtoms units · q: càrrega · o: ordres d'enllaç · E: parells solitaris del central · def: excepció per defecte
+   res: formes ressonants · a: angle real (graus) · s: text de l'angle · arc: parelles d'àtoms amb l'angle a mostrar · mu: moment dipolar (D) */
+const MOL={
+h2o:{f:'H₂O',c:'O',t:['H','H'],o:[1,1],E:2,a:104.5,s:'104,5°',arc:[[0,1,'104,5°']],mu:1.85},
+nh3:{f:'NH₃',c:'N',t:['H','H','H'],o:[1,1,1],E:1,a:107,s:'107°',arc:[[0,1,'107°']],mu:1.47},
+ch4:{f:'CH₄',c:'C',t:['H','H','H','H'],o:[1,1,1,1],E:0,a:109.47,s:'109,5°',arc:[[0,1,'109,5°']]},
+ch3cl:{f:'CH₃Cl',c:'C',t:['Cl','H','H','H'],o:[1,1,1,1],E:0,a:110.5,s:'H–C–H ≈ 110,5°',arc:[[1,2,'110,5°']],mu:1.89},
+ccl4:{f:'CCl₄',c:'C',t:['Cl','Cl','Cl','Cl'],o:[1,1,1,1],E:0,a:109.47,s:'109,5°',arc:[[0,1,'109,5°']]},
+pcl3:{f:'PCl₃',c:'P',t:['Cl','Cl','Cl'],o:[1,1,1],E:1,a:100.3,s:'100,3°',arc:[[0,1,'100,3°']]},
+co2:{f:'CO₂',c:'C',t:['O','O'],o:[2,2],E:0,a:180,s:'180°',arc:[[0,1,'180°']]},
+hcn:{f:'HCN',c:'C',t:['H','N'],o:[1,3],E:0,a:180,s:'180°',arc:[[0,1,'180°']],mu:2.98},
+ch2o:{f:'CH₂O',c:'C',t:['O','H','H'],o:[2,1,1],E:0,a:116.5,s:'H–C–H ≈ 116,5°',arc:[[1,2,'116,5°']],mu:2.33},
+so2:{f:'SO₂',c:'S',t:['O','O'],o:[2,1],E:1,a:119,s:'≈ 119°',arc:[[0,1,'119°']],res:2,mu:1.63},
+nh4:{f:'NH₄⁺',c:'N',t:['H','H','H','H'],q:1,o:[1,1,1,1],E:0,a:109.47,s:'109,5°',arc:[[0,1,'109,5°']]},
+co3:{f:'CO₃²⁻',c:'C',t:['O','O','O'],q:-2,o:[2,1,1],E:0,a:120,s:'120°',arc:[[0,1,'120°']],res:3},
+no3:{f:'NO₃⁻',c:'N',t:['O','O','O'],q:-1,o:[2,1,1],E:0,a:120,s:'120°',arc:[[0,1,'120°']],res:3},
+becl2:{f:'BeCl₂',c:'Be',t:['Cl','Cl'],o:[1,1],E:0,def:1,a:180,s:'180°',arc:[[0,1,'180°']]},
+bf3:{f:'BF₃',c:'B',t:['F','F','F'],o:[1,1,1],E:0,def:1,a:120,s:'120°',arc:[[0,1,'120°']]},
+pcl5:{f:'PCl₅',c:'P',t:['Cl','Cl','Cl','Cl','Cl'],o:[1,1,1,1,1],E:0,s:'90° / 120°',arc:[[0,2,'90°'],[2,3,'120°']]},
+sf4:{f:'SF₄',c:'S',t:['F','F','F','F'],o:[1,1,1,1],E:1,s:'≈ 102° / 173°',arc:[[2,3,'102°']],mu:.63},
+clf3:{f:'ClF₃',c:'Cl',t:['F','F','F'],o:[1,1,1],E:2,s:'≈ 87,5°',arc:[[0,2,'87,5°']],mu:.6},
+xef2:{f:'XeF₂',c:'Xe',t:['F','F'],o:[1,1],E:3,s:'180°',arc:[[0,1,'180°']]},
+sf6:{f:'SF₆',c:'S',t:['F','F','F','F','F','F'],o:[1,1,1,1,1,1],E:0,s:'90°',arc:[[0,2,'90°']]},
+brf5:{f:'BrF₅',c:'Br',t:['F','F','F','F','F'],o:[1,1,1,1,1],E:1,s:'≈ 85°',arc:[[0,1,'85°']],mu:1.51},
+xef4:{f:'XeF₄',c:'Xe',t:['F','F','F','F'],o:[1,1,1,1],E:2,s:'90°',arc:[[0,1,'90°']]}
+};
+const GROUPS=[['gr_oct',['h2o','nh3','ch4','ch3cl','ccl4','pcl3']],['gr_mul',['co2','hcn','ch2o','so2','nh4','co3','no3']],['gr_exc',['becl2','bf3','pcl5','sf4','clf3','xef2','sf6','brf5','xef4']]];
+const GM={'2,0':'g_lin','3,0':'g_tri','2,1':'g_ang','4,0':'g_tet','3,1':'g_pir','2,2':'g_ang','5,0':'g_btr','4,1':'g_bal','3,2':'g_te','2,3':'g_lin','6,0':'g_oct','5,1':'g_pq','4,2':'g_qp'};
+const GE={2:'g_lin',3:'g_tri',4:'g_tet',5:'g_btr',6:'g_oct'};
+const lpT=(e,o)=>e==='H'?0:4-o;
+Object.keys(MOL).forEach(k=>{const m=MOL[k];m.id=k;m.q=m.q||0;m.n=m.t.length;m.V=EL[m.c].v+m.t.reduce((s,e)=>s+EL[e].v,0)-m.q;m.d=m.n+m.E;});
+const cfC=(m,o,E)=>EL[m.c].v-2*(E===undefined?m.E:E)-(o||m.o).reduce((a,b)=>a+b,0);
+const cfT=(e,o)=>EL[e].v-2*lpT(e,o)-o;
+const STEPDEF={
+ lew:[{id:'l0',ask:{n:3,ok:0}},{id:'l1',think:true},{id:'l2'},{id:'l3',ask:{n:3,ok:0}},{id:'l4',think:true},{id:'l5',think:true}],
+ v3:[{id:'v0',ask:{n:3,ok:0}},{id:'v1',ask:{n:3,ok:0}},{id:'v2',ask:{n:2,ok:0}},{id:'v3',think:true}]
+};
+const ST={tab:'lew',mol:'h2o',o:null,yaw:.6,pitch:.3,B:null,T:null};
+let P=0,Pt=0,K=null,T=0,drag=null,COL={},HIT=[],PAIRS=null,okTry=false;
+const M=()=>MOL[ST.mol];
+const sign=x=>x===0?'0':(x>0?'+':'−')+Math.abs(x);
+/* ---- disposició plana per al Lewis (graus en pantalla: 0 = dreta, 90 = avall) ---- */
+function flat(n,E){
+  const A={2:[180,0],3:E===0?[-90,30,150]:[180,0,90],4:E===1?[200,-20,125,55]:E===2?[205,-25,25,155]:[-90,0,90,180],5:E===1?[90,20,160,-28,208]:[-90,-18,54,126,198],6:[-90,-30,30,90,150,210]}[n];
+  const L={'2,1':[-90],'2,2':[-90,90],'2,3':[-90,50,130],'3,1':[-90],'3,2':[-122,-58],'4,1':[-90],'4,2':[-90,90],'5,1':[-90]}[n+','+E]||[];
+  return {A,L};
+}
+const CX=W/2,CY=H/2-26;
+/* parells d'electrons amb una posició per a cada pas (1 esquelet, 2 octets de fora, 3 central, 4 múltiples) */
+function buildPairs(){
+  const m=M(),F=flat(m.n,m.E),o=ST.o||m.o,R=m.n>4?112:118,at=F.A.map(a=>[CX+R*Math.cos(a*RAD),CY+R*Math.sin(a*RAD)]),L=[];
+  const bp=(i,k,od)=>{const a=F.A[i]*RAD,off=(k-(od-1)/2)*13,r=R*.5;return {x:CX+r*Math.cos(a)-off*Math.sin(a),y:CY+r*Math.sin(a)+off*Math.cos(a),a,b:1};};
+  const lp=(i,k,od)=>{const a0=F.A[i],A=od===1?[0,-90,90]:od===2?[-52,52]:[0],a=(a0+A[k])*RAD,r=31;return {x:at[i][0]+r*Math.cos(a),y:at[i][1]+r*Math.sin(a),a:a+PI/2};};
+  const bond=[],out=[],cen=[];
+  for(let i=0;i<m.n;i++)bond.push({p1:bp(i,0,1),p4:bp(i,0,o[i]),i});
+  for(let i=0;i<m.n;i++)if(m.t[i]!=='H'){const mv=o[i]-1;for(let k=0;k<3;k++){/* els mv últims parells passen a l'enllaç */const isMv=k>=3-mv;out.push({p1:null,p2:lp(i,k,1),p4:isMv?bp(i,k-(3-mv)+1,o[i]):lp(i,k,o[i]),i});}}
+  for(let k=0;k<m.E;k++){const a=F.L[k]*RAD;cen.push({p1:null,p2:null,p3:{x:CX+33*Math.cos(a),y:CY+33*Math.sin(a),a:a+PI/2}});}
+  const pool=out.concat(cen),np=pool.length,px=i=>({x:CX+(i-(np-1)/2)*Math.min(30,470/Math.max(np,1)),y:H-26,a:0});
+  pool.forEach((p,i)=>{p.p1=px(i);if(!p.p2)p.p2=px(i);if(!p.p3)p.p3=p.p2;if(!p.p4)p.p4=p.p3;});
+  bond.forEach(p=>{p.p2=p.p3=p.p1;});
+  /* electrons de partida: al voltant de cada àtom separat */
+  const R0=1.42,far=F.A.map(a=>{const r=Math.min(R*R0,Math.sin(a*RAD)<-.6?(CY-26)/-Math.sin(a*RAD):Math.sin(a*RAD)>.6?(H-54-CY)/Math.sin(a*RAD):999);return [CX+r*Math.cos(a*RAD),CY+14+r*Math.sin(a*RAD)];}),src=[];
+  const ring=(x,y,v,w)=>{for(let j=0;j<v;j++){const s=v<=4?j*PI/2:Math.floor(j/2)*PI/2+(j%2?.24:-.24)+(Math.floor(j/2)*2+1===v?.24:0);src.push({x:x+29*Math.cos(s-PI/2),y:y+29*Math.sin(s-PI/2),w});}};
+  ring(CX,CY+14,EL[m.c].v,'c');m.t.forEach((e,i)=>ring(far[i][0],far[i][1],EL[e].v,i));
+  for(let j=0;j<-m.q;j++)src.push({x:54+j*20,y:40,w:'q'});
+  /* repartiment: a cada enllaç, un electró de cada àtom; la resta, en ordre */
+  const take=f=>{const i=src.findIndex(f);return i<0?null:src.splice(i,1)[0];},any=()=>src.shift();
+  const gone=m.q>0?take(s=>s.w==='c'):null;
+  const all=bond.concat(pool);
+  bond.forEach(p=>{p.s=[take(s=>s.w===p.i)||null,null];});bond.forEach(p=>{p.s[1]=take(s=>s.w==='c')||null;});
+  out.forEach(p=>{p.s=[take(s=>s.w===p.i),take(s=>s.w===p.i)];});cen.forEach(p=>{p.s=[take(s=>s.w==='c'),take(s=>s.w==='c')];});
+  all.forEach(p=>{for(let k=0;k<2;k++)if(!p.s[k])p.s[k]=any();});
+  PAIRS={bond,out,cen,all,at,far,o,gone,left:src.length};
+}
+const cEl=w=>w==='c'?COL.b:w==='q'?COL.q:COL.a;
+function bracket(x0,y0,x1,y1,q,a){const c=K.ctx,col=C();c.save();c.globalAlpha*=a;c.strokeStyle=col.ink;c.lineWidth=2.4;[[x0,1],[x1,-1]].forEach(([x,s])=>{c.beginPath();c.moveTo(x+s*12,y0);c.lineTo(x,y0);c.lineTo(x,y1);c.lineTo(x+s*12,y1);c.stroke();});
+  Q.txt((Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'−'),x1+8,y0+2,{al:'left',b:1,sz:19});c.restore();}
+function fcTag(x,y,v,a){if(!v)return;const c=K.ctx,col=C(),k=v>0?col.pb:col.pa;c.save();c.globalAlpha*=a;c.beginPath();c.arc(x,y,12,0,TAU);c.fillStyle=col.stage;c.fill();c.strokeStyle=k;c.lineWidth=2;c.stroke();Q.txt(sign(v),x,y+.5,{c:k,b:1,sz:13,fix:1,nohalo:1});c.restore();}
+function drawLewis(){
+  const c=K.ctx,col=C(),m=M(),G=PAIRS,k1=ease(P),F=flat(m.n,m.E);
+  const apos=G.at.map((p,i)=>[lerp(G.far[i][0],p[0],k1),lerp(G.far[i][1],p[1],k1)]),cy=lerp(CY+14,CY,k1);
+  /* enllaços */
+  const l4=ease(P-3),l1=ease((P-.6)/.4);
+  m.t.forEach((e,i)=>{const a=F.A[i]*RAD,L=Math.hypot(apos[i][0]-CX,apos[i][1]-cy),o=G.o[i],ln=(off,al)=>Q.line(CX+25*Math.cos(a)-off*Math.sin(a),cy+25*Math.sin(a)+off*Math.cos(a),CX+(L-23)*Math.cos(a)-off*Math.sin(a),cy+(L-23)*Math.sin(a)+off*Math.cos(a),col.ink,3,[],al);
+    for(let k=0;k<o;k++){const off=(k-(o-1)/2)*13;ln(k===0?off*l4:off,k===0?l1:ease((P-3.6)/.4));}});
+  Q.ball(CX,cy,22,Q.col(m.c),m.c,{sz:17});
+  m.t.forEach((e,i)=>Q.ball(apos[i][0],apos[i][1],20,Q.col(e),e,{sz:16}));
+  /* electrons */
+  const seg=Math.min(Math.floor(P),3),u=ease(P-seg);
+  G.all.forEach((p,j)=>{for(let k=0;k<2;k++){
+    const at=s=>{if(s===0)return p.s[k];const q=p['p'+s],d=k?6.2:-6.2;return {x:q.x+d*Math.cos(q.a),y:q.y+d*Math.sin(q.a)};};
+    const a=at(seg),b=at(seg+1),dl=clamp(u*1.5-.5*(j/G.all.length),0,1),e=P>=4?at(4):{x:lerp(a.x,b.x,dl),y:lerp(a.y,b.y,dl)};
+    Q.el(e.x,e.y,cEl(p.s[k].w),5);}});
+  if(G.gone&&P<1){const x=lerp(G.gone.x,64,ease(P*2)),y=lerp(G.gone.y,42,ease(P*2));Q.el(x,y,col.muted,5,1-ease(P*2-.6)*.9);Q.txt('−1 e⁻',92,42,{al:'left',sz:13,c:col.muted,a:1-ease(P*2-1)});}
+  if(m.q<0&&P<1)Q.txt('+'+(-m.q)+' e⁻',54+(-m.q)*20,40,{al:'left',sz:14,b:1,c:COL.q,a:1-k1});
+  if(P>.6){const left=P<1.5?G.out.length+G.cen.length:P<2.5?G.cen.length:0;Q.txt(t('w_pool')+' '+(left?2*left:t('w_none')),16,H-52,{al:'left',sz:13,c:col.muted,a:ease((P-.6)/.4)*(1-ease((P-3)/.5))});}
+  if(P>4){const a=ease(P-4),v=cfC(m,G.o);fcTag(CX+(m.E||m.n>3?24:18),cy-28,v,a);m.t.forEach((e,i)=>{const an=F.A[i],od=G.o[i],w=(an+(od===1?45:od===2?0:90))*RAD;fcTag(apos[i][0]+37*Math.cos(w),apos[i][1]+37*Math.sin(w),cfT(e,od),a);});
+    if(m.q)bracket(CX-178,28,CX+178,H-70,m.q,a);}
+  Q.txt(m.f,W-18,H-22,{al:'right',sz:22,b:1,a:P>.5&&P<2.6&&G.all.length>9?.0:1});
+}
+/* ---- geometria 3D: direccions dels àtoms i dels parells solitaris ---- */
+function dirs(m){
+  const X=[],E=[],s=Math.sin,c=Math.cos,a=(m.a||0)*RAD,k=m.n+','+m.E,pol=(p,f)=>[s(p)*c(f),s(p)*s(f),c(p)];
+  const down=ang=>PI-Math.asin(Math.sqrt((1-c(ang))/1.5));
+  if(k==='2,0')X.push([-1,0,0],[1,0,0]);
+  else if(k==='3,0'){if(m.id==='ch2o')X.push([0,0,1],[-s(a/2),0,-c(a/2)],[s(a/2),0,-c(a/2)]);else X.push([0,0,1],[-s(PI/3),0,-.5],[s(PI/3),0,-.5]);}
+  else if(k==='2,1'){X.push([-s(a/2),0,-c(a/2)],[s(a/2),0,-c(a/2)]);E.push([0,0,1]);}
+  else if(k==='4,0'){const p=down(a);X.push([0,0,1]);[0,1,2].forEach(i=>X.push(pol(p,i*TAU/3+.5)));}
+  else if(k==='3,1'){const p=down(a);[0,1,2].forEach(i=>X.push(pol(p,i*TAU/3+.5)));E.push([0,0,1]);}
+  else if(k==='2,2'){X.push([-s(a/2),0,-c(a/2)],[s(a/2),0,-c(a/2)]);E.push([0,s(57*RAD),c(57*RAD)],[0,-s(57*RAD),c(57*RAD)]);}
+  else if(k==='5,0'){X.push([0,0,1],[0,0,-1]);[0,1,2].forEach(i=>X.push(pol(PI/2,i*TAU/3+.5)));}
+  else if(k==='4,1'){X.push(pol(3.5*RAD,0),pol(176.5*RAD,0),pol(PI/2,PI-51*RAD),pol(PI/2,PI+51*RAD));E.push([1,0,0]);}
+  else if(k==='3,2'){const q=87.5*RAD;X.push([-c(q),0,s(q)],[-c(q),0,-s(q)],[-1,0,0]);E.push([.5,s(PI/3),0],[.5,-s(PI/3),0]);}
+  else if(k==='2,3'){X.push([0,0,1],[0,0,-1]);[0,1,2].forEach(i=>E.push(pol(PI/2,i*TAU/3+.5)));}
+  else if(k==='6,0')X.push([0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]);
+  else if(k==='5,1'){X.push([0,0,1]);[0,1,2,3].forEach(i=>X.push(pol(85*RAD,i*PI/2+.4)));E.push([0,0,-1]);}
+  else if(k==='4,2'){[0,1,2,3].forEach(i=>X.push(pol(PI/2,i*PI/2+.4)));E.push([0,0,1],[0,0,-1]);}
+  return {X,E};
+}
+const add=(a,b,k)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]);
+/* al principi els dominis estan apinyats al voltant d'un eix i la repulsió els obri */
+const AX=(v=>{const n=len(v);return v.map(x=>x/n);})([.35,-.5,.8]);
+function bunch(d,k){const co=clamp(dot(d,AX),-1,1),th=Math.acos(co);let e=add(d,AX,-co);const n=len(e);if(n<1e-6)return d;e=e.map(x=>x/n);const q=th*k;return add(AX.map(x=>x*Math.cos(q)),e,Math.sin(q));}
+const spring=u=>u<=0?0:u>=1?1:1-Math.exp(-5*u)*Math.cos(9*u)*(1-u);
+const polSum=m=>{const D=dirs(m);return m.t.reduce((s,e,i)=>add(s,D.X[i],EL[e].en-EL[m.c].en),[0,0,0]);};
+const isPol=m=>len(polSum(m))>.05;
+function lobe(L,pr,d,hex,a,r1,w){const A=pr([0,0,0]),B=pr(d.map(x=>x*r1));L.push({z:B[2],f:()=>{const c=K.ctx,R=w*B[3],dx=B[0]-A[0],dy=B[1]-A[1],D=Math.hypot(dx,dy),g=Math.atan2(dy,dx);c.save();c.globalAlpha*=a;
+  c.beginPath();if(D>R*1.05){const t0=Math.acos(R/D);c.moveTo(A[0],A[1]);c.arc(B[0],B[1],R,g+PI+t0,g+PI-t0+TAU);c.closePath();}else c.arc(B[0],B[1],R,0,TAU);
+  const G=c.createRadialGradient(B[0]-R*.3,B[1]-R*.35,R*.1,B[0],B[1],R*1.3),q=Q.rgb(hex).join(',');G.addColorStop(0,'rgba('+q+',.22)');G.addColorStop(1,'rgba('+q+',.62)');c.fillStyle=G;c.fill();c.strokeStyle='rgba('+q+',.9)';c.lineWidth=1.3;c.stroke();c.restore();}});}
+/* dibuixa una molècula en 3D. o: {k obertura, bal opacitat dels globus d'enllaç, lp opacitat dels parells solitaris, at opacitat dels àtoms} */
+function mol3(m,pr,sc,o){
+  const D=dirs(m),L=[],col=C(),c=K.ctx,X=D.X.map(d=>bunch(d,o.k)),E=D.E.map(d=>bunch(d,o.k)),BL=1.42;
+  const O=pr([0,0,0]);L.push({z:O[2],f:()=>Q.ball(O[0],O[1],.4*sc*O[3],Q.col(m.c),o.lab?m.c:null,{sz:.34*sc})});
+  X.forEach((d,i)=>{const p=pr(d.map(x=>x*BL)),e=m.t[i],q=pr(d.map(x=>x*.36)),w=pr(d.map(x=>x*(BL-(e==='H'?.2:.27)))),R=(e==='H'?.27:.35)*sc*p[3],od=(ST.o&&m===M()?ST.o:m.o)[i];
+    L.push({z:(p[2]*.52),f:()=>{const dx=p[0]-q[0],dy=p[1]-q[1],n=Math.hypot(dx,dy)||1;for(let k=0;k<od;k++){const of=(k-(od-1)/2)*sc*.13;c.save();Q.line(q[0]-dy/n*of,q[1]+dx/n*of,w[0]-dy/n*of,w[1]+dx/n*of,col.muted,Math.max(2,sc*(od>1?.06:.09)));c.restore();}}});
+    L.push({z:p[2],f:()=>Q.ball(p[0],p[1],R,Q.col(e),o.lab?e:null,{sz:R*.85})});
+    if(o.bal>0)lobe(L,pr,d,COL.a,o.bal,.86,.4*sc);});
+  if(o.lp>0)E.forEach(d=>{lobe(L,pr,d,COL.b,o.lp,.82,.42*sc);const q=pr(d.map(x=>x*.9));L.push({z:q[2]-.01,f:()=>{[-1,1].forEach(s=>Q.el(q[0]+s*.1*sc,q[1],COL.b,Math.max(2,.065*sc),o.lp));}});});
+  L.sort((a,b)=>b.z-a.z).forEach(x=>x.f());
+  return {X,E,BL};
+}
+function drawV3(){
+  const c=K.ctx,col=C(),m=M(),sc=m.d>4?92:100,k=.45+.55*spring(P),pr=Q.proj(ST.yaw,ST.pitch,W/2,H/2-2,sc);
+  const bal=.95*(1-ease((P-1)/.7)),lp=P<2?1:1-.6*ease(P-2);
+  const R=mol3(m,pr,sc,{k,bal,lp,lab:true});
+  if(P>1.3){const a=ease((P-1.3)/.6)*(1-.75*ease(P-2));m.arc.forEach(([i,j,s])=>{const u=R.X[i],v=R.X[j],r=.78;let th=Math.acos(clamp(dot(u,v),-1,1)),w=add(v,u,-dot(u,v));let n=len(w);if(n<1e-3){w=[0,0,1];if(Math.abs(dot(w,u))>.9)w=[1,0,0];n=1;}w=w.map(x=>x/n);
+      c.save();c.globalAlpha=a;c.beginPath();for(let q=0;q<=24;q++){const t0=th*q/24,p=pr(add(u.map(x=>x*Math.cos(t0)*r),w,Math.sin(t0)*r));c[q?'lineTo':'moveTo'](p[0],p[1]);}c.strokeStyle=col.ok;c.lineWidth=2.6;c.stroke();c.restore();
+      const t1=th/2,p=pr(add(u.map(x=>x*Math.cos(t1)*(r+.3)),w,Math.sin(t1)*(r+.3)));Q.txt(s,p[0],p[1],{b:1,sz:15,c:col.ok,a});});}
+  if(P>2.05){const a=ease((P-2.05)/.6);
+    m.t.forEach((e,i)=>{const dE=EL[e].en-EL[m.c].en;if(Math.abs(dE)<.1)return;const d=R.X[i],p=pr(d.map(x=>x*.42)),q=pr(d.map(x=>x*1.12)),dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy);if(n<14)return;const ox=-dy/n*19,oy=dx/n*19,f=dE>0?[p,q]:[q,p];Q.arrow(f[0][0]+ox,f[0][1]+oy,f[1][0]+ox,f[1][1]+oy,col.pa,2+Math.min(2.4,Math.abs(dE)*1.6),a);});
+    Q.arrow(W-34,24,W-12,24,col.pa,3,a);Q.txt(t('w_dip'),W-42,24,{sz:13,a,al:'right'});
+    const S=polSum(m),n=len(S),b=ease((P-2.5)/.5);
+    if(n>.05){const l=clamp(.9+n*.42,1,1.75),u=S.map(x=>x/n),p=pr(u.map(x=>-x*l*.5)),q=pr(u.map(x=>x*l*.62));Q.arrow(p[0],p[1],lerp(p[0],q[0],b),lerp(p[1],q[1],b),col.pb,7,b);Q.arrow(W-34,48,W-12,48,col.pb,5,b);Q.txt(t('w_res'),W-42,48,{b:1,sz:13.5,c:col.pb,a:b,al:'right'});}
+    else Q.txt(t('w_zero'),W-12,48,{b:1,sz:13.5,c:col.ok,a:b,al:'right'});}
+  /* llegenda */
+  if(m.E){Q.el(22,24,COL.b,7);Q.txt(t('w_E'),36,24,{al:'left',sz:13});}
+  if(bal>.2){Q.el(22,m.E?48:24,COL.a,7,bal);Q.txt(t('w_dom'),36,m.E?48:24,{al:'left',sz:13,a:bal});}
+  Q.txt(t('w_hint3'),16,H-18,{al:'left',sz:12,c:col.muted});
+  Q.txt(m.f,W-18,H-22,{al:'right',sz:22,b:1});
+}
+/* ---- fes-la tu ---- */
+function tryReset(){const m=M();ST.B={o:m.t.map(()=>1),l:m.t.map(()=>0),E:0};okTry=false;tmsg(null);}
+function tmsg(k,p,ok){ST.T=k?{k,p:p||[],ok}:null;paintMsg();}
+function paintMsg(){const e=$('#tmsg');e.className='msg'+(ST.T?(ST.T.ok?' good':' bad'):'');e.innerHTML=ST.T?tt(ST.T.k,...ST.T.p):'';}
+const usedE=()=>2*(ST.B.o.reduce((a,b)=>a+b,0)+ST.B.l.reduce((a,b)=>a+b,0)+ST.B.E);
+const cenE=()=>2*(ST.B.o.reduce((a,b)=>a+b,0)+ST.B.E);
+function judge(){
+  const m=M(),B=ST.B,u=usedE(),sg=(t0,o,l)=>t0.map((e,i)=>e+o[i]+l[i]).sort().join();
+  if(B.o.some((o,i)=>m.t[i]==='H'&&(o!==1||B.l[i]!==0)))return ['t_h',[]];
+  if(u!==m.V)return [u<m.V?'t_less':'t_more',[u,m.V]];
+  const bad=m.t.findIndex((e,i)=>e!=='H'&&2*B.o[i]+2*B.l[i]!==8);if(bad>=0)return ['t_oct',[m.t[bad]]];
+  if(sg(m.t,B.o,B.l)===sg(m.t,m.o,m.t.map((e,i)=>lpT(e,m.o[i])))&&B.E===m.E)return ['t_ok',[m.f],true];
+  if(m.id==='so2'&&B.E===1&&B.o.every(o=>o===2))return ['t_alt',[],true];
+  if(cenE()<8&&!m.def)return ['t_cen',[m.c,cenE()]];
+  return ['t_fc',[]];
+}
+function tstats(){if(!ST.B)return;const m=M(),u=usedE();$('#tstats').innerHTML=[['k_tuse',u+' / '+m.V],['k_tcen',m.c+': '+cenE()],['k_fc',[m.c+' '+sign(cfC(m,ST.B.o,ST.B.E))].concat(m.t.map((e,i)=>e+' '+sign(EL[e].v-2*ST.B.l[i]-ST.B.o[i]))).join(' · ')]].map(s=>'<div class="stat"><span class="k">'+t(s[0])+'</span><span class="v">'+s[1]+'</span></div>').join('');}
+function drawTry(){
+  const col=C(),m=M(),B=ST.B,E0=Math.max(m.E,m.n===2?2:1),F=flat(m.n,m.n===2?2:m.E),R=m.n>4?112:118,c=K.ctx;HIT=[];
+  F.A.forEach((g,i)=>{const a=g*RAD,x=CX+R*Math.cos(a),y=CY+14+R*Math.sin(a);HIT.push({x:CX+R*.5*Math.cos(a),y:CY+14+R*.5*Math.sin(a),r:22,k:'b',i});
+    for(let k=0;k<B.o[i];k++){const of=(k-(B.o[i]-1)/2)*12;Q.line(CX+25*Math.cos(a)-of*Math.sin(a),CY+14+25*Math.sin(a)+of*Math.cos(a),CX+(R-23)*Math.cos(a)-of*Math.sin(a),CY+14+(R-23)*Math.sin(a)+of*Math.cos(a),col.ink,3.4);}
+    const A=[[],[0],[-52,52],[0,-90,90],[-35,35,-105,105]][B.l[i]];A.forEach(z=>{const w=a+z*RAD,px=x+32*Math.cos(w),py=y+32*Math.sin(w);[-1,1].forEach(s=>Q.el(px-s*6*Math.sin(w),py+s*6*Math.cos(w),COL.a,5));});
+    Q.ball(x,y,21,Q.col(m.t[i]),m.t[i],{sz:16});HIT.push({x,y,r:30,k:'t',i});});
+  /* parells del central: als buits més grans */
+  const gaps=F.A.map(x=>((x%360)+360)%360).sort((a,b)=>a-b),G=[];gaps.forEach((g,i)=>{const n=i+1<gaps.length?gaps[i+1]:gaps[0]+360;G.push([n-g,g]);});G.sort((a,b)=>b[0]-a[0]);
+  const ct=G.map(()=>0);for(let j=0;j<B.E;j++){let bi=0,bv=-1;G.forEach((g,i)=>{const v=g[0]/(ct[i]+1);if(v>bv+1e-6){bv=v;bi=i;}});ct[bi]++;}
+  G.forEach((g,i)=>{for(let j=1;j<=ct[i];j++){const w=(g[1]+g[0]*j/(ct[i]+1))*RAD,px=CX+34*Math.cos(w),py=CY+14+34*Math.sin(w);[-1,1].forEach(s=>Q.el(px-s*6*Math.sin(w),py+s*6*Math.cos(w),COL.b,5));}});
+  Q.ball(CX,CY+14,23,Q.col(m.c),m.c,{sz:17});HIT.push({x:CX,y:CY+14,r:30,k:'c'});
+  if(m.q)bracket(CX-178,34,CX+178,H-42,m.q,1);
+  Q.txt(t('w_hintt'),16,H-18,{al:'left',sz:12.5,c:col.muted});Q.txt(m.f,W-18,H-22,{al:'right',sz:22,b:1,c:okTry?col.ok:col.ink});
+}
+function tapTry(p){let b=null,bd=1e9;HIT.forEach(h=>{const d=Math.hypot(h.x-p.x,h.y-p.y);if(d<h.r&&d<bd){bd=d;b=h;}});if(!b)return;const B=ST.B;
+  if(b.k==='b')B.o[b.i]=B.o[b.i]%3+1;else if(b.k==='t')B.l[b.i]=(B.l[b.i]+1)%4;else B.E=(B.E+1)%5;okTry=false;tmsg(null);tstats();}
+/* ---- taula de formes ---- */
+const GAL=[['becl2','2,0',0,0],['bf3','3,0',1,0],['so2','2,1',1,1],['ch4','4,0',2,0],['nh3','3,1',2,1],['h2o','2,2',2,2],['pcl5','5,0',3,0],['sf4','4,1',3,1],['clf3','3,2',3,2],['xef2','2,3',3,3],['sf6','6,0',4,0],['brf5','5,1',4,1],['xef4','4,2',4,2]];
+const sub=n=>n===1?'':'₀₁₂₃₄₅₆'[n];
+function drawGal(){
+  const col=C(),c=K.ctx,cw=W/5,ch=(H-22)/4;HIT=[];
+  for(let i=0;i<5;i++){Q.txt((i+2)+' '+t('w_d'),cw*(i+.5),12,{sz:12.5,b:1,c:col.muted});if(i)Q.line(cw*i,4,cw*i,H-4,col.line,1);}
+  GAL.forEach(([id,k,x,y])=>{const m=MOL[id],cx=cw*(x+.5),cy=22+ch*(y+.5),s=19.5;HIT.push({x:cx,y:cy,r:48,id});
+    mol3(m,Q.proj(ST.yaw+x,.35,cx,cy-11,s,.05),s,{k:1,bal:0,lp:.9,lab:false});
+    Q.txt('AX'+sub(m.n)+(m.E?'E'+sub(m.E):'')+' · '+m.f,cx,cy+31,{sz:11.5,b:1});Q.txt(t(GM[k]),cx,cy+44,{sz:10.5,c:col.muted,a:Q.fz>1.25?0:1});});
+}
+/* ---- textos que depenen de la molècula ---- */
+function sh(L,seed){const a=L.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function dynTexts(){
+  const m=M(),seed=Object.keys(MOL).indexOf(m.id)*37+11,set=(k,v)=>{I18N.ca[k]=I18N.es[k]=v;};
+  /* l0 */
+  const V=m.V,op=(m.q?[V,V+m.q,V+2*m.q]:[V,V-2,V+2]).sort((a,b)=>a-b);op.forEach((v,i)=>set('l0.o'+i,String(v)));
+  dyn('l0.q','l0.Q',{f:m.f});
+  const cnt={};m.t.forEach(e=>cnt[e]=(cnt[e]||0)+1);
+  const sm=EL[m.c].v+' ('+m.c+')'+Object.keys(cnt).map(e=>' + '+(cnt[e]>1?cnt[e]+' · ':'')+EL[e].v+' ('+e+')').join('')+(m.q?(m.q<0?' + ':' − ')+Math.abs(m.q):'');
+  dyn('l0.why','l0.W',{s:sm,v:V,p:V/2});
+  /* l3 */
+  const n3=2*m.n+2*m.E,k3=n3>=8?0:m.def?2:1;dyn('l3.q','l3.Q',{e:m.c,n:n3});dyn('l3.why','l3.W'+k3,{e:m.c,m:8-n3});
+  /* v0 */
+  const tot=m.o.reduce((a,b)=>a+b,0)+m.E,cand=[tot,m.n,m.d+1,m.d-1].filter((x,i,a)=>x!==m.d&&x>0&&a.indexOf(x)===i).slice(0,2),o0=[m.d].concat(cand).sort((a,b)=>a-b);
+  o0.forEach((v,i)=>set('v0.o'+i,String(v)));dyn('v0.q','v0.Q',{f:m.f});dyn('v0.why','v0.W',l=>({n:m.n,a:I18N[l].v_at,m:m.E,l:I18N[l][m.E===1?'w_E':'w_lp'],d:m.d}));
+  /* v1 */
+  const g=GM[m.n+','+m.E],pool=[GE[m.d]].concat({2:['g_ang','g_lin'],3:['g_tri','g_pir','g_te'],4:['g_tet','g_qp','g_bal'],5:['g_btr','g_pq'],6:['g_oct','g_btr']}[m.n],['g_tet','g_ang']).filter((x,i,a)=>x!==g&&a.indexOf(x)===i).slice(0,2),o1=sh([g].concat(pool),seed);
+  o1.forEach((k,i)=>['ca','es'].forEach(l=>I18N[l]['v1.o'+i]=I18N[l][k][0].toUpperCase()+I18N[l][k].slice(1)));dyn('v1.q','v1.Q',{f:m.f});dyn('v1.why',m.E?'v1.W1':'v1.W0',{});
+  /* v2 */
+  const pl=isPol(m);dyn('v2.q','v2.Q',{f:m.f});dyn('v2.why',pl?'v2.W1':'v2.W0',{});
+  const ok={l0:op.indexOf(V),l3:k3,v0:o0.indexOf(m.d),v1:o1.indexOf(g),v2:pl?1:0};
+  (SE.steps||[]).forEach(s=>{if(s.ask&&ok[s.id]!==undefined)s.ask.ok=ok[s.id];});
+  return ok;
+}
+function statsFor(i){
+  const m=M(),o=ST.o||m.o,nb=m.n,outP=m.t.filter(e=>e!=='H').length*3,el=x=>x+' '+t('v_el');
+  if(ST.tab==='lew'){
+    if(i===0){const cnt={};m.t.forEach(e=>cnt[e]=(cnt[e]||0)+1);return [['k_val',m.c+': '+EL[m.c].v+Object.keys(cnt).map(e=>' · '+e+': '+(cnt[e]>1?cnt[e]+' × ':'')+EL[e].v).join('')]].concat(m.q?[['k_ch',(Math.abs(m.q)>1?Math.abs(m.q):'')+(m.q>0?'+':'−')]]:[]).concat([['k_tot',SE.ans.l0===undefined?'?':el(m.V)+' = '+m.V/2+' '+t('v_pairs')]]);}
+    if(i===1)return [['k_used',nb+' × 2 = '+2*nb],['k_left',m.V+' − '+2*nb+' = '+(m.V-2*nb)]];
+    if(i===2)return [['k_put',el(2*outP)],['k_left',(m.V-2*nb)+' − '+2*outP+' = '+(2*m.E)]];
+    if(i===3)return [['k_cen',m.c+': '+2*nb+' + '+2*m.E+' = '+(2*nb+2*m.E)]];
+    if(i===4){const n3=2*nb+2*m.E,k=(8-n3)/2,n4=2*o.reduce((a,b)=>a+b,0)+2*m.E;
+      const nt=n3===8?t('nt_ok'):n3>8?t('nt_exp',{n:n3,e:m.c}):m.def?t('nt_def',{n:n3,e:m.c}):t(k>1?'nt_muls':'nt_mul',{k,p:LANG==='ca'?(k>1?'parells':'parell'):(k>1?'pares':'par')});return [['k_note',nt],['k_cen',m.c+': '+n4]];}
+    const L=[m.c+' '+sign(cfC(m,o))].concat(m.t.map((e,j)=>e+' '+sign(cfT(e,o[j])))),z=cfC(m,o)===0&&m.t.every((e,j)=>cfT(e,o[j])===0);
+    return [['k_fc',z?t('v_zero'):L.join(' · ')]].concat(m.res?[['k_res',m.res]]:[]);
+  }
+  const ax='AX<sub>'+m.n+'</sub>'+(m.E?'E'+(m.E>1?'<sub>'+m.E+'</sub>':''):'');
+  if(i===0)return SE.ans.v0===undefined?[]:[['k_dom',m.n+' '+t('v_at')+' + '+m.E+' '+t(m.E===1?'v_lone1':'v_lone')+' = '+m.d],['k_axe',ax]];
+  if(i===1)return [['k_axe',ax],['k_ge',t(GE[m.d])]];
+  if(i===2)return [['k_axe',ax],['k_gm',t(GM[m.n+','+m.E])],['k_ang',m.s]];
+  return [['k_gm',t(GM[m.n+','+m.E])],['k_pol',m.q&&!isPol(m)?t('pol_i'):t(isPol(m)?'pol_y':'pol_n')]].concat(m.mu?[['k_mu','≈ '+nf(m.mu,2)+' D']]:!m.q&&!isPol(m)?[['k_mu','0 D']]:[]);
+}
+let busy=false;
+function stats(){if(busy||!SE.steps.length)return;busy=true;SE.steps.forEach((s,i)=>{s.stats=statsFor(i).map(p=>[p[0],String(p[1])]);});stepRender();busy=false;
+  /* el total i els dominis es descobrixen en respondre */
+  $$('#sask .opt').forEach(b=>b.addEventListener('click',()=>setTimeout(stats,0)));}
+function paintCtl(){
+  const tb=ST.tab,m=M();cv.classList.toggle('grab',tb==='v3');cv.classList.toggle('click',tb==='try'||tb==='gal');
+  $('#stepbox').hidden=tb!=='lew'&&tb!=='v3';$('#trybox').hidden=tb!=='try';$('#galbox').hidden=tb!=='gal';
+  $('#resb').hidden=!(tb==='lew'&&m.res&&SE.i>=4);$('#to3').hidden=!(tb==='lew'&&SE.i===5);$('#tol').hidden=tb!=='v3';$('#auto').closest('label').hidden=tb!=='v3'&&tb!=='gal';
+  $('#ctrl').hidden=$$('#ctrl>*').every(e=>e.hidden);$('#mol').closest('label').hidden=tb==='gal';$('#mol').closest('label').style.display=tb==='gal'?'none':'';
+  $('#fact').innerHTML=t('f_'+ST.mol);$('#fact').hidden=!((tb==='lew'&&SE.i===5)||(tb==='v3'&&SE.i===3));$('#mol').value=ST.mol;
+}
+function fillSel(){$('#mol').innerHTML=GROUPS.map(g=>'<optgroup label="'+t(g[0])+'">'+g[1].map(k=>'<option value="'+k+'">'+MOL[k].f+'</option>').join('')+'</optgroup>').join('');$('#mol').value=ST.mol;}
+function onStep(i){Pt=i;paintCtl();stats();}
+function rebuild(){const sp=$('#stepper');sp.innerHTML='';SE.steps.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.textContent=k+1;b.onclick=()=>stepGo(k);sp.appendChild(b);});}
+function load(tab,mol,step){
+  ST.tab=tab;if(mol)ST.mol=mol;ST.o=null;buildPairs();
+  $$('#tabsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
+  if(STEPDEF[tab]){SE.steps=STEPDEF[tab].map(x=>Object.assign({},x,x.ask?{ask:Object.assign({},x.ask)}:{}));SE.ans={};SE.hint={};SE.i=0;rebuild();dynTexts();P=step||0;stepGo(step||0);P=Pt;}
+  if(tab==='try'){tryReset();tstats();}
+  paintCtl();
+}
+$$('#tabsw button').forEach(b=>b.onclick=()=>{if(b.dataset.tab!==ST.tab)load(b.dataset.tab);});
+$('#mol').onchange=e=>load(ST.tab,e.target.value);
+$('#resb').onclick=()=>{const o=(ST.o||M().o).slice();o.unshift(o.pop());ST.o=o;buildPairs();stats();};
+$('#to3').onclick=()=>load('v3');$('#tol').onclick=()=>load('lew',null,5);
+$('#tchk').onclick=()=>{const r=judge();okTry=!!r[2];tmsg(r[0],r[1],r[2]);};
+$('#tclr').onclick=()=>{tryReset();tstats();};
+$('#trnd').onclick=()=>{const k=Object.keys(MOL).filter(x=>x!==ST.mol);load('try',k[Math.floor(Math.random()*k.length)]);};
+$('#tsol').onclick=()=>load('lew',null,0);
+cv.addEventListener('pointerdown',e=>{const p=K.pt(e);if(ST.tab==='try'){tapTry(p);return;}
+  if(ST.tab==='gal'){let b=null,bd=1e9;HIT.forEach(h=>{const d=Math.hypot(h.x-p.x,h.y-p.y);if(d<h.r&&d<bd){bd=d;b=h;}});if(b)load('v3',b.id,2);return;}
+  if(ST.tab==='v3'){drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ST.yaw+=(e.clientX-drag[0])*.012;ST.pitch=clamp(ST.pitch+(e.clientY-drag[1])*.01,-1.3,1.3);drag=[e.clientX,e.clientY];});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{drag=null;}));
+/* ---- bucle ---- */
+function draw(){if(!K)return;Q.c=K.ctx;const w=cv.getBoundingClientRect().width;Q.fz=w?clamp(W/w*.78,1,1.4):1;COL={a:hexOf(css('--pa')),b:hexOf(css('--pb')),q:hexOf(css('--ok'))};K.ctx.clearRect(0,0,W,H);
+  if(ST.tab==='lew')drawLewis();else if(ST.tab==='v3')drawV3();else if(ST.tab==='try')drawTry();else drawGal();}
+let last=0;
+function tick(dt){if(!REDUCE)T+=dt;if(P!==Pt){if(REDUCE)P=Pt;else{const v=dt/(ST.tab==='lew'?1.5:1.9)*Math.max(1,Math.abs(Pt-P));P=P<Pt?Math.min(Pt,P+v):Math.max(Pt,P-2*v);}}
+  if((ST.tab==='v3'||ST.tab==='gal')&&$('#auto').checked&&!drag&&!REDUCE)ST.yaw+=dt*.5;}
+function frame(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;tick(dt);draw();requestAnimationFrame(frame);}
+function ld(tab,mol,step){load(tab,mol,step);RZ.show(cv);}
+App.hooks.push(()=>{fillSel();if(!SE.steps.length)return;dynTexts();paintCtl();if(ST.tab==='try'){tstats();paintMsg();}stats();});
+/* ===== Raona-ho ===== */
+const isN=x=>Number.isInteger(x)&&x>=0,near=(a,b,e)=>Math.abs(a-b)<=e,APO=['2,0','3,0','4,0','5,0','6,0','2,3','4,2'];
+const byAXE=(n,E)=>({'2,0':'co2','3,0':'bf3','4,0':'ccl4','5,0':'pcl5','6,0':'sf6','2,1':'so2','3,1':'nh3','2,2':'h2o','4,1':'sf4','3,2':'clf3','2,3':'xef2','5,1':'brf5','4,2':'xef4'})[n+','+E];
+const D1=['co2','h2o','ccl4'],D3=['h2o','ccl4','nh3'];
+RZ.init({
+ sim:()=>{},
+ M:[
+  {id:'m1',f:[{l:'m1.l0'}],sim:()=>ld('lew','co3',0),ok:()=>({k:'m1_ok'}),chk:([v])=>v===24?null:v===22?{k:'m1_n'}:v===20?{k:'m1_s'}:{k:'m1_f',p:[nf(v)]}},
+  {id:'m2',f:[{l:'m2.l0'},{l:'m2.l1'}],sim:()=>ld('gal'),ok:()=>({k:'m2_ok'}),chk:([n,e])=>(!isN(n)||!isN(e))?{k:'rng'}:n+e!==5?{k:'m2_d',p:[n,e]}:n!==2?{k:'m2_f',p:[n,e]}:null},
+  {id:'m3',f:[{l:'m3.l0'},{l:'m3.l1'}],sim:()=>ld('lew','so2',4),ok:()=>({k:'m3_ok'}),chk:([s,o])=>s!==1?{k:'m3_s',p:[nf(s)]}:o!==-1?{k:'m3_o',p:[nf(o)]}:null},
+  {id:'m4',f:[{l:'m4.l0',u:'°'}],sim:()=>ld('gal'),ok:()=>({k:'m4_ok'}),chk:([a])=>near(a,104.5,.5)||near(a,100.3,.5)?null:{k:'m4_f',p:[nf(a)]}}
+ ],
+ S:[
+  {id:'s1',ans:'D',f:[{l:'s1.l0'},{l:'s1.l1'}],sim:()=>ld('v3','co2',3),cxsim:([n,e])=>ld('v3',byAXE(n,e),3),cxok:([n,e])=>({k:'s1_cx',p:[n,e]}),
+   cx:([n,e])=>(!isN(n)||!isN(e))?{k:'rng'}:!GM[n+','+e]?{k:'s1_n',p:[n,e]}:APO.includes(n+','+e)?null:{k:'s1_f',p:[n,e]}},
+  {id:'s2',ans:'D',f:[{l:'s2.l0'},{l:'s2.l1'}],sim:()=>ld('v3','nh3',3),cxsim:([n,e])=>ld('v3',byAXE(n,e),3),cxok:([n,e])=>({k:'s1_cx',p:[n,e]}),
+   cx:([n,e])=>(!isN(n)||!isN(e))?{k:'rng'}:!GM[n+','+e]?{k:'s1_n',p:[n,e]}:e===0?{k:'s2_z',p:[n]}:APO.includes(n+','+e)?null:{k:'s1_f',p:[n,e]}},
+  {id:'s3',ans:'M',sim:()=>ld('v3','co2',1)},
+  {id:'s4',ans:'S',sim:()=>ld('lew','ch4',2)},
+  {id:'s5',ans:'S',sim:()=>ld('v3','bf3',2)}
+ ],
+ E:[
+  {id:'e1',who:1,sim:()=>ld('v3','h2o',2)},
+  {id:'e2',who:1,sim:()=>ld('lew','nh4',0)},
+  {id:'e3',who:1,sim:()=>ld('v3','ccl4',3)}
+ ],
+ D:[
+  {id:'d1',chips:{vals:[0,1,2],fmt:x=>MOL[D1[x]].f},f:[{l:'d1.l0'}],sim:([p])=>ld('v3',D1[p===undefined||p===null?1:p],3),ok:()=>({k:'d1_ok'}),chk:([p,n])=>p!==1?{k:'d1_p',p:[MOL[D1[p]].f]}:n!==2?{k:'d1_n'}:null},
+  {id:'d2',f:[{l:'d2.l0'},{l:'d2.l1',u:'°'}],sim:()=>ld('v3','nh4',2),ok:()=>({k:'d2_ok'}),chk:([n,a])=>n!==0?{k:'d2_e'}:!near(a,109.5,.51)?{k:'d2_a'}:null},
+  {id:'d3',chips:{vals:[0,1,2],fmt:x=>MOL[D3[x]].f},f:[{l:'d3.l0'}],sim:([p])=>ld('v3',D3[p===undefined||p===null?1:p],3),ok:()=>({k:'d3_ok'}),chk:([p,n])=>p!==1?{k:'d3_p',p:[MOL[D3[p]].f]}:n!==4?{k:'d3_n'}:null}
+ ]
+});
+const QDATA=[{id:'r1',lvl:'all',type:'num',num:8,tol:0,u:1},{id:'r2',lvl:'all',type:'mc',n:3,ans:1},{id:'r3',lvl:'all',type:'mc',n:3,ans:0},{id:'r4',lvl:'all',type:'mc',n:3,ans:1},{id:'r5',lvl:'all',type:'mc',n:3,ans:2},{id:'r6',lvl:'all',type:'mc',n:3,ans:0}];
+initQuiz(QDATA);
+SE.steps=STEPDEF.lew;dynTexts();
+initLang();applyLang();
+K=makeCanvas(cv,W,H);
+SE.steps=[];stepsInit(STEPDEF.lew.map(x=>Object.assign({},x)),onStep);
+load('lew','h2o');
+requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>
