@@ -127,6 +127,7 @@
 
 - Font: `tools/simuladors/src/rectes3d.src.html` (amb «Raona-ho»); es genera amb `python3 tools/simuladors/genera.py rectes3d`. No s'editen les pàgines generades.
 - 14 passos (`STEPS`, textos `s0`…`s13` de l'`I18N`) amb reproducció automàtica, més el mode lliure (`s14`, objecte `Fr`). Motor 3D propi en canvas: cada pas torna un diccionari d'objectes (`line`, `vec`, `plane`, `box`, `dron`…) i el canvi de pas els interpola. Els vectors van en negreta amb fletxa (`vv()`). `ld(...)` carrega dues rectes, o una recta i un punt, des de les activitats.
+- Pestanya «Problemes PAU» (`ch6`, pas `pau`, darrere del mode lliure): 8 problemes de la fitxa PAU de la UD6 (`PB`, números de la fitxa en paper) amb predicció, escena 3D, lliscador als de paràmetre i la resolució en un `<details>` tancat d'entrada; els càlculs del panell només apareixen quan s'encerta la predicció o s'obri la resolució. Textos a `PAUTX` (claus `pq<n>.*`, ca i es).
 - La targeta (icona `skew`) i les 2 URLs del sitemap es mantenen a mà (ja hi són).
 
 # Enllaç químic i Lewis/TRPECV (`enllac-quimic`, `lewis-trpecv`, matèria `quimica`)
