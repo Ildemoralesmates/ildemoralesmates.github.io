@@ -95,6 +95,12 @@ JOCS = {
          "desc": "Memory per equips per a la pissarra digital: emparella fraccions, decimals i percentatges, o variacions percentuals amb el seu multiplicador (baixa un 15 % = × 0,85). Tres nivells, cinc modes i explicació de cada error. Bilingüe VAL/CAS."},
   "es": {"title": "Memory de equivalencias: Fracciones, decimales, porcentajes y variaciones",
          "desc": "Memory por equipos para la pizarra digital: empareja fracciones, decimales y porcentajes, o variaciones porcentuales con su multiplicador (baja un 15 % = × 0,85). Tres niveles, cinco modos y explicación de cada error. Bilingüe VAL/CAS."}},
+ "timbiriche": {
+  "src": "timbiriche.src.html", "h1": "<title>Timbiriche</title>",
+  "ca": {"title": "Timbiriche: Punts i caixes contra la màquina o per parelles",
+         "desc": "El joc de punts i caixes: dibuixa línies, tanca caixes i torna a tirar. Per a dos jugadors o contra la màquina (despistada, normal o experta), taulers de 3×3 a 6×6 i ajuda que marca les línies perilloses. Bilingüe VAL/CAS."},
+  "es": {"title": "Timbiriche: Puntos y cajas contra la máquina o por parejas",
+         "desc": "El juego de puntos y cajas: dibuja líneas, cierra cajas y vuelve a tirar. Para dos jugadores o contra la máquina (despistada, normal o experta), tableros de 3×3 a 6×6 y ayuda que marca las líneas peligrosas. Bilingüe VAL/CAS."}},
 }
 LOC = {"ca": {"home": "Tornar a la portada", "homeurl": "/", "locale": "ca_ES", "site": "Recursos de matemàtiques"},
        "es": {"home": "Volver a la portada", "homeurl": "/es/", "locale": "es_ES", "site": "Recursos de matemáticas"}}

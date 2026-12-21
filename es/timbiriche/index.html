@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timbiriche: Puntos y cajas contra la máquina o por parejas</title>
+<style>
+:root{
+  --bg:#f4f1ea;--ink:#1e2733;--muted:#5d6876;--line:#d9d3c7;--card:#fff;--soft:#f7f5f0;--dark:#1e2733;--onDark:#fff;
+  --p0:#2f6fde;--p1:#e0590b;--p0s:#dce7fb;--p1s:#fbe3d6;--dot:#1e2733;--free:#e3e0d8;--risk:#e8a1a1;--ready:#fff1b8;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14161c;--ink:#e8eaf0;--muted:#9aa1b2;--line:#323746;--card:#1d2029;--soft:#262a33;--dark:#e8eaf0;--onDark:#14161c;
+    --p0:#6f9dff;--p1:#ff8a4c;--p0s:#1f2f52;--p1s:#4a2a1a;--dot:#e8eaf0;--free:#323746;--risk:#a04a4a;--ready:#4a4318}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+button{font:inherit;cursor:pointer}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button.small{padding:.4em .75em;font-size:.85rem;border-radius:9px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+button.ghost.on{border-color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem}
+
+/* Configuració */
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;z-index:10;overflow:auto;padding:16px}
+.overlay.hidden{display:none}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;max-width:880px;width:100%;margin:2vh auto}
+.sbox h1{margin:0;font-size:1.8rem}
+.sbox .sub{margin:4px 0 8px;color:var(--muted)}
+.sbox h2{margin:22px 0 6px;font-size:1.1rem}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0}
+.row>label{font-weight:700;min-width:120px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.seg button.on{border-color:var(--dark);background:var(--dark);color:var(--onDark)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.names input{font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);width:190px;background:var(--card);color:var(--ink)}
+.big{font-size:1.1rem;font-weight:700;padding:12px 22px;border-radius:12px;border:0;background:var(--dark);color:var(--onDark)}
+.big:hover{filter:brightness(1.15)}
+.big.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.big:disabled{opacity:.45;cursor:default}
+ul.rules{padding-left:20px;margin:6px 0 0}
+ul.rules li{margin:6px 0}
+
+/* Joc */
+#app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(16rem,1fr);gap:18px;padding:16px 20px;max-width:1440px;margin:0 auto;align-items:start}
+@media (max-width:820px){#app{grid-template-columns:1fr;padding:12px}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+aside .box+.box{margin-top:14px}
+.mainc>.top{margin-bottom:12px}
+h3{margin:0 0 10px;font-size:1.08rem}
+#board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px}
+#board svg{display:block;width:100%;height:auto;max-height:calc(100vh - 120px);touch-action:manipulation}
+.ln-free{stroke:var(--free)}
+.ln-risk{stroke:var(--risk)}
+.ln-0{stroke:var(--p0)}.ln-1{stroke:var(--p1)}
+.bx-0{fill:var(--p0s)}.bx-1{fill:var(--p1s)}
+.tx-0{fill:var(--p0)}.tx-1{fill:var(--p1)}
+.bx-ready{fill:var(--ready)}
+.dotc{fill:var(--dot)}
+.hit{stroke:transparent;cursor:pointer}
+.nova{animation:nova .5s}
+@keyframes nova{from{stroke-width:22}}
+.cnew{animation:cnew .45s}
+@keyframes cnew{from{opacity:0}}
+.team{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;margin:4px 0;border:2px solid transparent}
+.team.act{border-color:currentColor}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.team .nm{flex:1;font-weight:700;color:var(--ink)}
+.team .sc{font-size:1.4rem;font-weight:800;color:var(--ink)}
+.msg{font-size:1.1rem;font-weight:700;padding:12px 14px;border-radius:10px;background:var(--soft);min-height:48px}
+.muted{color:var(--muted)}
+.tip p{margin:6px 0}
+.ghostw{width:100%;margin-top:10px;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.ghostw:disabled{opacity:.45;cursor:default}
+.endtext{font-size:1.5rem;font-weight:800;margin:4px 0 10px}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 20px}
+.hl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:inherit;background:transparent;font-size:.9em}
+</style>
+<meta name="description" content="El juego de puntos y cajas: dibuja líneas, cierra cajas y vuelve a tirar. Para dos jugadores o contra la máquina (despistada, normal o experta), tableros de 3×3 a 6×6 y ayuda que marca las líneas peligrosas. Bilingüe VAL/CAS.">
+<link rel="canonical" href="https://ildemoralesmates.github.io/es/timbiriche/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/timbiriche/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/timbiriche/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/timbiriche/">
+<meta name="author" content="Ilde Morales">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Recursos de matemáticas">
+<meta property="og:title" content="Timbiriche: Puntos y cajas contra la máquina o por parejas">
+<meta property="og:description" content="El juego de puntos y cajas: dibuja líneas, cierra cajas y vuelve a tirar. Para dos jugadores o contra la máquina (despistada, normal o experta), tableros de 3×3 a 6×6 y ayuda que marca las líneas peligrosas. Bilingüe VAL/CAS.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/es/timbiriche/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="setup" class="overlay"><div class="sbox"><div class="top"><div><h1>Timbiriche</h1><p class="sub">Puntos y cajas: dibuja líneas, cierra cajas y no regales nada.</p></div><div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost on" type="button" onclick="setLang('es')">CAS</button></div></div><div class="row"><label>Modo</label><div class="seg"><button type="button" class="on" onclick="setOpt('mode','bot')">Contra la máquina</button><button type="button" class="" onclick="setOpt('mode','2p')">Dos jugadores</button></div></div><div class="row"><label>Máquina</label><div class="seg"><button type="button" class="on" onclick="setOpt('level','facil')">Despistada</button><button type="button" class="" onclick="setOpt('level','normal')">Normal</button><button type="button" class="" onclick="setOpt('level','expert')">Experta</button></div></div><div class="row"><label>Tablero</label><div class="seg"><button type="button" class="" onclick="setOpt('size',3)">3×3</button><button type="button" class="on" onclick="setOpt('size',4)">4×4</button><button type="button" class="" onclick="setOpt('size',5)">5×5</button><button type="button" class="" onclick="setOpt('size',6)">6×6</button></div></div><div class="row"><label>Ayuda</label><div class="seg"><button type="button" class="on" onclick="setOpt('help',true)">Marca las líneas peligrosas</button><button type="button" class="" onclick="setOpt('help',false)">Sin ayudas</button></div></div><div class="row"><label>Nombres</label><div class="names"><input value="" placeholder="Azul" style="border-color:var(--p0)" oninput="setup.names[0]=this.value" aria-label="Azul"></div></div><div class="row"><button class="big" type="button" onclick="start()">Empieza</button></div><h2>Cómo se juega</h2><ul class="rules"><li>Por turnos, cada jugador dibuja <b>una línea</b> entre dos puntos vecinos.</li><li>Quien dibuja el <b>cuarto lado</b> de una caja se la queda y <b>vuelve a jugar</b>.</li><li>Cuando todas las cajas están cerradas, gana quien tiene más.</li><li><b>Estrategia:</b> no dibujes nunca el tercer lado de una caja si puedes evitarlo. Al final, cuando todas las líneas sean peligrosas, regala primero la cadena más corta.</li><li><b>Truco de experto:</b> cuando te regalan una cadena larga, a veces conviene cerrarlas todas <b>menos dos</b> para que el otro tenga que abrir la cadena siguiente. La máquina experta lo sabe hacer.</li></ul></div></div>
+
+<div id="app">
+  <section class="mainc">
+    <div class="top">
+      <div class="logo" data-t="title"></div>
+      <div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost" id="bCa" type="button" onclick="setLang('ca')">VAL</button><button class="small ghost" id="bEs" type="button" onclick="setLang('es')">CAS</button></div>
+    </div>
+    <div id="board"></div>
+  </section>
+
+  <aside>
+    <div class="box">
+      <h3 data-t="scoreboard"></h3>
+      <div id="score"></div>
+      <p class="muted" id="left" style="margin:8px 0 0"></p>
+    </div>
+    <div class="box"><div id="msg" class="msg"></div>
+      <div id="end" hidden><p id="endText" class="endtext"></p><button class="big" type="button" onclick="start()" data-t="again"></button></div>
+      <button class="ghostw" id="bUndo" type="button" onclick="undo()" data-t="undo"></button>
+    </div>
+    <div class="box tip" id="legend"><h3 data-t="helpTitle"></h3><div data-th="helpTxt"></div></div>
+    <button class="ghostw" type="button" onclick="openSetup()" data-t="menu"></button>
+  </aside>
+</div>
+<footer>Ilde Morales · CC BY-NC-SA 4.0</footer>
+
+<script>
+"use strict";
+const I18N = {
+  ca: {
+    title: "Timbiriche",
+    subtitle: "Punts i caixes: dibuixa línies, tanca caixes i no regales res.",
+    modeLabel: "Mode", m_2p: "Dos jugadors", m_bot: "Contra la màquina",
+    botLabel: "Màquina", b_facil: "Despistada", b_normal: "Normal", b_expert: "Experta",
+    sizeLabel: "Tauler", helpLabel: "Ajuda", h_on: "Marca les línies perilloses", h_off: "Sense ajudes",
+    namesLabel: "Noms", p0: "Blau", p1: "Taronja",
+    botName_facil: "Màquina despistada", botName_normal: "Màquina normal", botName_expert: "Màquina experta",
+    start: "Comença", resume: "Torna a la partida",
+    rulesTitle: "Com es juga",
+    rules: "<li>Per torns, cada jugador dibuixa <b>una línia</b> entre dos punts veïns.</li><li>Qui dibuixa el <b>quart costat</b> d'una caixa, se la queda i <b>torna a jugar</b>.</li><li>Quan totes les caixes estan tancades, guanya qui en té més.</li><li><b>Estratègia:</b> no dibuixes mai el tercer costat d'una caixa si pots evitar-ho. Al final, quan totes les línies siguen perilloses, regala primer la cadena més curta.</li><li><b>Truc d'expert:</b> quan et regalen una cadena llarga, de vegades convé tancar-les totes <b>menys dues</b> perquè l'altre haja d'obrir la cadena següent. La màquina experta ho sap fer.</li>",
+    scoreboard: "Marcador", left: "Queden {n} caixes",
+    turn: "Torn de {n}", thinking: "{n} pensa…",
+    tapHint: "Toca entre dos punts per dibuixar una línia.",
+    undo: "↶ Desfés", menu: "Menú i regles", again: "Una altra partida",
+    helpTitle: "Ajuda visual",
+    helpTxt: "<p>Les línies <b style=\"color:var(--risk)\">roges puntejades</b> són perilloses: deixen una caixa amb 3 costats i l'altre la podria tancar.</p><p>Les caixes <b>grogues</b> ja es poden tancar.</p>",
+    win: "Guanya {n}!", tie: "Empat!", final: "{a} · {b}"
+  },
+  es: {
+    title: "Timbiriche",
+    subtitle: "Puntos y cajas: dibuja líneas, cierra cajas y no regales nada.",
+    modeLabel: "Modo", m_2p: "Dos jugadores", m_bot: "Contra la máquina",
+    botLabel: "Máquina", b_facil: "Despistada", b_normal: "Normal", b_expert: "Experta",
+    sizeLabel: "Tablero", helpLabel: "Ayuda", h_on: "Marca las líneas peligrosas", h_off: "Sin ayudas",
+    namesLabel: "Nombres", p0: "Azul", p1: "Naranja",
+    botName_facil: "Máquina despistada", botName_normal: "Máquina normal", botName_expert: "Máquina experta",
+    start: "Empieza", resume: "Vuelve a la partida",
+    rulesTitle: "Cómo se juega",
+    rules: "<li>Por turnos, cada jugador dibuja <b>una línea</b> entre dos puntos vecinos.</li><li>Quien dibuja el <b>cuarto lado</b> de una caja se la queda y <b>vuelve a jugar</b>.</li><li>Cuando todas las cajas están cerradas, gana quien tiene más.</li><li><b>Estrategia:</b> no dibujes nunca el tercer lado de una caja si puedes evitarlo. Al final, cuando todas las líneas sean peligrosas, regala primero la cadena más corta.</li><li><b>Truco de experto:</b> cuando te regalan una cadena larga, a veces conviene cerrarlas todas <b>menos dos</b> para que el otro tenga que abrir la cadena siguiente. La máquina experta lo sabe hacer.</li>",
+    scoreboard: "Marcador", left: "Quedan {n} cajas",
+    turn: "Turno de {n}", thinking: "{n} piensa…",
+    tapHint: "Toca entre dos puntos para dibujar una línea.",
+    undo: "↶ Deshacer", menu: "Menú y reglas", again: "Otra partida",
+    helpTitle: "Ayuda visual",
+    helpTxt: "<p>Las líneas <b style=\"color:var(--risk)\">rojas punteadas</b> son peligrosas: dejan una caja con 3 lados y el otro la podría cerrar.</p><p>Las cajas <b>amarillas</b> ya se pueden cerrar.</p>",
+    win: "¡Gana {n}!", tie: "¡Empate!", final: "{a} · {b}"
+  }
+};
+
+/* ---------- motor ---------- */
+function newBoard(W,H){
+  const NH=(H+1)*W, NV=H*(W+1), N=NH+NV;
+  const hId=(x,y)=>y*W+x, vId=(x,y)=>NH+y*(W+1)+x;
+  const boxLines=[], lineBoxes=[]; for(let i=0;i<N;i++) lineBoxes.push([]);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const b=y*W+x; const L=[hId(x,y),hId(x,y+1),vId(x,y),vId(x+1,y)]; boxLines.push(L); L.forEach(l=>lineBoxes[l].push(b)); }
+  return {W,H,NH,NV,N,boxLines,lineBoxes,lines:new Array(N).fill(0),boxes:new Array(W*H).fill(-1),cur:0,score:[0,0],last:-1};
+}
+function cloneB(s){ return Object.assign({},s,{lines:s.lines.slice(),boxes:s.boxes.slice(),score:s.score.slice()}); }
+function sides(s,b){ let n=0; for(const l of s.boxLines[b]) if(s.lines[l]) n++; return n; }
+function free(s){ const L=[]; for(let i=0;i<s.N;i++) if(!s.lines[i]) L.push(i); return L; }
+function play(s,l){
+  s.lines[l]=s.cur+1; s.last=l; const done=[];
+  for(const b of s.lineBoxes[l]) if(sides(s,b)===4){ s.boxes[b]=s.cur; s.score[s.cur]++; done.push(b); }
+  if(!done.length) s.cur=1-s.cur;
+  return done;
+}
+function over(s){ return s.score[0]+s.score[1]===s.W*s.H; }
+function gives(s,l){ let closes=false, give=false; for(const b of s.lineBoxes[l]){ const c=sides(s,b); if(c===3) closes=true; if(c===2) give=true; } return !closes&&give; }
+function closes(s,l){ return s.lineBoxes[l].some(b=>sides(s,b)===3); }
+function sacrifice(s,l){
+  const t=cloneB(s); const me=t.cur; play(t,l); if(t.cur===me) return -1;
+  let n=0; for(;;){ const L=free(t).filter(x=>closes(t,x)); if(!L.length) break; n+=play(t,L[0]).length; }
+  return n;
+}
+function botMove(s,level){
+  const L=free(s); const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const cl=L.filter(l=>closes(s,l)); const safe=L.filter(l=>!closes(s,l)&&!gives(s,l));
+  if(level==='facil'){ if(cl.length&&Math.random()<.7) return pick(cl); if(safe.length&&Math.random()<.5) return pick(safe); return pick(L); }
+  if(cl.length){
+    if(level==='expert'&&!safe.length){
+      const t=cloneB(s); let n=0; for(;;){ const X=free(t).filter(x=>closes(t,x)); if(!X.length) break; n+=play(t,X[0]).length; if(t.cur!==s.cur) break; }
+      const rest=s.W*s.H-s.score[0]-s.score[1]-n;
+      if(n===2&&rest>=3){ // doble trampa: regala les dues últimes caixes per no haver d'obrir la cadena següent
+        for(const l of cl){ for(const A of s.lineBoxes[l]){ if(sides(s,A)!==3) continue;
+          const B2=s.lineBoxes[l].find(b=>b!==A&&sides(s,b)===2); if(B2===undefined) continue;
+          const lf=s.boxLines[B2].find(x=>!s.lines[x]&&x!==l); if(lf===undefined) continue;
+          if(s.lineBoxes[lf].every(b=>b===B2||sides(s,b)<2)) return lf; } }
+      }
+    }
+    return pick(cl);
+  }
+  if(safe.length) return pick(safe);
+  let best=1e9, c=[]; for(const l of L){ const n=sacrifice(s,l); if(n<best){ best=n; c=[l]; } else if(n===best) c.push(l); }
+  return pick(c);
+}
+
+/* ---------- estat ---------- */
+let lang = 'es';
+const setup = {mode:"bot", level:"facil", size:4, help:true, names:["",""]};
+try{ Object.assign(setup, JSON.parse(localStorage.getItem("jocs_timbiriche_cfg"))||{}); }catch(e){}
+let G = null, hist = [], fresh = [], thinking = false, nGame = 0;
+const $ = id => document.getElementById(id);
+function t(k, vars){
+  let s = (I18N[lang][k] !== undefined) ? I18N[lang][k] : (I18N.ca[k] !== undefined ? I18N.ca[k] : k);
+  if(vars) for(const v in vars) s = s.split("{"+v+"}").join(vars[v]);
+  return s;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function save(){ try{ localStorage.setItem("jocs_timbiriche_cfg", JSON.stringify(setup)); }catch(e){} }
+function pname(p){ if(setup.mode==="bot"&&p===1) return t("botName_"+setup.level); const n=(setup.names[p]||"").trim(); return n||t("p"+p); }
+const isBot = () => setup.mode==="bot" && G && G.cur===1 && !over(G);
+
+/* ---------- tauler ---------- */
+const NS="http://www.w3.org/2000/svg", P=100;
+function el(tag,a,parent){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); if(parent) parent.appendChild(e); return e; }
+function paint(){
+  const W=G.W,H=G.H,M=34, b=$("board"); b.innerHTML="";
+  const svg=el("svg",{viewBox:`${-M} ${-M} ${W*P+2*M} ${H*P+2*M}`},b);
+  const can=!over(G)&&!thinking&&!isBot();
+  for(let k=0;k<W*H;k++){ const x=k%W, y=(k/W)|0, o=G.boxes[k];
+    if(o>=0){ const g=el("g",{class:fresh.includes(k)?"cnew":""},svg);
+      el("rect",{x:x*P+6,y:y*P+6,width:P-12,height:P-12,rx:10,class:"bx-"+o},g);
+      const tx=el("text",{x:x*P+50,y:y*P+64,"text-anchor":"middle","font-size":40,"font-weight":800,class:"tx-"+o},g); tx.textContent=(pname(o)[0]||"?").toUpperCase(); }
+    else if(setup.help&&sides(G,k)===3&&!over(G)) el("rect",{x:x*P+10,y:y*P+10,width:P-20,height:P-20,rx:10,class:"bx-ready"},svg);
+  }
+  for(let l=0;l<G.N;l++){
+    let x1,y1,x2,y2;
+    if(l<G.NH){ const x=l%W, y=(l/W)|0; x1=x*P; y1=y*P; x2=x1+P; y2=y1; }
+    else { const k=l-G.NH, x=k%(W+1), y=(k/(W+1))|0; x1=x*P; y1=y*P; x2=x1; y2=y1+P; }
+    const o=G.lines[l];
+    if(o){ el("line",{x1,y1,x2,y2,"stroke-width":11,"stroke-linecap":"round",class:"ln-"+(o-1)+(l===G.last?" nova":"")},svg); }
+    else {
+      const risk=setup.help&&gives(G,l);
+      el("line",{x1,y1,x2,y2,"stroke-width":risk?7:6,"stroke-linecap":"round","stroke-dasharray":risk?"2 10":"0",class:risk?"ln-risk":"ln-free"},svg);
+      if(can){ const h=el("line",{x1,y1,x2,y2,"stroke-width":44,class:"hit"},svg); h.addEventListener("click",()=>human(l)); }
+    }
+  }
+  for(let y=0;y<=H;y++) for(let x=0;x<=W;x++) el("circle",{cx:x*P,cy:y*P,r:9,class:"dotc"},svg);
+  panel();
+}
+function panel(){
+  const col=["var(--p0)","var(--p1)"];
+  $("score").innerHTML=[0,1].map(p=>'<div class="team'+(p===G.cur&&!over(G)?' act':'')+'" style="color:'+col[p]+'"><span class="dot" style="background:'+col[p]+'"></span><span class="nm">'+esc(pname(p))+'</span><span class="sc">'+G.score[p]+'</span></div>').join("");
+  $("left").textContent=t("left",{n:G.W*G.H-G.score[0]-G.score[1]});
+  const fin=over(G);
+  $("end").hidden=!fin; $("msg").hidden=fin;
+  if(fin){ const [a,b]=G.score, w=a>b?0:b>a?1:-1;
+    $("endText").innerHTML=(w<0?esc(t("tie")):'<span style="color:'+col[w]+'">'+esc(t("win",{n:pname(w)}))+'</span>')+'<br><span class="muted" style="font-size:1.1rem">'+esc(pname(0))+' '+a+' · '+b+' '+esc(pname(1))+'</span>'; }
+  else $("msg").innerHTML='<span style="color:'+col[G.cur]+'">'+esc(thinking?t("thinking",{n:pname(1)}):t("turn",{n:pname(G.cur)}))+'</span><span class="muted" style="display:block;font-weight:600;font-size:.95rem;margin-top:4px">'+esc(t("tapHint"))+'</span>';
+  $("bUndo").disabled=!hist.length||thinking||fin;
+  $("legend").hidden=!setup.help;
+}
+function human(l){ if(G.lines[l]||thinking||isBot()) return; hist.push(cloneB(G)); if(hist.length>60) hist.shift(); move(l); }
+function move(l){
+  fresh=play(G,l); paint();
+  if(!over(G)&&isBot()) botTurn();
+}
+function botTurn(){
+  thinking=true; panel(); paint();
+  setTimeout(()=>{ thinking=false; if(!G||over(G)||!isBot()){ paint(); return; } move(botMove(G,setup.level)); },520);
+}
+function undo(){ if(!hist.length||thinking) return; G=hist.pop(); fresh=[]; paint(); }
+function start(){
+  save(); G=newBoard(setup.size,setup.size); G.cur=nGame%2; nGame++; hist=[]; fresh=[]; thinking=false;
+  $("setup").classList.add("hidden"); paint();
+  if(isBot()) botTurn();
+}
+
+/* ---------- configuració ---------- */
+function toolsHTML(){
+  return '<div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost'+(lang==='ca'?' on':'')+'" type="button" onclick="setLang(\'ca\')">VAL</button><button class="small ghost'+(lang==='es'?' on':'')+'" type="button" onclick="setLang(\'es\')">CAS</button></div>';
+}
+function segHTML(key, items){
+  let h='<div class="seg">';
+  items.forEach(([val,label])=>{ const arg=typeof val==="number"||typeof val==="boolean"?String(val):"\'"+val+"\'";
+    h+='<button type="button" class="'+(setup[key]===val?'on':'')+'" onclick="setOpt(\''+key+'\','+arg+')">'+esc(label)+'</button>'; });
+  return h+'</div>';
+}
+function renderSetup(){
+  let h='<div class="sbox"><div class="top"><div><h1>'+esc(t("title"))+'</h1><p class="sub">'+esc(t("subtitle"))+'</p></div>'+toolsHTML()+'</div>';
+  h+='<div class="row"><label>'+esc(t("modeLabel"))+'</label>'+segHTML("mode",[["bot",t("m_bot")],["2p",t("m_2p")]])+'</div>';
+  if(setup.mode==="bot") h+='<div class="row"><label>'+esc(t("botLabel"))+'</label>'+segHTML("level",[["facil",t("b_facil")],["normal",t("b_normal")],["expert",t("b_expert")]])+'</div>';
+  h+='<div class="row"><label>'+esc(t("sizeLabel"))+'</label>'+segHTML("size",[3,4,5,6].map(n=>[n,n+"×"+n]))+'</div>';
+  h+='<div class="row"><label>'+esc(t("helpLabel"))+'</label>'+segHTML("help",[[true,t("h_on")],[false,t("h_off")]])+'</div>';
+  h+='<div class="row"><label>'+esc(t("namesLabel"))+'</label><div class="names">';
+  const np=setup.mode==="bot"?1:2, col=["var(--p0)","var(--p1)"];
+  for(let i=0;i<np;i++) h+='<input value="'+esc(setup.names[i])+'" placeholder="'+esc(t("p"+i))+'" style="border-color:'+col[i]+'" oninput="setup.names['+i+']=this.value" aria-label="'+esc(t("p"+i))+'">';
+  h+='</div></div><div class="row"><button class="big" type="button" onclick="start()">'+esc(t("start"))+'</button>';
+  if(G&&!over(G)) h+='<button class="big alt" type="button" onclick="resume()">'+esc(t("resume"))+'</button>';
+  h+='</div><h2>'+esc(t("rulesTitle"))+'</h2><ul class="rules">'+t("rules")+'</ul></div>';
+  $("setup").innerHTML=h;
+}
+function setOpt(k,v){ setup[k]=v; save(); renderSetup(); }
+function openSetup(){ renderSetup(); $("setup").classList.remove("hidden"); }
+function resume(){ save(); $("setup").classList.add("hidden"); paint(); if(isBot()&&!thinking) botTurn(); }
+
+/* ---------- idioma ---------- */
+function applyLang(){
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-th]").forEach(e => e.innerHTML = t(e.dataset.th));
+  $("bCa").classList.toggle("on", lang==="ca");
+  $("bEs").classList.toggle("on", lang==="es");
+  if(!$("setup").classList.contains("hidden")) renderSetup();
+  if(G) paint();
+}
+function setLang(l){
+  lang = l;
+  try { history.replaceState(null, '', l === 'es' ? '/es/timbiriche/' : '/timbiriche/' + location.search); } catch(e) {}
+  document.documentElement.lang = l;
+  applyLang();
+}
+
+renderSetup();
+applyLang();
+</script>
+</body>
+</html>
