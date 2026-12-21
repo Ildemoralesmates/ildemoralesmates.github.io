@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop: Juego de categorías con una letra y contrarreloj</title>
+<style>
+:root{
+  --bg:#f3f1f7; --card:#ffffff; --ink:#1f2340; --muted:#646a82; --line:#dcdae8; --grid:#e6e2f3;
+  --accent:#4f46e5; --pen:#1d4fb8; --stop:#cf2030; --soft:#eceafb; --ok:#15803d; --half:#fde68a; --halfink:#713f12; --full:#cdeed8; --fullink:#14532d;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#13141c; --card:#1c1e2a; --ink:#e9eaf3; --muted:#a0a5ba; --line:#343850; --grid:#262939; --accent:#7f7bff; --pen:#9cc0ff; --stop:#e0404e; --soft:#292b48; --ok:#4ade80; --half:#5f4a0e; --halfink:#fdeeb8; --full:#17492c; --fullink:#d5f7e1}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:.7em 1.1em;background:var(--accent);color:#fff;font-weight:700;transition:transform .08s,filter .15s}
+@media (prefers-color-scheme:dark){button{color:#0e0f18}}
+button:hover{filter:brightness(1.08)}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font-weight:600}
+button.small{padding:.4em .75em;font-size:.85rem;border-radius:9px}
+button.big{font-size:1.25em;padding:.8em 1.2em}
+.hl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:9px;padding:.4em .75em;color:inherit;font-size:.85rem;font-weight:600}
+input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:.5em .7em;min-width:0}
+
+/* ---------- taula de joc ---------- */
+#app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(15rem,1fr);gap:16px;height:100vh;padding:16px}
+#app.wide{grid-template-columns:minmax(0,1fr) 16rem}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 20px 18px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.sheet{background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15em;display:flex;align-items:center;gap:.5em}
+.oct{display:inline-block;width:1.15em;height:1.15em;background:var(--stop);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools .on{border-color:var(--accent)}
+.counter{color:var(--muted);font-weight:700}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.letter{font-size:clamp(7rem,34vh,17rem);font-weight:900;line-height:.95;color:var(--pen)}
+.letter.q{color:var(--line)}
+.letter.s{font-size:clamp(3rem,9vh,5rem)}
+.catline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.catline span{background:var(--soft);border-radius:10px;padding:.3em .7em;font-weight:700;font-size:clamp(1rem,1.7vw,1.5rem)}
+.clock{font-size:clamp(1.8rem,4.5vw,3.4rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.clock.hot{color:var(--stop)}
+.bar{width:100%;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--ok)}
+.bar.hot i{background:var(--stop)}
+.stopbtn{position:relative;width:clamp(7.5rem,22vh,11rem);aspect-ratio:1;padding:0;border-radius:0;background:var(--stop);color:#fff;font-size:clamp(1.7rem,5vh,2.6rem);font-weight:900;letter-spacing:.02em;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.stopbtn:focus-visible{outline:none;text-decoration:underline}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}
+.stopped{font-size:clamp(3rem,13vh,7rem);font-weight:900;color:var(--stop);line-height:1}
+.lead{font-size:clamp(1.1rem,2vw,1.6rem);color:var(--muted);font-weight:600;max-width:34ch}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0}
+h3{margin:0;font-size:.95rem;font-weight:800}
+.mk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:700}
+.mk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk .pt{font-variant-numeric:tabular-nums;font-weight:900}
+.mk .tr{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.mk .tr i{display:block;height:100%;background:var(--accent)}
+.scr{overflow-x:auto}
+table{border-collapse:collapse}
+.hist{width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hist th,.hist td{border-bottom:1px solid var(--line);padding:.3em .4em;text-align:right;white-space:nowrap}
+.hist th{color:var(--muted);font-weight:700;max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
+.hist td:first-child,.hist th:first-child{text-align:left}
+.hist td:first-child{font-weight:900;color:var(--pen);font-size:1.1em}
+
+/* ---------- puntuació ---------- */
+.pt-t{width:100%;border-spacing:5px;border-collapse:separate}
+.pt-t th{font-size:.88rem;line-height:1.2;font-weight:700;vertical-align:bottom;padding:0 .2em .2em}
+.pt-t th.pn{text-align:left;vertical-align:middle;font-size:1.05rem;position:sticky;left:0;background:var(--card);z-index:1;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-t td{padding:0;min-width:4.6rem;height:1px}
+.pc{width:100%;height:100%;min-height:3rem;border-radius:10px;padding:.35em .3em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:900;font-variant-numeric:tabular-nums;font-size:1.15rem;line-height:1.15}
+.pc.f{background:var(--full);color:var(--fullink)}
+.pc.h{background:var(--half);color:var(--halfink)}
+.pc.z{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.pc .w{font-size:.85rem;font-weight:600;max-width:10rem;overflow-wrap:anywhere}
+.pc .w.bad{text-decoration:line-through}
+.sum{display:flex;align-items:center;justify-content:center;min-height:3rem;font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums}
+.tip{display:block;margin:3px auto 0;padding:.15em .5em;font-size:.8rem;border-radius:7px}
+.tipw{display:block;color:var(--pen);font-weight:800;margin-top:3px;font-size:.88rem}
+
+/* ---------- escriure en pantalla ---------- */
+.form{width:min(560px,100%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;align-items:center;text-align:left}
+.form label{font-weight:700}
+.form input{width:100%;font-size:1.15rem}
+.form input.bad{border-color:var(--stop)}
+
+/* ---------- final ---------- */
+.rank{list-style:none;margin:0;padding:0;width:min(520px,100%);display:flex;flex-direction:column;gap:8px;text-align:left}
+.rank li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:.5em .9em;border-radius:12px;background:var(--soft);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.rank li.w{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.rank li.w{color:#0e0f18}}
+.rank .nm{overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- configuració ---------- */
+.overlay{position:fixed;inset:0;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;z-index:10;overflow:auto;padding:16px}
+.overlay.hidden{display:none}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;width:min(860px,100%);display:flex;flex-direction:column;gap:10px}
+.sc h1{margin:0;font-size:1.9rem;display:flex;align-items:center;gap:.4em}
+.sc h3{margin:.7em 0 0}
+.two h3{margin-bottom:8px}.two p{margin-top:6px}
+.sc p{margin:0;color:var(--muted);max-width:70ch}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;padding:.5em .85em}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (prefers-color-scheme:dark){.seg button.on{color:#0e0f18}}
+.seg.cat button{padding:.4em .75em;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:8px}
+.lbl{color:var(--muted);font-weight:700;font-size:.88rem}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:.5em}
+.warn{color:var(--stop);font-weight:700}
+@media (max-width:820px){
+  #app,#app.wide{grid-template-columns:minmax(0,1fr);height:auto;min-height:100vh;padding:10px;gap:10px}
+  .stage{padding:12px;overflow:visible}.main{padding:14px 0}
+  .two{grid-template-columns:1fr}.sc{padding:16px}
+  .letter{font-size:clamp(7rem,40vw,13rem)}.letter.s{font-size:4rem}
+  .form{grid-template-columns:1fr;gap:3px}.form input{margin-bottom:8px}
+}
+
+/* ---------- full imprimible ---------- */
+#print{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding:14px}
+#print.show{display:block}
+#print .pbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
+.pg{background:#fff;color:#000;padding:16px;border-radius:8px;min-width:640px}
+.pg header{display:flex;justify-content:space-between;gap:20px;font-weight:800;font-size:15pt;margin-bottom:4mm}
+.pg header span{flex:1;max-width:120mm;font-weight:600;font-size:12pt;border-bottom:1pt solid #000;text-align:left}
+.pg table{width:100%;table-layout:fixed}
+.pg th,.pg td{border:1pt solid #000;text-align:center;height:15.5mm;font-size:11pt}
+.pg th{height:10mm;overflow-wrap:break-word;font-size:10.5pt}
+.pg .n{width:16mm}.pg .p{width:21mm}
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  html,body{background:#fff!important}
+  body>*:not(#print){display:none!important}
+  #print{display:block!important;position:static;padding:0;background:#fff;overflow:visible}
+  #print .pbar{display:none!important}
+  .pg{padding:0;border-radius:0}
+}
+.hl{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:0 9px;color:inherit;background:transparent;font-size:.9em}
+</style>
+<meta name="description" content="El Stop (o Tutti Frutti) de toda la vida para jugar en casa o en clase: la pantalla saca la letra, lleva el reloj y suma los puntos. Categorías clásicas, de mates, de ciencias y de geografía, o las tuyas, y hoja para imprimir. Bilingüe VAL/CAS.">
+<link rel="canonical" href="https://ildemoralesmates.github.io/es/stop-categories/">
+<link rel="alternate" hreflang="ca" href="https://ildemoralesmates.github.io/stop-categories/">
+<link rel="alternate" hreflang="es" href="https://ildemoralesmates.github.io/es/stop-categories/">
+<link rel="alternate" hreflang="x-default" href="https://ildemoralesmates.github.io/stop-categories/">
+<meta name="author" content="Ilde Morales">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Recursos de matemáticas">
+<meta property="og:title" content="Stop: Juego de categorías con una letra y contrarreloj">
+<meta property="og:description" content="El Stop (o Tutti Frutti) de toda la vida para jugar en casa o en clase: la pantalla saca la letra, lleva el reloj y suma los puntos. Categorías clásicas, de mates, de ciencias y de geografía, o las tuyas, y hoja para imprimir. Bilingüe VAL/CAS.">
+<meta property="og:url" content="https://ildemoralesmates.github.io/es/stop-categories/">
+<meta property="og:image" content="https://ildemoralesmates.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://ildemoralesmates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="setup" class="overlay"><div class="sc"><div class="top"><h1><span class="oct"></span>Stop</h1><div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a><button class="small ghost" onclick="setLang('ca')">VAL</button><button class="small ghost on" onclick="setLang('es')">CAS</button></div></div><p>Sale una letra, rellenáis todas las categorías con palabras que empiecen por ella y el primero que acabe grita «¡Stop!».</p><h3>¿Dónde escribís?</h3><div class="seg"><button class="on" aria-pressed="true" onclick="set('mode','paper')">En papel</button><button class="" aria-pressed="false" onclick="set('mode','screen')">En esta pantalla, por turnos</button></div><p>La pantalla saca la letra, lleva el reloj y hace el recuento. Cada uno juega con su hoja.</p><h3>Categorías</h3><div class="seg"><button class="on" aria-pressed="true" onclick="preset('classic')">Clásico</button><button class="" aria-pressed="false" onclick="preset('mates')">Mates</button><button class="" aria-pressed="false" onclick="preset('cien')">Ciencias</button><button class="" aria-pressed="false" onclick="preset('geo')">Geografía</button></div><div class="seg cat"><button class="on" aria-pressed="true" onclick="togCat(0)">Nombre</button><button class="on" aria-pressed="true" onclick="togCat(1)">Comida</button><button class="on" aria-pressed="true" onclick="togCat(2)">Animal</button><button class="on" aria-pressed="true" onclick="togCat(3)">Película</button><button class="on" aria-pressed="true" onclick="togCat(4)">Lugar</button><button class="" aria-pressed="false" onclick="togCat(5)">Objeto</button><button class="" aria-pressed="false" onclick="togCat(6)">Oficio</button><button class="" aria-pressed="false" onclick="togCat(7)">Deporte</button><button class="" aria-pressed="false" onclick="togCat(8)">Personaje famoso</button><button class="" aria-pressed="false" onclick="togCat(9)">Palabra de mates</button><button class="" aria-pressed="false" onclick="togCat(10)">Magnitud o unidad</button><button class="" aria-pressed="false" onclick="togCat(11)">Objeto con forma geométrica</button><button class="" aria-pressed="false" onclick="togCat(12)">Cosa que se vende a peso, litros o metros</button><button class="" aria-pressed="false" onclick="togCat(13)">Oficio que necesita mates</button><button class="" aria-pressed="false" onclick="togCat(14)">Elemento o compuesto químico</button><button class="" aria-pressed="false" onclick="togCat(15)">Parte del cuerpo</button><button class="" aria-pressed="false" onclick="togCat(16)">Ser vivo</button><button class="" aria-pressed="false" onclick="togCat(17)">Aparato o instrumento</button><button class="" aria-pressed="false" onclick="togCat(18)">País</button><button class="" aria-pressed="false" onclick="togCat(19)">Ciudad</button><button class="" aria-pressed="false" onclick="togCat(20)">Río, mar o lago</button><button class="" aria-pressed="false" onclick="togCat(21)">Montaña, sierra o isla</button><button class="" aria-pressed="false" onclick="togCat(22)">Pueblo valenciano</button></div><div class="row"><input id="own" maxlength="32" aria-label="Una categoría vuestra" placeholder="Una categoría vuestra" value="" oninput="ownTxt=this.value" onkeydown="if(event.key==='Enter')addOwn()"><button class="ghost" onclick="addOwn()">Añadir</button></div><h3>Equipos o jugadores</h3><div class="seg"><button class="" aria-pressed="false" onclick="set('n',1)">1</button><button class="" aria-pressed="false" onclick="set('n',2)">2</button><button class="" aria-pressed="false" onclick="set('n',3)">3</button><button class="on" aria-pressed="true" onclick="set('n',4)">4</button><button class="" aria-pressed="false" onclick="set('n',5)">5</button><button class="" aria-pressed="false" onclick="set('n',6)">6</button><button class="" aria-pressed="false" onclick="set('n',7)">7</button><button class="" aria-pressed="false" onclick="set('n',8)">8</button></div><div class="names"><input maxlength="18" aria-label="Equipo 1" placeholder="Equipo 1" value="" oninput="cfg.names[0]=this.value;save()"><input maxlength="18" aria-label="Equipo 2" placeholder="Equipo 2" value="" oninput="cfg.names[1]=this.value;save()"><input maxlength="18" aria-label="Equipo 3" placeholder="Equipo 3" value="" oninput="cfg.names[2]=this.value;save()"><input maxlength="18" aria-label="Equipo 4" placeholder="Equipo 4" value="" oninput="cfg.names[3]=this.value;save()"></div><div class="two"><div><h3>Tiempo por letra</h3><div class="seg"><button class="" aria-pressed="false" onclick="set('time',60)">1 min</button><button class="" aria-pressed="false" onclick="set('time',90)">1:30</button><button class="on" aria-pressed="true" onclick="set('time',120)">2 min</button><button class="" aria-pressed="false" onclick="set('time',180)">3 min</button><button class="" aria-pressed="false" onclick="set('time',0)">Sin límite</button></div></div><div><h3>Letras</h3><div class="seg"><button class="" aria-pressed="false" onclick="set('letters','easy')">Fáciles</button><button class="on" aria-pressed="true" onclick="set('letters','norm')">Normales</button><button class="" aria-pressed="false" onclick="set('letters','all')">Todas</button></div></div><div><h3>Puntos (única / repetida / en blanco)</h3><div class="seg"><button class="on" aria-pressed="true" onclick="set('scale','a')">100 / 50 / 0</button><button class="" aria-pressed="false" onclick="set('scale','b')">10 / 5 / 0</button><button class="" aria-pressed="false" onclick="set('scale','c')">20 / 10 / 5 / 0</button></div></div><div><h3>Las sumas</h3><div class="seg"><button class="on" aria-pressed="true" onclick="set('hand',false)">Automáticas</button><button class="" aria-pressed="false" onclick="set('hand',true)">Primero las hacéis vosotros</button></div></div><div><h3>Letras por partida</h3><div class="seg"><button class="" aria-pressed="false" onclick="set('rounds',5)">5</button><button class="" aria-pressed="false" onclick="set('rounds',8)">8</button><button class="" aria-pressed="false" onclick="set('rounds',12)">12</button><button class="on" aria-pressed="true" onclick="set('rounds',0)">Sin límite</button></div></div><div><h3>Después del grito</h3><div class="seg"><button class="on" aria-pressed="true" onclick="set('grace',0)">Paramos en seco</button><button class="" aria-pressed="false" onclick="set('grace',10)">10 segundos más</button></div></div></div><div class="row" style="margin-top:12px"><button class="big" onclick="newGame()">Empezar</button><button class="ghost" onclick="sheet(cfg.cats)">Hoja para imprimir</button></div><details><summary>Cómo se juega y cómo se puntúa</summary><p>Una palabra válida que no tiene nadie más vale 100 puntos; si la repite alguien, 50 para cada uno; en blanco o incorrecta, 0. En la tabla de puntos todas las casillas salen con la puntuación máxima: tocad las que haya que bajar. Si hay discusión, decide la mesa (o el profesor). Los artículos no cuentan: «El rey león» vale para la R. La barra espaciadora saca la letra y hace Stop.</p></details></div></div>
+<div id="print"></div>
+<script>
+/* ---------- textos ---------- */
+const I18N = {
+ca: {
+  title:'Stop', subtitle:'Ix una lletra, ompliu totes les categories amb paraules que comencen per ella i el primer que acabe crida «Stop!».',
+  mode:'On escriviu?', mPaper:'En paper', mScreen:'En esta pantalla, per torns',
+  mPaperH:'La pantalla trau la lletra, porta el rellotge i fa el recompte. Cadascú juga amb el seu full.',
+  mScreenH:'Cada jugador escriu quan li toca, sense que els altres miren. Les paraules repetides es detecten soles.',
+  cats:'Categories', preset:'Jocs de categories', pClassic:'Clàssic', pMates:'Mates', pCien:'Ciències', pGeo:'Geografia',
+  addCat:'Afegir', addPh:'Una categoria vostra', maxCat:'Vuit categories com a màxim.', minCat:'Trieu almenys dues categories.',
+  players:'Equips o jugadors', team:'Equip {n}', time:'Temps per lletra', noTime:'Sense límit',
+  letters:'Lletres', lEasy:'Fàcils', lNorm:'Normals', lAll:'Totes',
+  scale:'Punts (única / repetida / en blanc)', scaleC:'20 / 10 / 5 / 0', scaleCH:'20 punts si ningú més ha posat res en eixa categoria.',
+  grace:'Després del crit', g0:'Parem de colp', g10:'10 segons més',
+  sums:'Les sumes', sAuto:'Automàtiques', sHand:'Primer les feu vosaltres', rounds:'Lletres per partida', rFree:'Sense límit',
+  start:'Començar', resume:'Continuar la partida', sheet:'Full per a imprimir', how:'Com es juga i com es puntua',
+  howText:'Una paraula vàlida que no té ningú més val 100 punts; si la repetix algú, 50 per a cadascú; en blanc o incorrecta, 0. En la taula de punts totes les caselles ixen amb la puntuació màxima: toqueu les que calga abaixar. Si hi ha discussió, decidix la taula (o el professor). Els articles no compten: «El rei lleó» val per a la R. La barra espaiadora trau la lletra i fa Stop.',
+  round:'Ronda {n}', roundOf:'Ronda {n} de {m}', draw:'Traure lletra', ready:'Llapis a punt?', readyS:'Quan traieu la lletra comença a córrer el temps.',
+  skip:'Una altra lletra', stop:'STOP!', last:'Últims segons!', pens:'Llapis a la taula!', toScore:'Puntuar',
+  turn:'Torn: {p}', turnS:'La resta, a mirar cap a una altra banda. En començar ix la lletra i corre el temps.', turnN:'Passeu la pantalla sense dir la lletra.', go:'Començar el meu torn',
+  scoreT:'Puntuem la {l}', scoreH:'Toqueu una casella per a canviar els punts.', total:'Total', save:'Anotar i continuar', saveEnd:'Anotar i vore el final', see:'Descobrir',
+  idea:'Una idea?', noIdea:'Molt difícil!', board:'Marcador', history:'Lletra a lletra', undo:'Corregir l\'última ronda', finish:'Acabar la partida',
+  confirmFinish:'Voleu acabar la partida ara?', confirmNew:'Voleu començar una partida nova? Es perdrà el marcador actual.',
+  winner:'Guanya {p}!', tie:'Empat entre {p}!', and:' i ', solo:'{n} punts!', again:'Revenja', change:'Canviar la configuració',
+  settings:'Configuració', sound:'So', fullscreen:'Pantalla completa', print:'Imprimir', download:'Descarregar (HTML)', close:'Tancar', name:'Nom:', letter:'Lletra', points:'Punts',
+  pts:'{c}, {p}: {n} punts. Tocar per a canviar',
+  c_nom:'Nom', c_menjar:'Menjar', c_animal:'Animal', c_peli:'Pel·lícula', c_lloc:'Lloc', c_objecte:'Objecte', c_ofici:'Ofici', c_esport:'Esport', c_famos:'Personatge famós',
+  c_mates:'Paraula de mates', c_uni:'Magnitud o unitat', c_forma:'Objecte amb forma geomètrica', c_mesura:'Cosa que es ven a pes, litres o metres', c_oficim:'Ofici on calen mates',
+  c_elem:'Element o compost químic', c_cos:'Part del cos', c_viu:'Ésser viu', c_aparell:'Aparell o instrument',
+  c_pais:'País', c_ciutat:'Ciutat', c_aigua:'Riu, mar o llac', c_relleu:'Muntanya, serra o illa', c_poble:'Poble valencià'
+},
+es: {
+  title:'Stop', subtitle:'Sale una letra, rellenáis todas las categorías con palabras que empiecen por ella y el primero que acabe grita «¡Stop!».',
+  mode:'¿Dónde escribís?', mPaper:'En papel', mScreen:'En esta pantalla, por turnos',
+  mPaperH:'La pantalla saca la letra, lleva el reloj y hace el recuento. Cada uno juega con su hoja.',
+  mScreenH:'Cada jugador escribe cuando le toca, sin que los demás miren. Las palabras repetidas se detectan solas.',
+  cats:'Categorías', preset:'Juegos de categorías', pClassic:'Clásico', pMates:'Mates', pCien:'Ciencias', pGeo:'Geografía',
+  addCat:'Añadir', addPh:'Una categoría vuestra', maxCat:'Ocho categorías como máximo.', minCat:'Elegid al menos dos categorías.',
+  players:'Equipos o jugadores', team:'Equipo {n}', time:'Tiempo por letra', noTime:'Sin límite',
+  letters:'Letras', lEasy:'Fáciles', lNorm:'Normales', lAll:'Todas',
+  scale:'Puntos (única / repetida / en blanco)', scaleC:'20 / 10 / 5 / 0', scaleCH:'20 puntos si nadie más ha puesto nada en esa categoría.',
+  grace:'Después del grito', g0:'Paramos en seco', g10:'10 segundos más',
+  sums:'Las sumas', sAuto:'Automáticas', sHand:'Primero las hacéis vosotros', rounds:'Letras por partida', rFree:'Sin límite',
+  start:'Empezar', resume:'Continuar la partida', sheet:'Hoja para imprimir', how:'Cómo se juega y cómo se puntúa',
+  howText:'Una palabra válida que no tiene nadie más vale 100 puntos; si la repite alguien, 50 para cada uno; en blanco o incorrecta, 0. En la tabla de puntos todas las casillas salen con la puntuación máxima: tocad las que haya que bajar. Si hay discusión, decide la mesa (o el profesor). Los artículos no cuentan: «El rey león» vale para la R. La barra espaciadora saca la letra y hace Stop.',
+  round:'Ronda {n}', roundOf:'Ronda {n} de {m}', draw:'Sacar letra', ready:'¿Lápices listos?', readyS:'Al sacar la letra empieza a correr el tiempo.',
+  skip:'Otra letra', stop:'¡STOP!', last:'¡Últimos segundos!', pens:'¡Lápices en la mesa!', toScore:'Puntuar',
+  turn:'Turno: {p}', turnS:'Los demás, a mirar a otro lado. Al empezar sale la letra y corre el tiempo.', turnN:'Pasad la pantalla sin decir la letra.', go:'Empezar mi turno',
+  scoreT:'Puntuamos la {l}', scoreH:'Tocad una casilla para cambiar los puntos.', total:'Total', save:'Anotar y seguir', saveEnd:'Anotar y ver el final', see:'Descubrir',
+  idea:'¿Una idea?', noIdea:'¡Muy difícil!', board:'Marcador', history:'Letra a letra', undo:'Corregir la última ronda', finish:'Acabar la partida',
+  confirmFinish:'¿Queréis acabar la partida ahora?', confirmNew:'¿Queréis empezar una partida nueva? Se perderá el marcador actual.',
+  winner:'¡Gana {p}!', tie:'¡Empate entre {p}!', and:' y ', solo:'¡{n} puntos!', again:'Revancha', change:'Cambiar la configuración',
+  settings:'Configuración', sound:'Sonido', fullscreen:'Pantalla completa', print:'Imprimir', download:'Descargar (HTML)', close:'Cerrar', name:'Nombre:', letter:'Letra', points:'Puntos',
+  pts:'{c}, {p}: {n} puntos. Tocar para cambiar',
+  c_nom:'Nombre', c_menjar:'Comida', c_animal:'Animal', c_peli:'Película', c_lloc:'Lugar', c_objecte:'Objeto', c_ofici:'Oficio', c_esport:'Deporte', c_famos:'Personaje famoso',
+  c_mates:'Palabra de mates', c_uni:'Magnitud o unidad', c_forma:'Objeto con forma geométrica', c_mesura:'Cosa que se vende a peso, litros o metros', c_oficim:'Oficio que necesita mates',
+  c_elem:'Elemento o compuesto químico', c_cos:'Parte del cuerpo', c_viu:'Ser vivo', c_aparell:'Aparato o instrumento',
+  c_pais:'País', c_ciutat:'Ciudad', c_aigua:'Río, mar o lago', c_relleu:'Montaña, sierra o isla', c_poble:'Pueblo valenciano'
+}};
+let lang = 'es';
+const t = (k, v) => {
+  let s = (I18N[lang] && I18N[lang][k]) || k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+/* ---------- categories i idees (una per lletra, en l'ordre de BL; «-» = no n'hi ha cap de raonable) ---------- */
+const PRESET = {
+  classic: ['nom', 'menjar', 'animal', 'peli', 'lloc'],
+  mates: ['mates', 'uni', 'forma', 'mesura', 'oficim'],
+  cien: ['elem', 'cos', 'viu', 'aparell', 'uni'],
+  geo: ['pais', 'ciutat', 'aigua', 'relleu', 'poble']
+};
+const PNAME = { classic: 'pClassic', mates: 'pMates', cien: 'pCien', geo: 'pGeo' };
+const EXTRA = ['objecte', 'ofici', 'esport', 'famos'];
+const ALLCATS = [...new Set([...PRESET.classic, ...EXTRA, ...PRESET.mates, ...PRESET.cien, ...PRESET.geo])];
+const BL = 'ABCDEFGHIJLMNOPRSTUV';
+const IDEES = {
+ca: {
+  nom:'Anna|Bernat|Carla|Dídac|Elena|Ferran|Gemma|Hèctor|Irene|Jaume|Laia|Marc|Neus|Oriol|Paula|Ramon|Sara|Teresa|Úrsula|Vicent',
+  menjar:'arròs|bunyols|cigrons|dàtils|espinacs|figues|gaspatxo|hamburguesa|iogurt|julivert|llentilles|macarrons|nous|olives|paella|raïm|síndria|truita|-|vedella',
+  animal:'abella|balena|cavall|dofí|elefant|formiga|girafa|hipopòtam|iguana|jaguar|llop|mussol|nyu|orca|pingüí|ratolí|serp|tortuga|-|voltor',
+  peli:'Aladdín|Bambi|Cars|Dumbo|E.T.|Frozen|Grease|Hook|Indiana Jones|Jumanji|Lilo i Stitch|Madagascar|Nosferatu|Oliver Twist|Peter Pan|Ratatouille|Shrek|Titanic|Up|Vaiana',
+  lloc:'Alacant|Barcelona|Castelló|Dénia|Eivissa|França|Gandia|Hongria|Itàlia|Japó|Lleida|Morella|Noruega|Oriola|Portugal|Roma|Sagunt|Tavernes|Utiel|València',
+  objecte:'agulla|bolígraf|cadira|dau|espill|forquilla|got|hamaca|impressora|joguet|llapis|martell|nevera|ordinador|paraigua|rellotge|sofà|tisores|urna|ventilador',
+  ofici:'arquitecta|bomber|cuinera|dentista|electricista|fuster|granger|historiadora|infermera|jardiner|llauradora|metge|notària|oculista|periodista|rellotger|sastre|taxista|uixer|veterinària',
+  mates:'angle|bisectriu|circumferència|divisor|equació|fracció|grau|hipotenusa|incògnita|jerarquia d\'operacions|longitud|mediana|numerador|ordenada|polígon|radi|segment|triangle|unitat|vèrtex',
+  uni:'ampere|bar|coulomb|densitat|energia|força|gram|hora|intensitat|joule|litre|metre|newton|ohm|pascal|radiant|segon|temperatura|unitat astronòmica|volt',
+  elem:'argent|bor|carboni|diòxid de carboni|estany|ferro|gal·li|heli|iode|-|liti|magnesi|neó|or|plom|radi|sodi|titani|urani|vanadi',
+  cos:'artèria|braç|colze|dit|esquena|fetge|genoll|húmer|intestí|-|llengua|mà|nas|orella|pulmó|ròtula|sacre|turmell|ungla|ventre',
+  pais:'Alemanya|Brasil|Canadà|Dinamarca|Egipte|França|Grècia|Hongria|Itàlia|Japó|Líban|Marroc|Noruega|Oman|Portugal|Romania|Suècia|Turquia|Uruguai|Veneçuela',
+  ciutat:'Atenes|Berlín|Còrdova|Dublín|Estocolm|Florència|Granada|Hèlsinki|Istanbul|Jerusalem|Lisboa|Madrid|Nàpols|Oslo|París|Roma|Sevilla|Tòquio|Utrecht|Viena',
+  aigua:'Amazones|Bàltic|Congo|Danubi|Ebre|Fluvià|Ganges|Huron|Indus|Jordà|Loira|Mississipí|Nil|Orinoco|Po|Rin|Sena|Tàmesi|Ural|Volga',
+  poble:'Alzira|Benidorm|Cullera|Dénia|Elx|Foios|Gandia|Herbers|Ibi|Jacarilla|Llíria|Morella|Novelda|Oliva|Paterna|Requena|Sueca|Torrent|Utiel|Vila-real'
+},
+es: {
+  nom:'Ana|Blanca|Carlos|David|Elena|Fernando|Gloria|Hugo|Irene|Jorge|Laura|Marcos|Noelia|Óscar|Paula|Raúl|Sara|Teresa|Úrsula|Víctor',
+  menjar:'arroz|berenjena|croquetas|dátiles|espaguetis|fresas|gazpacho|hamburguesa|-|jamón|lentejas|macarrones|nueces|olivas|paella|rosquillas|sandía|tortilla|uvas|vieiras',
+  animal:'ardilla|ballena|caballo|delfín|elefante|foca|gato|hipopótamo|iguana|jirafa|lobo|mono|nutria|oso|pingüino|ratón|serpiente|tortuga|urraca|vaca',
+  peli:'Aladdín|Bambi|Cars|Dumbo|E.T.|Frozen|Grease|Hook|Indiana Jones|Jumanji|Lilo y Stitch|Madagascar|Nosferatu|Oliver Twist|Peter Pan|Ratatouille|Shrek|Titanic|Up|Vaiana',
+  lloc:'Alicante|Barcelona|Córdoba|Denia|Extremadura|Francia|Gandia|Hungría|Italia|Japón|Lisboa|Morella|Noruega|Oviedo|Portugal|Rusia|Sevilla|Teruel|Uruguay|Valencia',
+  objecte:'aguja|bolígrafo|cuchara|dado|espejo|flauta|guitarra|hamaca|impresora|jarrón|lápiz|martillo|nevera|ordenador|paraguas|reloj|sofá|tijeras|urna|ventilador',
+  ofici:'arquitecta|bombero|cocinera|dentista|electricista|fontanero|granjera|historiadora|ingeniera|jardinero|librera|médico|notaria|oculista|periodista|relojero|sastre|taxista|ujier|veterinaria',
+  mates:'ángulo|bisectriz|circunferencia|divisor|ecuación|fracción|grado|hipotenusa|incógnita|jerarquía de operaciones|longitud|mediana|numerador|ordenada|polígono|radio|segmento|triángulo|unidad|vértice',
+  uni:'amperio|bar|culombio|densidad|energía|fuerza|gramo|hora|intensidad|julio|litro|metro|newton|ohmio|pascal|radián|segundo|temperatura|unidad astronómica|voltio',
+  elem:'argón|boro|carbono|dióxido de carbono|estaño|fósforo|galio|helio|iridio|-|litio|magnesio|neón|oro|plomo|radio|sodio|titanio|uranio|vanadio',
+  cos:'arteria|brazo|codo|dedo|esternón|fémur|garganta|húmero|intestino|-|lengua|mano|nariz|oreja|pulmón|rodilla|sacro|tobillo|uña|vientre',
+  pais:'Alemania|Brasil|Canadá|Dinamarca|Egipto|Francia|Grecia|Hungría|Italia|Japón|Líbano|Marruecos|Noruega|Omán|Portugal|Rumanía|Suecia|Turquía|Uruguay|Venezuela',
+  ciutat:'Atenas|Berlín|Córdoba|Dublín|Estocolmo|Florencia|Granada|Helsinki|Innsbruck|Jerusalén|Lisboa|Madrid|Nápoles|Oslo|París|Roma|Sevilla|Tokio|Utrecht|Viena',
+  aigua:'Amazonas|Báltico|Congo|Danubio|Ebro|Fluviá|Ganges|Hurón|Indo|Júcar|Loira|Misisipi|Nilo|Orinoco|Po|Rin|Sena|Támesis|Ural|Volga',
+  poble:'Alcoy|Benidorm|Cullera|Denia|Elche|Foios|Gandia|Herbés|Ibi|Jávea|Llíria|Morella|Novelda|Oliva|Paterna|Requena|Sueca|Torrent|Utiel|Villena'
+}};
+const idea = (c, L) => {
+  const b = IDEES[lang][c], i = BL.indexOf(L);
+  return b && i >= 0 ? b.split('|')[i] : null;
+};
+const LET = { easy: 'ABCDEFGLMOPRSTV', norm: BL, all: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' };
+/* v = valors possibles; u = índex d'una paraula única; r = índex d'una repetida; o = índex si és l'única de la categoria */
+const SCALE = { a: { v: [100, 50, 0], u: 0, r: 1, o: 0 }, b: { v: [10, 5, 0], u: 0, r: 1, o: 0 }, c: { v: [20, 10, 5, 0], u: 1, r: 2, o: 0 } };
+
+/* ---------- comparació de paraules ---------- */
+const plain = s => String(s).trim().toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ').replace(/^[^A-Z0-9Ñ]+/, '');
+const noArt = s => plain(s).replace(/^(?:(?:EL|LA|ELS|LES|LOS|LAS|UN|UNA|UNS|UNES|UNOS|UNAS)\s+|L['’]\s*)/, '');
+const okWord = (w, L) => !!plain(w) && (plain(w)[0] === L || noArt(w)[0] === L);
+const keyWord = w => noArt(w).replace(/[^A-Z0-9Ñ]/g, '');
+
+/* ---------- estat ---------- */
+const KEY = 'stop_categories_joc', KCFG = 'stop_categories_cfg';
+let cfg = { mode: 'paper', cats: PRESET.classic.slice(), own: [], n: 4, names: ['', '', '', '', '', '', '', ''], time: 120, letters: 'norm', scale: 'a', grace: 0, hand: false, rounds: 0, sound: true };
+let G = null, warn = '', tmr = null, spinning = false, ownTxt = '';
+try { const c = JSON.parse(localStorage.getItem(KCFG) || 'null'); if (c && c.cats) cfg = Object.assign(cfg, c); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.players && s.rounds) G = s; } catch (e) {}
+const save = () => { try { localStorage.setItem(KCFG, JSON.stringify(cfg)); localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} };
+const cn = c => c.startsWith('x:') ? c.slice(2) : t('c_' + c);
+const pn = i => G.players[i] || t('team', { n: i + 1 });
+const S = () => SCALE[G.scale];
+const rowSum = r => r.reduce((a, i) => a + S().v[i], 0);
+const totals = () => G.players.map((_, p) => G.rounds.reduce((a, r) => a + rowSum(r.sc[p]), 0));
+
+/* ---------- so ---------- */
+let AC = null;
+function beep(f, d, when){
+  if (!cfg.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + (when || 0);
+    o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.18, s); g.gain.exponentialRampToValueAtTime(.001, s + d);
+    o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + d);
+  } catch (e) {}
+}
+const horn = () => { beep(330, .35); beep(220, .6, .22); };
+
+/* ---------- partida ---------- */
+function newGame(){
+  if (cfg.cats.length < 2) { warn = t('minCat'); renderSetup(); return; }
+  if (G && G.phase !== 'end' && G.rounds.length && !confirm(t('confirmNew'))) return;
+  warn = '';
+  G = { mode: cfg.mode, cats: cfg.cats.slice(), players: cfg.names.slice(0, cfg.n).map(s => s.trim()), time: cfg.time, letters: cfg.letters, scale: cfg.scale, grace: cfg.grace, hand: cfg.hand, max: cfg.rounds, used: [], rounds: [], phase: 'ready', cur: null };
+  play();
+}
+function rematch(){ Object.assign(G, { used: [], rounds: [], phase: 'ready', cur: null }); play(); }
+function play(){ save(); $('setup').classList.add('hidden'); renderAll(); tick(); window.scrollTo(0, 0); }
+function openSetup(){ renderSetup(); $('setup').classList.remove('hidden'); $('setup').scrollTop = 0; }
+function pickLetter(){
+  const all = (LET[G.letters] + (G.letters === 'all' && lang === 'es' ? 'Ñ' : '')).split('');
+  let left = all.filter(x => !G.used.includes(x));
+  if (!left.length) { const l = G.used[G.used.length - 1]; G.used = []; left = all.filter(x => x !== l); }
+  const L = left[Math.floor(Math.random() * left.length)];
+  G.used.push(L);
+  return { L, all };
+}
+function newCur(L){ return { L, end: 0, t0: 0, who: 0, ans: G.players.map(() => G.cats.map(() => '')), sc: null, tip: {}, seen: {} }; }
+function spin(all, L, done){
+  const el = $('let');
+  if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) { done(); return; }
+  spinning = true;
+  let i = 0;
+  const step = () => {
+    const e = $('let');
+    if (i >= 15 || !e) { spinning = false; done(); return; }
+    e.classList.remove('q'); e.textContent = i === 14 ? L : all[Math.floor(Math.random() * all.length)];
+    beep(420 + i * 22, .05); i++;
+    setTimeout(step, 45 + i * i * 1.1);
+  };
+  step();
+}
+function draw(){
+  if (spinning || !G) return;
+  const { L, all } = pickLetter();
+  G.cur = newCur(L);
+  if (G.mode === 'screen') { G.phase = 'pass'; save(); renderAll(); return; }
+  spin(all, L, () => { G.phase = 'play'; startClock(G.time); beep(880, .25); });
+}
+function skip(){ G.phase = 'ready'; G.cur = null; stopClock(); renderAll(); draw(); }
+function startTurn(){
+  if (spinning) return;
+  G.phase = 'turn';
+  startClock(G.time); beep(880, .25);
+  const f = document.querySelector('.form input'); if (f) f.focus();
+}
+function startClock(sec){
+  const now = Date.now();
+  G.cur.t0 = now; G.cur.end = sec ? now + sec * 1000 : 0; G.cur.span = sec;
+  save(); renderAll(); tick();
+}
+function tick(){
+  stopClock();
+  if (!G || !G.cur || !['play', 'grace', 'turn'].includes(G.phase)) return;
+  let lastS = -1;
+  const f = () => {
+    const c = G.cur, ck = $('ck'), br = $('br'), now = Date.now();
+    const s = c.end ? Math.max(0, Math.ceil((c.end - now) / 1000)) : Math.floor((now - c.t0) / 1000);
+    const hot = !!c.end && s <= 10;
+    if (ck && s !== lastS) { ck.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); ck.classList.toggle('hot', hot); }
+    if (br) { br.firstChild.style.width = Math.max(0, (c.end - now) / (c.span * 10)) + '%'; br.classList.toggle('hot', hot); }
+    if (hot && s !== lastS && s > 0 && s <= 5) beep(660, .09);
+    lastS = s;
+    if (c.end && now >= c.end) { if (G.phase === 'turn') endTurn(); else halt(); }
+  };
+  f(); if (G.cur && ['play', 'grace', 'turn'].includes(G.phase)) tmr = setInterval(f, 100);
+}
+function stopClock(){ if (tmr) { clearInterval(tmr); tmr = null; } }
+function shout(){
+  if (G.phase === 'play' && G.grace) {
+    if (G.cur.end && G.cur.end - Date.now() <= G.grace * 1000) { halt(); return; }
+    beep(520, .3); G.phase = 'grace'; startClock(G.grace); return;
+  }
+  halt();
+}
+function halt(){ stopClock(); horn(); G.phase = 'stopped'; save(); renderAll(); }
+function endTurn(){
+  stopClock(); horn();
+  if (G.cur.who < G.players.length - 1) { G.cur.who++; G.phase = 'pass'; save(); renderAll(); }
+  else toScore();
+}
+function toScore(){
+  const s = S(), z = s.v.length - 1, a = G.cur.ans;
+  G.cur.sc = G.players.map(() => G.cats.map(() => s.u));
+  if (G.mode === 'screen') G.cats.forEach((_, c) => {
+    const ks = a.map(r => okWord(r[c], G.cur.L) ? keyWord(r[c]) : '');
+    const n = ks.filter(Boolean).length;
+    ks.forEach((k, p) => { G.cur.sc[p][c] = !k ? z : ks.filter(x => x === k).length > 1 ? s.r : (n === 1 && G.players.length > 1 ? s.o : s.u); });
+  });
+  G.phase = 'score'; save(); renderAll();
+}
+function cyc(p, c){
+  G.cur.sc[p][c] = (G.cur.sc[p][c] + 1) % S().v.length;
+  save(); renderAll();
+  const b = $('pc' + p + '_' + c); if (b) b.focus({ preventScroll: true });
+}
+function tip(c){ G.cur.tip[c] = true; save(); renderAll(); }
+function see(p){ G.cur.seen[p] = true; save(); renderAll(); }
+const isLast = () => G.max && G.rounds.length + 1 >= G.max;
+function saveRound(){
+  const end = isLast();
+  G.rounds.push({ L: G.cur.L, sc: G.cur.sc, ans: G.cur.ans });
+  G.cur = null; G.phase = end ? 'end' : 'ready';
+  if (end) fanfare();
+  save(); renderAll();
+}
+function undo(){
+  const r = G.rounds.pop(); if (!r) return;
+  stopClock(); G.cur = newCur(r.L); G.cur.sc = r.sc; G.cur.ans = r.ans; G.phase = 'score';
+  save(); renderAll();
+}
+function finish(){ if (confirm(t('confirmFinish'))) { stopClock(); G.cur = null; G.phase = 'end'; fanfare(); save(); renderAll(); } }
+const fanfare = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, .3, i * .13));
+
+/* ---------- configuració ---------- */
+function set(k, v){ cfg[k] = v; warn = ''; save(); renderSetup(); }
+function preset(k){ set('cats', PRESET[k].slice()); }
+function togCat(i){
+  const k = [...ALLCATS, ...cfg.own][i], j = cfg.cats.indexOf(k);
+  if (j >= 0) { cfg.cats.splice(j, 1); if (k.startsWith('x:')) cfg.own = cfg.own.filter(x => x !== k); }
+  else if (cfg.cats.length >= 8) { warn = t('maxCat'); renderSetup(); return; }
+  else cfg.cats.push(k);
+  set('cats', cfg.cats);
+}
+function addOwn(){
+  const s = ownTxt.trim().slice(0, 32), k = 'x:' + s;
+  if (!s || cfg.own.includes(k)) return;
+  if (cfg.cats.length >= 8) { warn = t('maxCat'); renderSetup(); return; }
+  cfg.own.push(k); cfg.cats.push(k); ownTxt = ''; set('own', cfg.own);
+  const o = $('own'); if (o) o.focus();
+}
+const seg = (k, opts) => '<div class="seg">' + opts.map(o => '<button class="' + (cfg[k] === o[0] ? 'on' : '') + '" aria-pressed="' + (cfg[k] === o[0]) + '" onclick="set(\'' + k + '\',' + (typeof o[0] === 'string' ? '\'' + o[0] + '\'' : o[0]) + ')">' + esc(o[1]) + '</button>').join('') + '</div>';
+const langBtns = () => ['ca', 'es'].map(l => '<button class="small ghost' + (lang === l ? ' on' : '') + '" onclick="setLang(\'' + l + '\')">' + (l === 'ca' ? 'VAL' : 'CAS') + '</button>').join('');
+function renderSetup(){
+  const list = [...ALLCATS, ...cfg.own], same = k => PRESET[k].length === cfg.cats.length && PRESET[k].every(x => cfg.cats.includes(x));
+  $('setup').innerHTML = '<div class="sc"><div class="top"><h1><span class="oct"></span>' + t('title') + '</h1><div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a>' + langBtns() + '</div></div>' +
+    '<p>' + t('subtitle') + '</p>' +
+    '<h3>' + t('mode') + '</h3>' + seg('mode', [['paper', t('mPaper')], ['screen', t('mScreen')]]) + '<p>' + t(cfg.mode === 'paper' ? 'mPaperH' : 'mScreenH') + '</p>' +
+    '<h3>' + t('cats') + '</h3><div class="seg">' + Object.keys(PRESET).map(k => '<button class="' + (same(k) ? 'on' : '') + '" aria-pressed="' + same(k) + '" onclick="preset(\'' + k + '\')">' + t(PNAME[k]) + '</button>').join('') + '</div>' +
+    '<div class="seg cat">' + list.map((k, i) => '<button class="' + (cfg.cats.includes(k) ? 'on' : '') + '" aria-pressed="' + cfg.cats.includes(k) + '" onclick="togCat(' + i + ')">' + esc(cn(k)) + '</button>').join('') + '</div>' +
+    '<div class="row"><input id="own" maxlength="32" aria-label="' + t('addPh') + '" placeholder="' + t('addPh') + '" value="' + esc(ownTxt) + '" oninput="ownTxt=this.value" onkeydown="if(event.key===\'Enter\')addOwn()"><button class="ghost" onclick="addOwn()">' + t('addCat') + '</button></div>' +
+    '<h3>' + t('players') + '</h3>' + seg('n', [1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, n])) +
+    '<div class="names">' + Array.from({ length: cfg.n }, (_, i) => '<input maxlength="18" aria-label="' + t('team', { n: i + 1 }) + '" placeholder="' + t('team', { n: i + 1 }) + '" value="' + esc(cfg.names[i]) + '" oninput="cfg.names[' + i + ']=this.value;save()">').join('') + '</div>' +
+    '<div class="two"><div><h3>' + t('time') + '</h3>' + seg('time', [[60, '1 min'], [90, '1:30'], [120, '2 min'], [180, '3 min'], [0, t('noTime')]]) + '</div>' +
+    '<div><h3>' + t('letters') + '</h3>' + seg('letters', [['easy', t('lEasy')], ['norm', t('lNorm')], ['all', t('lAll')]]) + '</div>' +
+    '<div><h3>' + t('scale') + '</h3>' + seg('scale', [['a', '100 / 50 / 0'], ['b', '10 / 5 / 0'], ['c', t('scaleC')]]) + (cfg.scale === 'c' ? '<p>' + t('scaleCH') + '</p>' : '') + '</div>' +
+    '<div><h3>' + t('sums') + '</h3>' + seg('hand', [[false, t('sAuto')], [true, t('sHand')]]) + '</div>' +
+    '<div><h3>' + t('rounds') + '</h3>' + seg('rounds', [[5, 5], [8, 8], [12, 12], [0, t('rFree')]]) + '</div>' +
+    (cfg.mode === 'paper' ? '<div><h3>' + t('grace') + '</h3>' + seg('grace', [[0, t('g0')], [10, t('g10')]]) + '</div>' : '') + '</div>' +
+    (warn ? '<div class="warn" role="alert">' + esc(warn) + '</div>' : '') +
+    '<div class="row" style="margin-top:12px"><button class="big" onclick="newGame()">' + t('start') + '</button>' +
+    (G && G.phase !== 'end' ? '<button class="big ghost" onclick="play()">' + t('resume') + '</button>' : '') +
+    '<button class="ghost" onclick="sheet(cfg.cats)">' + t('sheet') + '</button></div>' +
+    '<details><summary>' + t('how') + '</summary><p>' + t('howText') + '</p></details></div>';
+}
+
+/* ---------- pintat de la partida ---------- */
+const clockHTML = () => '<div class="clock" id="ck">&nbsp;</div>' + (G.cur.end ? '<div class="bar" id="br"><i></i></div>' : '');
+const catLine = () => '<div class="catline">' + G.cats.map(c => '<span>' + esc(cn(c)) + '</span>').join('') + '</div>';
+function scoreHTML(){
+  const c = G.cur, s = S(), z = s.v.length - 1;
+  const head = G.cats.map((k, i) => {
+    const w = idea(k, c.L);
+    return '<th scope="col">' + esc(cn(k)) + (w ? (c.tip[i] ? '<span class="tipw">' + esc(w === '-' ? t('noIdea') : w) + '</span>' : '<button class="ghost tip" onclick="tip(' + i + ')">' + t('idea') + '</button>') : '') + '</th>';
+  }).join('');
+  const rows = G.players.map((_, p) => '<tr><th scope="row" class="pn">' + esc(pn(p)) + '</th>' + G.cats.map((k, i) => {
+    const x = c.sc[p][i], w = G.mode === 'screen' ? c.ans[p][i].trim() : null, bad = w && !okWord(w, c.L);
+    return '<td><button id="pc' + p + '_' + i + '" class="pc ' + (x === z ? 'z' : x === s.r ? 'h' : 'f') + '" onclick="cyc(' + p + ',' + i + ')" aria-label="' + esc(t('pts', { c: cn(k), p: pn(p), n: s.v[x] }) + (w ? ' (' + w + ')' : '')) + '">' +
+      (w !== null ? '<span class="w' + (bad ? ' bad' : '') + '">' + (esc(w) || '—') + '</span>' : '') + s.v[x] + '</button></td>';
+  }).join('') + '<td>' + (G.hand && !c.seen[p] ? '<button class="ghost small" style="width:100%" onclick="see(' + p + ')">' + t('see') + '</button>' : '<div class="sum">' + rowSum(c.sc[p]) + '</div>') + '</td></tr>').join('');
+  return '<div><h2 style="margin:0;font-size:1.6rem">' + t('scoreT', { l: '<span style="color:var(--pen);font-size:1.3em">' + c.L + '</span>' }) + '</h2><div class="lead" style="font-size:1.05rem;max-width:none">' + t('scoreH') + '</div></div>' +
+    '<div class="scr"><table class="pt-t"><thead><tr><th class="pn"></th>' + head + '<th scope="col">' + t('total') + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="row"><button class="big" onclick="saveRound()">' + t(isLast() ? 'saveEnd' : 'save') + '</button></div>';
+}
+function endHTML(){
+  const T = totals(), max = Math.max(...T), win = T.map((x, i) => i).filter(i => T[i] === max);
+  const ord = T.map((x, i) => i).sort((a, b) => T[b] - T[a]);
+  const nm = win.map(i => esc(pn(i))), who = nm.length > 1 ? nm.slice(0, -1).join(', ') + t('and') + nm[nm.length - 1] : nm[0];
+  return '<div class="stopped" style="font-size:clamp(2.2rem,6vw,4rem);color:var(--ink)">' + (T.length === 1 ? t('solo', { n: T[0] }) : t(win.length > 1 ? 'tie' : 'winner', { p: who })) + '</div>' +
+    (T.length > 1 ? '<ol class="rank">' + ord.map(i => '<li class="' + (T[i] === max ? 'w' : '') + '"><span>' + (1 + T.filter(x => x > T[i]).length) + '.</span><span class="nm">' + esc(pn(i)) + '</span><span>' + T[i] + '</span></li>').join('') + '</ol>' : '') +
+    '<div class="row c"><button class="big" onclick="rematch()">' + t('again') + '</button><button class="big ghost" onclick="openSetup()">' + t('change') + '</button></div>';
+}
+function renderAll(){
+  document.documentElement.lang = lang;
+  renderSetup();
+  const A = $('app'), c = G && G.cur;
+  if (!G) { A.innerHTML = ''; return; }
+  A.className = G.phase === 'score' ? 'wide' : '';
+  let m = '';
+  if (G.phase === 'ready') m = '<div class="letter q" id="let">?</div>' + catLine() + '<button class="big" onclick="draw()">' + t('draw') + '</button><div class="lead">' + t(G.mode === 'paper' ? 'readyS' : 'mScreenH') + '</div>';
+  else if (G.phase === 'play' || G.phase === 'grace') m = '<div class="letter" id="let">' + c.L + '</div>' + catLine() + clockHTML() +
+    (G.phase === 'grace' ? '<div class="lead" style="color:var(--stop);font-weight:800">' + t('last') + '</div>' : '<button class="stopbtn" onclick="shout()">' + t('stop') + '</button><button class="small ghost" onclick="skip()">' + t('skip') + '</button>');
+  else if (G.phase === 'stopped') m = '<div class="stopped">' + t('stop') + '</div><div class="lead">' + t('pens') + '</div><button class="big" onclick="toScore()">' + t('toScore') + '</button>';
+  else if (G.phase === 'pass') m = '<div class="stopped" style="font-size:clamp(2.2rem,6vw,4rem);color:var(--pen)">' + esc(t('turn', { p: pn(c.who) })) + '</div><div class="lead">' + (c.who ? t('turnN') + ' ' : '') + t('turnS') + '</div><button class="big" onclick="startTurn()">' + t('go') + '</button>';
+  else if (G.phase === 'turn') m = '<div class="row c" style="gap:28px"><div class="letter s">' + c.L + '</div><div class="clock" id="ck"></div></div>' + (c.end ? '<div class="bar" id="br"><i></i></div>' : '') +
+    '<div class="form">' + G.cats.map((k, i) => '<label for="w' + i + '">' + esc(cn(k)) + '</label><input id="w' + i + '" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(c.ans[c.who][i]) + '" oninput="word(this,' + i + ')" onkeydown="if(event.key===\'Enter\'){event.preventDefault();const n=$(\'w' + (i + 1) + '\');n?n.focus():$(\'stp\').focus()}">').join('') + '</div>' +
+    '<button class="stopbtn" id="stp" style="width:7.5rem;font-size:1.7rem" onclick="endTurn()">' + t('stop') + '</button>';
+  else if (G.phase === 'score') m = scoreHTML();
+  else m = endHTML();
+  const T = totals(), mx = Math.max(1, ...T), rn = G.rounds.length + (G.phase === 'end' ? 0 : 1), hideT = G.phase === 'turn' || G.phase === 'pass';
+  A.innerHTML = '<div class="stage' + (G.phase === 'score' || G.phase === 'turn' ? '' : ' sheet') + '"><div class="top"><div class="logo"><span class="oct"></span>' + t('title') + '</div><div class="counter">' + (G.phase === 'end' ? '' : t(G.max ? 'roundOf' : 'round', { n: rn, m: G.max })) + '</div>' +
+    '<div class="tools"><a class="small ghost hl" href="/es/" title="Volver a la portada" aria-label="Volver a la portada">⌂</a>' + langBtns() +
+    '<button class="small ghost" onclick="set(\'sound\',!cfg.sound);renderAll();tick()" aria-pressed="' + cfg.sound + '" title="' + t('sound') + '" aria-label="' + t('sound') + '">' + (cfg.sound ? '🔊' : '🔇') + '</button>' +
+    '<button class="small ghost" onclick="toggleFS()" title="' + t('fullscreen') + '" aria-label="' + t('fullscreen') + '">⛶</button>' +
+    '<button class="small ghost" onclick="openSetup()">' + t('settings') + '</button></div></div>' +
+    '<div class="' + (G.phase === 'score' ? 'stagebody' : 'main') + '" ' + (G.phase === 'score' ? 'style="display:flex;flex-direction:column;gap:14px"' : '') + '>' + m + '</div></div>' +
+    '<aside class="side"><h3>' + t('board') + '</h3><ul class="mk">' + T.map((x, i) => '<li><span class="nm">' + esc(pn(i)) + '</span><span class="pt">' + x + '</span><span class="tr"><i style="width:' + (100 * x / mx) + '%"></i></span></li>').join('') + '</ul>' +
+    (G.rounds.length ? '<h3>' + t('history') + '</h3><div class="scr"><table class="hist"><thead><tr><th></th>' + G.players.map((_, i) => '<th scope="col">' + esc(pn(i)) + '</th>').join('') + '</tr></thead><tbody>' + G.rounds.slice().reverse().map(r => '<tr><td>' + r.L + '</td>' + r.sc.map(x => '<td>' + rowSum(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '') +
+    '<div class="row">' + (G.rounds.length && (G.phase === 'ready' || G.phase === 'end') ? '<button class="small ghost" onclick="undo()">' + t('undo') + '</button>' : '') +
+    (G.mode === 'paper' && G.phase !== 'end' ? '<button class="small ghost" onclick="sheet(G.cats)">' + t('sheet') + '</button>' : '') +
+    (G.rounds.length && G.phase !== 'end' && !hideT ? '<button class="small ghost" onclick="finish()">' + t('finish') + '</button>' : '') + '</div></aside>';
+}
+function word(el, i){
+  G.cur.ans[G.cur.who][i] = el.value; save();
+  el.classList.toggle('bad', !!plain(el.value) && !okWord(el.value, G.cur.L) && !/^(E|L|U|EL|LA|ELS|LES|LO|LOS|LAS|UN|UNA|L['’])\s*$/i.test(el.value));
+}
+
+/* ---------- full imprimible ---------- */
+function pageHTML(cats){
+  const r = '<tr><td class="n"></td>' + cats.map(() => '<td></td>').join('') + '<td class="p"></td></tr>';
+  return '<div class="pg"><header>' + t('title') + '<span>' + t('name') + '</span></header><table><thead><tr><th class="n">' + t('letter') + '</th>' + cats.map(c => '<th>' + esc(cn(c)) + '</th>').join('') + '<th class="p">' + t('points') + '</th></tr></thead><tbody>' + r.repeat(8) +
+    '<tr><td colspan="' + (cats.length + 1) + '" style="text-align:right;padding-right:4mm;font-weight:800">' + t('total') + '</td><td></td></tr></tbody></table></div>';
+}
+let sheetCats = [];
+function sheet(cats){
+  if (!cats.length) { warn = t('minCat'); renderSetup(); return; }
+  sheetCats = cats;
+  $('print').innerHTML = '<div class="pbar"><button onclick="window.print()">' + t('print') + '</button><button class="ghost" onclick="dlSheet()">' + t('download') + '</button><button class="ghost" onclick="closeSheet()">' + t('close') + '</button></div>' + pageHTML(cats);
+  $('print').classList.add('show');
+}
+function closeSheet(){ $('print').classList.remove('show'); }
+function dlSheet(){
+  const html = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="utf-8"><title>Stop</title><style>' + document.querySelector('style').textContent + '#print{display:block;position:static}body{background:#fff}</style></head><body><div id="print">' + pageHTML(sheetCats) + '</div></body></html>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); a.download = lang === 'es' ? 'stop-hoja.html' : 'stop-full.html';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function toggleFS(){ if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+function setLang(l){
+  if (spinning) return;
+  lang = l;
+  try { history.replaceState(null, '', l === 'es' ? '/es/stop-categories/' : '/stop-categories/' + location.search); } catch(e) {}
+  renderAll(); tick();
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if (e.key !== ' ' || e.repeat || !G || !$('setup').classList.contains('hidden') || $('print').classList.contains('show')) return;
+  if (e.target && /^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName)) return;
+  e.preventDefault();
+  if (G.phase === 'ready') draw(); else if (G.phase === 'play') shout(); else if (G.phase === 'stopped') toScore();
+});
+renderAll();
+</script>
+</body>
+</html>

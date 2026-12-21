@@ -23,6 +23,12 @@ JOCS = {
          "desc": "Bingo de càlcul per a la pissarra digital: el professor canta operacions (enters, potències, percentatges, equacions…), la classe marca el resultat al cartó, amb cartons únics per a imprimir i comprovació de línia i bingo. Bilingüe VAL/CAS."},
   "es": {"title": "Bingo de resultados: Juego de cálculo con cartones para imprimir",
          "desc": "Bingo de cálculo para la pizarra digital: el profesor canta operaciones (enteros, potencias, porcentajes, ecuaciones…), la clase marca el resultado en el cartón, con cartones únicos para imprimir y comprobación de línea y bingo. Bilingüe VAL/CAS."}},
+ "stop-categories": {
+  "src": "stop.src.html", "h1": "<title>Stop</title>",
+  "ca": {"title": "Stop: Joc de categories amb una lletra i contra rellotge",
+         "desc": "El Stop (o Tutti Frutti) de tota la vida per a jugar a casa o a classe: la pantalla trau la lletra, porta el rellotge i suma els punts. Categories clàssiques, de mates, de ciències i de geografia, o les teues, i full per a imprimir. Bilingüe VAL/CAS."},
+  "es": {"title": "Stop: Juego de categorías con una letra y contrarreloj",
+         "desc": "El Stop (o Tutti Frutti) de toda la vida para jugar en casa o en clase: la pantalla saca la letra, lleva el reloj y suma los puntos. Categorías clásicas, de mates, de ciencias y de geografía, o las tuyas, y hoja para imprimir. Bilingüe VAL/CAS."}},
  "monomis-en-orbita": {
   "src": "monomis-en-orbita.src.html", "h1": "<title>monomis-en-orbita</title>", "arcade": True,
   "ca": {"title": "Monomis en òrbita: Joc d'operacions amb monomis",
